@@ -7,7 +7,7 @@ A clean, accessible, responsive static website for **Ahilaindiyarmakkalkatchi (A
 - `index.html` — Semantic HTML5 single-page portal covering Vision, Six Policy Pillars, Leadership placeholders, Updates, FAQ, Party Charter modal (`<dialog>`), and Membership Pledge form.
 - `styles.css` — Modern layered CSS (`@layer`), civic color palette, responsive layout, native `:user-invalid`/`:user-valid` validation styling, reduced-motion support, and high-contrast focus indicators.
 - `script.js` — Responsive navigation popover/inline measurement, Charter modal controls, and accessible form validation with `aria-invalid` and live-region announcements.
-- `assets/emblem.svg` & `assets/favicon.svg` — Vector party emblem and browser icon.
+- `assets/party-logo.jpg` & `assets/favicon.svg` — Official party logo and matching flag favicon.
 
 ## Customizing Before Publishing
 

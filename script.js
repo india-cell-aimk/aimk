@@ -471,13 +471,41 @@ const initCopyButtons = () => {
   });
 };
 
-const initHeroVideoMotionPreference = () => {
+const initHeroVideo = () => {
   const video = document.querySelector('.hero-emblem-card video');
   if (!video) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    video.removeAttribute('autoplay');
-    video.pause();
-  }
+
+  const SPEED = 1.5;
+  video.defaultPlaybackRate = SPEED;
+  video.playbackRate = SPEED;
+
+  // Prevent context menu / manual interaction if pointer-events are ever overridden
+  video.addEventListener('contextmenu', (event) => event.preventDefault());
+
+  const playOnceFast = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      video.removeAttribute('autoplay');
+      video.pause();
+      return;
+    }
+    video.defaultPlaybackRate = SPEED;
+    video.playbackRate = SPEED;
+    video.play().catch(() => {});
+  };
+
+  video.addEventListener('loadedmetadata', () => {
+    video.defaultPlaybackRate = SPEED;
+    video.playbackRate = SPEED;
+  });
+
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) {
+      video.currentTime = 0;
+      playOnceFast();
+    }
+  });
+
+  playOnceFast();
 };
 
 const yearEl = document.getElementById('current-year');
@@ -490,4 +518,4 @@ initDialogs();
 initFilterContainers();
 initMembershipForm();
 initCopyButtons();
-initHeroVideoMotionPreference();
+initHeroVideo();

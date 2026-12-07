@@ -823,6 +823,8 @@
     aspect-ratio: 848 / 478;
     background-color: #ffffff;
     object-fit: contain;
+    pointer-events: none;
+    user-select: none;
   }
 
   .hero-emblem-card .card-kicker {

@@ -819,6 +819,12 @@
     margin-block-end: 1rem;
   }
 
+  video.hero-emblem {
+    aspect-ratio: 848 / 478;
+    background-color: #ffffff;
+    object-fit: contain;
+  }
+
   .hero-emblem-card .card-kicker {
     color: var(--color-blue-bright);
   }

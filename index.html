@@ -131,14 +131,22 @@
         </div>
 
         <aside class="hero-emblem-card" aria-label="Official Party Emblem and National Flag">
-          <img
-            src="assets/party-logo.jpg"
-            alt="Official Ahilaindiyarmakkalkatchi party logo featuring அகில இந்தியர் மக்கள் கட்சி over a sky blue, black, and red flag with the outline map of India and Thiruvalluvar"
-            width="1024"
-            height="753"
-            fetchpriority="high"
+          <video
             class="hero-emblem"
+            width="848"
+            height="478"
+            poster="assets/party-logo.jpg"
+            autoplay
+            muted
+            loop
+            playsinline
+            controls
+            preload="metadata"
+            aria-label="Animated official Ahilaindiyarmakkalkatchi flag and Thiruvalluvar emblem"
           >
+            <source src="assets/party-flag-video.mp4" type="video/mp4">
+            <track src="assets/party-flag-video.vtt" kind="captions" srclang="en" label="English">
+          </video>
           <p class="card-kicker">Official National Flag &amp; Emblem</p>
           <p class="card-title">People First. Progress Together.</p>
           <p class="card-note">

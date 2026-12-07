@@ -471,6 +471,15 @@ const initCopyButtons = () => {
   });
 };
 
+const initHeroVideoMotionPreference = () => {
+  const video = document.querySelector('.hero-emblem-card video');
+  if (!video) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    video.removeAttribute('autoplay');
+    video.pause();
+  }
+};
+
 const yearEl = document.getElementById('current-year');
 if (yearEl) {
   yearEl.textContent = String(new Date().getFullYear());
@@ -481,3 +490,4 @@ initDialogs();
 initFilterContainers();
 initMembershipForm();
 initCopyButtons();
+initHeroVideoMotionPreference();

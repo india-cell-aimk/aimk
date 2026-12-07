@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Photo &amp; Video Gallery | Ahilaindiyarmakkalkatchi (AIMK)</title>
-  <meta name="description" content="Official photo archive, party flag branding gallery, and video briefings from Ahilaindiyarmakkalkatchi (AIMK).">
+  <meta name="description" content="Official party flag, emblem visuals, and animated national flag video of Ahilaindiyarmakkalkatchi (AIMK).">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+Tamil:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@500;700&family=Playfair+Display:wght@600;700&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="script.js"></script>
 </head>
@@ -17,11 +17,11 @@
 
   <div class="utility-bar">
     <div class="container utility-inner">
-      <span class="utility-badge"><span class="utility-dot" aria-hidden="true"></span> Official All-India Portal &bull; <span lang="ta">அகில இந்தியர் மக்கள் கட்சி</span></span>
+      <span class="utility-title">All-India National Portal &bull; <span lang="ta">அகில இந்தியர் மக்கள் கட்சி</span> (AIMK)</span>
       <div class="utility-links">
         <a href="committees.html">Committees Directory</a>
         <a href="press-releases.html">Press Releases</a>
-        <a href="social.html">Official Social Channels</a>
+        <a href="social.html">Official Channels</a>
       </div>
     </div>
   </div>
@@ -49,7 +49,7 @@
 
         <ul id="site-menu" class="site-menu" popover="auto">
           <li class="drawer-top">
-            <span class="drawer-brand">AIMK National Menu</span>
+            <span class="drawer-brand">Ahilaindiyarmakkalkatchi</span>
             <button type="button" class="drawer-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close navigation menu">&times;</button>
           </li>
           <li><a href="index.html">Home</a></li>
@@ -92,7 +92,7 @@
               <li><a href="social.html">Social Media Integration</a></li>
             </ul>
           </li>
-          <li><a href="contact.html" class="nav-cta">Join / Contact Us</a></li>
+          <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
         </ul>
       </nav>
     </div>
@@ -110,7 +110,7 @@
         </nav>
         <h1 id="main-heading" tabindex="-1">Photo &amp; Video Gallery</h1>
         <p class="page-banner-lead">
-          Official AIMK branding visuals, national convention photography, community outreach stills, and accessible video briefings.
+          Official flag artwork, brand specifications, and party media presentations of Ahilaindiyarmakkalkatchi (AIMK).
         </p>
       </div>
     </section>
@@ -120,179 +120,64 @@
         <div class="filter-toolbar">
           <div class="filter-pills" role="group" aria-label="Filter media items">
             <button type="button" class="filter-pill" data-filter-pill="all" aria-pressed="true">All Media</button>
-            <button type="button" class="filter-pill" data-filter-pill="photo" aria-pressed="false">Photos &amp; Branding</button>
-            <button type="button" class="filter-pill" data-filter-pill="video" aria-pressed="false">Video Briefings</button>
+            <button type="button" class="filter-pill" data-filter-pill="photo" aria-pressed="false">Official Visuals</button>
+            <button type="button" class="filter-pill" data-filter-pill="video" aria-pressed="false">Videos</button>
           </div>
           <search>
             <div class="search-field">
               <label for="gallery-search">Search gallery</label>
-              <input type="search" id="gallery-search" placeholder="Search title or caption..." data-filter-search>
+              <input type="search" id="gallery-search" placeholder="Search title or description..." data-filter-search>
             </div>
           </search>
         </div>
 
         <p class="results-count" role="status" aria-live="polite" data-filter-count></p>
 
-        <ul class="gallery-grid">
-          <li class="card media-card card-interactive reveal-card" data-filter-item data-category="photo">
+        <ul class="grid-2">
+          <li class="card media-card" data-filter-item data-category="photo">
             <img
               src="assets/party-logo.jpg"
               alt="Official Ahilaindiyarmakkalkatchi flag and emblem"
               width="1024"
               height="753"
-              class="media-thumb"
+              class="media-frame"
             >
             <div class="media-body">
-              <span class="tag">Official Photo</span>
-              <h3>Official Party Flag &amp; Emblem</h3>
-              <p>Sky Blue, Black, and Red flag featuring the India map outline, Thiruvalluvar, and the Tamil masthead.</p>
-              <button
-                type="button"
-                class="btn btn-dark btn-sm"
-                data-dialog-open="lightbox-dialog"
-                data-photo-src="assets/party-logo.jpg"
-                data-photo-alt="Official Ahilaindiyarmakkalkatchi flag and emblem"
-                data-photo-title="Official Party Flag & Emblem"
-                data-photo-caption="Official Ahilaindiyarmakkalkatchi (AIMK) flag: Sky Blue, Black, and Red tricolor with India map outline and Thiruvalluvar."
-              >
-                Inspect Full Image
-              </button>
-            </div>
-          </li>
-
-          <li class="card media-card card-interactive reveal-card" data-filter-item data-category="photo">
-            <img
-              src="assets/national-convention.jpg"
-              alt="Delegates gathered inside an Indian national convention auditorium"
-              width="1376"
-              height="768"
-              loading="lazy"
-              class="media-thumb"
-            >
-            <div class="media-body">
-              <span class="tag">Convention Archive</span>
-              <h3>All-India Delegates Convention</h3>
-              <p>National delegate assemblies uniting representatives across States and Union Territories.</p>
-              <button
-                type="button"
-                class="btn btn-dark btn-sm"
-                data-dialog-open="lightbox-dialog"
-                data-photo-src="assets/national-convention.jpg"
-                data-photo-alt="Delegates gathered inside an Indian national convention auditorium"
-                data-photo-title="All-India Delegates Convention"
-                data-photo-caption="Delegates gathered at an all-India civic convention auditorium illuminated in sky blue and crimson stage lighting."
-              >
-                Inspect Full Image
-              </button>
-            </div>
-          </li>
-
-          <li class="card media-card card-interactive reveal-card" data-filter-item data-category="photo">
-            <img
-              src="assets/campaign-townhall.jpg"
-              alt="Indian citizens participating in an outdoor community town hall"
-              width="1376"
-              height="768"
-              loading="lazy"
-              class="media-thumb"
-            >
-            <div class="media-body">
-              <span class="tag tag-green">Community Outreach</span>
-              <h3>Grassroots Citizen Listening Town Hall</h3>
-              <p>Open neighborhood consultations with students, farmers, women, and senior citizens.</p>
-              <button
-                type="button"
-                class="btn btn-dark btn-sm"
-                data-dialog-open="lightbox-dialog"
-                data-photo-src="assets/campaign-townhall.jpg"
-                data-photo-alt="Indian citizens participating in an outdoor community town hall"
-                data-photo-title="Grassroots Citizen Listening Town Hall"
-                data-photo-caption="Community town hall session engaging citizens across generations in open policy dialogue."
-              >
-                Inspect Full Image
-              </button>
-            </div>
-          </li>
-
-          <li class="card media-card card-interactive reveal-card" data-filter-item data-category="photo">
-            <img
-              src="assets/hero-civic-india.jpg"
-              alt="Monumental Indian civic sandstone avenue at golden sunrise"
-              width="1376"
-              height="768"
-              loading="lazy"
-              class="media-thumb"
-            >
-            <div class="media-body">
-              <span class="tag">National Identity</span>
-              <h3>Civic Heritage &amp; National Vision</h3>
-              <p>Dedicated to democratic institutions and constitutional service across the length and breadth of India.</p>
-              <button
-                type="button"
-                class="btn btn-dark btn-sm"
-                data-dialog-open="lightbox-dialog"
-                data-photo-src="assets/hero-civic-india.jpg"
-                data-photo-alt="Monumental Indian civic sandstone avenue at golden sunrise"
-                data-photo-title="Civic Heritage & National Vision"
-                data-photo-caption="Sunrise over India's national civic avenue symbolizing constitutional governance and unity."
-              >
-                Inspect Full Image
-              </button>
-            </div>
-          </li>
-
-          <li class="card media-card reveal-card" data-filter-item data-category="video">
-            <div class="video-poster video-poster-scrim">
-              <div class="video-poster-inner">
-                <span class="play-badge" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-                    <polygon points="8,5 19,12 8,19"/>
-                  </svg>
-                </span>
-                <strong>Leader Address Briefing Slot</strong>
-                <span style="font-size: 0.85rem; color: #cbd5e1;">Ready for official YouTube / MP4 with VTT captions</span>
-              </div>
-            </div>
-            <div class="media-body">
-              <span class="tag tag-red">Video Briefing</span>
-              <h3>Address by Party Leader PMK Senthilkumar</h3>
-              <p>All-India vision briefing on transparent administration, education, and farmer livelihoods.</p>
-              <div class="faq-list">
-                <details>
-                  <summary>Read Video Transcript</summary>
-                  <p>
-                    [Transcript Placeholder] Attach synchronized WebVTT captions (<code>&lt;track kind="captions"&gt;</code>)
-                    and a full verbatim text transcript here when publishing official video briefings.
-                  </p>
-                </details>
+              <span class="tag">Official Flag &amp; Emblem</span>
+              <h3>Ahilaindiyarmakkalkatchi National Flag</h3>
+              <p>High-resolution official flag displaying Sky Blue, Black, and Red horizontal bands, the map of India, and Thiruvalluvar with the Tamil masthead.</p>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
+                <button
+                  type="button"
+                  class="btn btn-dark btn-sm"
+                  data-dialog-open="lightbox-dialog"
+                  data-photo-src="assets/party-logo.jpg"
+                  data-photo-alt="Official Ahilaindiyarmakkalkatchi flag and emblem"
+                  data-photo-title="Ahilaindiyarmakkalkatchi National Flag"
+                  data-photo-caption="Official Ahilaindiyarmakkalkatchi (AIMK) flag: Sky Blue, Black, and Red bands with India map outline and Thiruvalluvar."
+                >
+                  Inspect Full Image
+                </button>
+                <a href="assets/party-logo.jpg" download="aimk-official-logo.jpg" class="btn btn-secondary btn-sm">Download Logo</a>
               </div>
             </div>
           </li>
 
-          <li class="card media-card reveal-card" data-filter-item data-category="video">
-            <div class="video-poster video-poster-townhall">
-              <div class="video-poster-inner">
-                <span class="play-badge" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-                    <polygon points="8,5 19,12 8,19"/>
-                  </svg>
-                </span>
-                <strong>District Listening Highlights Slot</strong>
-                <span style="font-size: 0.85rem; color: #cbd5e1;">Ready for YouTube / native HTML5 &lt;video&gt;</span>
-              </div>
-            </div>
+          <li class="card media-card" data-filter-item data-category="video">
+            <video
+              controls
+              preload="metadata"
+              poster="assets/party-logo.jpg"
+              width="848"
+              height="478"
+              class="media-frame"
+            >
+              <source src="assets/party-flag-video.mp4" type="video/mp4">
+            </video>
             <div class="media-body">
-              <span class="tag tag-red">Campaign Reel</span>
-              <h3>Constituency Town-Hall Summary</h3>
-              <p>Highlights from citizen listening sessions across urban wards and rural panchayats.</p>
-              <div class="faq-list">
-                <details>
-                  <summary>Read Video Transcript</summary>
-                  <p>
-                    [Transcript Placeholder] Summary of citizen discussions on drinking water, public schooling, and local employment.
-                  </p>
-                </details>
-              </div>
+              <span class="tag tag-red">Official Video</span>
+              <h3>AIMK Flag &amp; Emblem Reveal</h3>
+              <p>Animated presentation of the three flag bands, national map outline, and ethical <cite>Thirukkural</cite> crest.</p>
             </div>
           </li>
         </ul>
@@ -300,6 +185,34 @@
         <p class="card" style="margin-block-start: 1rem;" data-filter-empty hidden>
           No gallery items matched your search or filter.
         </p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Media Standards</p>
+          <h2>Official Flag Color Specifications</h2>
+          <p class="section-intro">Standardized color values for print banners, press backdrops, and digital publications across all State and District offices.</p>
+        </div>
+
+        <ul class="grid-3">
+          <li class="card">
+            <div class="swatch-strip swatch-blue" aria-hidden="true"></div>
+            <h3>Sky Blue</h3>
+            <p><code>#0099DB</code> &mdash; Upper Band (Unity &amp; Aspiration)</p>
+          </li>
+          <li class="card">
+            <div class="swatch-strip swatch-black" aria-hidden="true"></div>
+            <h3>Deep Black</h3>
+            <p><code>#111827</code> &mdash; Center Band (Dignity &amp; Social Justice)</p>
+          </li>
+          <li class="card">
+            <div class="swatch-strip swatch-red" aria-hidden="true"></div>
+            <h3>Crimson Red</h3>
+            <p><code>#DC2626</code> &mdash; Lower Band (Courage &amp; Progress)</p>
+          </li>
+        </ul>
       </div>
     </section>
   </main>
@@ -338,7 +251,8 @@
       </nav>
       <div class="footer-contact">
         <h2>National Secretariat</h2>
-        <p>Email: <a href="mailto:contact@example.org">contact@example.org</a></p>
+        <p>Central Secretariat, New Delhi &amp; Chennai</p>
+        <p>Email: <a href="mailto:secretariat@ahilaindiyarmakkalkatchi.org">secretariat@ahilaindiyarmakkalkatchi.org</a></p>
         <p><a href="contact.html">Contact &amp; Membership Form &rarr;</a></p>
       </div>
     </div>
@@ -374,7 +288,7 @@
     </div>
     <div class="dialog-body">
       <figure>
-        <img src="assets/party-logo.jpg" alt="" data-lightbox-img style="inline-size: 100%; block-size: auto; border-radius: var(--radius-sm);">
+        <img src="assets/party-logo.jpg" alt="" data-lightbox-img style="inline-size: 100%; block-size: auto; border-radius: var(--radius-xs);">
         <figcaption data-lightbox-caption style="margin-block-start: 0.75rem; color: var(--color-ink-muted);"></figcaption>
       </figure>
     </div>

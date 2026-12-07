@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+Tamil:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@500;700&family=Playfair+Display:wght@600;700&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="script.js"></script>
 </head>
@@ -17,11 +17,11 @@
 
   <div class="utility-bar">
     <div class="container utility-inner">
-      <span class="utility-badge"><span class="utility-dot" aria-hidden="true"></span> Official All-India Portal &bull; <span lang="ta">அகில இந்தியர் மக்கள் கட்சி</span></span>
+      <span class="utility-title">All-India National Portal &bull; <span lang="ta">அகில இந்தியர் மக்கள் கட்சி</span> (AIMK)</span>
       <div class="utility-links">
         <a href="committees.html">Committees Directory</a>
         <a href="press-releases.html">Press Releases</a>
-        <a href="social.html">Official Social Channels</a>
+        <a href="social.html">Official Channels</a>
       </div>
     </div>
   </div>
@@ -49,7 +49,7 @@
 
         <ul id="site-menu" class="site-menu" popover="auto">
           <li class="drawer-top">
-            <span class="drawer-brand">AIMK National Menu</span>
+            <span class="drawer-brand">Ahilaindiyarmakkalkatchi</span>
             <button type="button" class="drawer-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close navigation menu">&times;</button>
           </li>
           <li><a href="index.html">Home</a></li>
@@ -92,7 +92,7 @@
               <li><a href="social.html">Social Media Integration</a></li>
             </ul>
           </li>
-          <li><a href="contact.html" class="nav-cta">Join / Contact Us</a></li>
+          <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
         </ul>
       </nav>
     </div>
@@ -122,23 +122,23 @@
           <h2>How AIMK Organizes Across India</h2>
         </div>
 
-        <ul class="grid-3">
-          <li class="card card-accent-top reveal-card">
-            <span class="tag">Tier 1</span>
+        <ol class="ruled-grid">
+          <li class="ruled-cell">
+            <span class="pillar-num" aria-hidden="true">01</span>
             <h3>State &amp; UT Committees</h3>
             <p>Coordinate state-level policy charters, regional leadership teams, and inter-district organizational conferences.</p>
           </li>
-          <li class="card card-accent-top reveal-card">
-            <span class="tag">Tier 2</span>
+          <li class="ruled-cell">
+            <span class="pillar-num" aria-hidden="true">02</span>
             <h3>District Committees</h3>
-            <p>Supervise citizen grievance desks, municipal/panchayat outreach, and district membership verification.</p>
+            <p>Supervise citizen grievance desks, municipal &amp; panchayat outreach, and district membership verification.</p>
           </li>
-          <li class="card card-red-top reveal-card">
-            <span class="tag tag-red">Tier 3</span>
+          <li class="ruled-cell">
+            <span class="pillar-num" aria-hidden="true">03</span>
             <h3>Constituency &amp; Booth Units</h3>
             <p>Parliamentary and Assembly constituency teams directly engaging households, youth, farmers, and local workers.</p>
           </li>
-        </ul>
+        </ol>
       </div>
     </section>
 
@@ -147,7 +147,7 @@
         <div class="section-header">
           <p class="eyebrow">National Directory</p>
           <h2>All-India Committee Directory</h2>
-          <p class="section-intro">Filter by geographical zone or search by State, Union Territory, District Hub, or Constituency Coordination Desk.</p>
+          <p class="section-intro">Filter by geographical zone or search by State, Union Territory, or District Hub.</p>
         </div>
 
         <search>
@@ -183,8 +183,8 @@
                 <th scope="col">State / Union Territory</th>
                 <th scope="col">Zone</th>
                 <th scope="col">District Hubs</th>
-                <th scope="col">Constituency Desk Status</th>
-                <th scope="col">Coordinator Slot</th>
+                <th scope="col">Constituency Coverage</th>
+                <th scope="col">Committee Unit</th>
               </tr>
             </thead>
             <tbody>
@@ -192,92 +192,92 @@
                 <th scope="row">Tamil Nadu</th>
                 <td data-label="Zone">South India</td>
                 <td data-label="District Hubs">Chennai, Coimbatore, Madurai, Salem, Tiruchirappalli</td>
-                <td data-label="Constituency Desk">All 39 Lok Sabha &amp; 234 Assembly Desks</td>
-                <td data-label="Coordinator">[State Committee Desk]</td>
+                <td data-label="Constituency Coverage">39 Lok Sabha &amp; 234 Assembly Desks</td>
+                <td data-label="Committee Unit">Tamil Nadu State Committee</td>
               </tr>
               <tr data-filter-item data-zone="south">
                 <th scope="row">Puducherry</th>
                 <td data-label="Zone">South India</td>
                 <td data-label="District Hubs">Puducherry, Karaikal, Mahe, Yanam</td>
-                <td data-label="Constituency Desk">1 Lok Sabha &amp; 30 Assembly Desks</td>
-                <td data-label="Coordinator">[UT Committee Desk]</td>
+                <td data-label="Constituency Coverage">1 Lok Sabha &amp; 30 Assembly Desks</td>
+                <td data-label="Committee Unit">Puducherry UT Committee</td>
               </tr>
               <tr data-filter-item data-zone="south">
                 <th scope="row">Karnataka</th>
                 <td data-label="Zone">South India</td>
                 <td data-label="District Hubs">Bengaluru, Mysuru, Hubballi-Dharwad, Mangaluru</td>
-                <td data-label="Constituency Desk">Regional Coordination Active</td>
-                <td data-label="Coordinator">[State Committee Desk]</td>
+                <td data-label="Constituency Coverage">Regional Parliamentary &amp; District Desks</td>
+                <td data-label="Committee Unit">Karnataka State Committee</td>
               </tr>
               <tr data-filter-item data-zone="south">
                 <th scope="row">Kerala</th>
                 <td data-label="Zone">South India</td>
                 <td data-label="District Hubs">Thiruvananthapuram, Kochi, Kozhikode, Thrissur</td>
-                <td data-label="Constituency Desk">Regional Coordination Active</td>
-                <td data-label="Coordinator">[State Committee Desk]</td>
+                <td data-label="Constituency Coverage">Regional Parliamentary &amp; District Desks</td>
+                <td data-label="Committee Unit">Kerala State Committee</td>
               </tr>
               <tr data-filter-item data-zone="south">
                 <th scope="row">Andhra Pradesh &amp; Telangana</th>
                 <td data-label="Zone">South India</td>
                 <td data-label="District Hubs">Hyderabad, Visakhapatnam, Vijayawada, Warangal</td>
-                <td data-label="Constituency Desk">Regional Coordination Active</td>
-                <td data-label="Coordinator">[State Committee Desk]</td>
+                <td data-label="Constituency Coverage">Regional Parliamentary &amp; District Desks</td>
+                <td data-label="Committee Unit">Telugu States Coordination Unit</td>
               </tr>
               <tr data-filter-item data-zone="north">
                 <th scope="row">Delhi (NCT)</th>
                 <td data-label="Zone">North India</td>
                 <td data-label="District Hubs">New Delhi, Central, South, East, West Delhi</td>
-                <td data-label="Constituency Desk">National Liaison &amp; 7 Lok Sabha Desks</td>
-                <td data-label="Coordinator">[National Liaison Desk]</td>
+                <td data-label="Constituency Coverage">National Liaison &amp; 7 Lok Sabha Desks</td>
+                <td data-label="Committee Unit">Delhi State &amp; National Liaison</td>
               </tr>
               <tr data-filter-item data-zone="north">
                 <th scope="row">Uttar Pradesh &amp; Uttarakhand</th>
                 <td data-label="Zone">North India</td>
                 <td data-label="District Hubs">Lucknow, Varanasi, Kanpur, Prayagraj, Dehradun</td>
-                <td data-label="Constituency Desk">Zonal Enrollment Open</td>
-                <td data-label="Coordinator">[Zonal Committee Desk]</td>
+                <td data-label="Constituency Coverage">Zonal District Enrollment Desks</td>
+                <td data-label="Committee Unit">Northern Zonal Committee</td>
               </tr>
               <tr data-filter-item data-zone="north">
                 <th scope="row">Punjab, Haryana &amp; Chandigarh</th>
                 <td data-label="Zone">North India</td>
                 <td data-label="District Hubs">Chandigarh, Ludhiana, Amritsar, Gurugram</td>
-                <td data-label="Constituency Desk">Zonal Enrollment Open</td>
-                <td data-label="Coordinator">[Zonal Committee Desk]</td>
+                <td data-label="Constituency Coverage">Zonal District Enrollment Desks</td>
+                <td data-label="Committee Unit">North-West Zonal Committee</td>
               </tr>
               <tr data-filter-item data-zone="west">
                 <th scope="row">Maharashtra &amp; Goa</th>
                 <td data-label="Zone">West India</td>
                 <td data-label="District Hubs">Mumbai, Pune, Nagpur, Nashik, Panaji</td>
-                <td data-label="Constituency Desk">Regional Coordination Active</td>
-                <td data-label="Coordinator">[State Committee Desk]</td>
+                <td data-label="Constituency Coverage">Regional Parliamentary &amp; District Desks</td>
+                <td data-label="Committee Unit">Maharashtra &amp; Goa Committee</td>
               </tr>
               <tr data-filter-item data-zone="west">
                 <th scope="row">Gujarat &amp; Rajasthan</th>
                 <td data-label="Zone">West India</td>
                 <td data-label="District Hubs">Ahmedabad, Surat, Jaipur, Jodhpur, Udaipur</td>
-                <td data-label="Constituency Desk">Zonal Enrollment Open</td>
-                <td data-label="Coordinator">[Zonal Committee Desk]</td>
+                <td data-label="Constituency Coverage">Zonal District Enrollment Desks</td>
+                <td data-label="Committee Unit">Western Zonal Committee</td>
               </tr>
               <tr data-filter-item data-zone="central">
                 <th scope="row">Madhya Pradesh &amp; Chhattisgarh</th>
                 <td data-label="Zone">Central India</td>
                 <td data-label="District Hubs">Bhopal, Indore, Jabalpur, Raipur, Bilaspur</td>
-                <td data-label="Constituency Desk">Zonal Enrollment Open</td>
-                <td data-label="Coordinator">[Zonal Committee Desk]</td>
+                <td data-label="Constituency Coverage">Zonal District Enrollment Desks</td>
+                <td data-label="Committee Unit">Central Zonal Committee</td>
               </tr>
               <tr data-filter-item data-zone="east">
                 <th scope="row">West Bengal, Bihar, Jharkhand &amp; Odisha</th>
                 <td data-label="Zone">East India</td>
                 <td data-label="District Hubs">Kolkata, Patna, Ranchi, Bhubaneswar, Cuttack</td>
-                <td data-label="Constituency Desk">Zonal Enrollment Open</td>
-                <td data-label="Coordinator">[Zonal Committee Desk]</td>
+                <td data-label="Constituency Coverage">Zonal District Enrollment Desks</td>
+                <td data-label="Committee Unit">Eastern Zonal Committee</td>
               </tr>
               <tr data-filter-item data-zone="northeast">
                 <th scope="row">Assam &amp; North-Eastern States</th>
                 <td data-label="Zone">North-East India</td>
                 <td data-label="District Hubs">Guwahati, Shillong, Imphal, Agartala, Aizawl</td>
-                <td data-label="Constituency Desk">Regional Outreach Desk</td>
-                <td data-label="Coordinator">[North-East Desk]</td>
+                <td data-label="Constituency Coverage">Regional Outreach &amp; District Desks</td>
+                <td data-label="Committee Unit">North-East Zonal Committee</td>
               </tr>
             </tbody>
           </table>
@@ -328,7 +328,8 @@
       </nav>
       <div class="footer-contact">
         <h2>National Secretariat</h2>
-        <p>Email: <a href="mailto:contact@example.org">contact@example.org</a></p>
+        <p>Central Secretariat, New Delhi &amp; Chennai</p>
+        <p>Email: <a href="mailto:secretariat@ahilaindiyarmakkalkatchi.org">secretariat@ahilaindiyarmakkalkatchi.org</a></p>
         <p><a href="contact.html">Contact &amp; Membership Form &rarr;</a></p>
       </div>
     </div>

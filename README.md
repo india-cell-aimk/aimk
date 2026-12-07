@@ -1,31 +1,29 @@
 # Ahilaindiyarmakkalkatchi (AIMK)
 
-Official multi-page static civic portal for **Ahilaindiyarmakkalkatchi (AIMK)** / **அகில இந்தியர் மக்கள் கட்சி**, an all-India political party led by **PMK Senthilkumar**.
+Official multi-page static portal for **Ahilaindiyarmakkalkatchi (AIMK)** / **அகில இந்தியர் மக்கள் கட்சி**, an all-India political party led by **PMK Senthilkumar**.
 
-## Dedicated Pages
+## Pages
 
-- `index.html` — Home Page (national overview, leader spotlight, portal directory, latest bulletins)
-- `about.html` — About the Party (all-India identity, official flag symbolism, National Charter dialog)
-- `vision.html` — Vision & Mission (national vision, mission, Six National Policy Pillars)
-- `leadership.html` — Party Leadership (Party Leader PMK Senthilkumar, National Executive slots, All-India Wings)
-- `committees.html` — State, District & Constituency Committees (filterable all-India zonal directory table)
-- `news.html` — Latest News & Announcements (filterable circular & news feed)
-- `events.html` — Events & Campaigns (filterable national & state campaign schedule)
-- `gallery.html` — Photo & Video Gallery (media filters, photo lightbox dialog, accessible video transcript slots)
-- `press-releases.html` — Press Releases (searchable archive table + statement reader dialog)
-- `contact.html` — Contact Us (National Secretariat, all-India 28 States + 8 UTs membership & inquiry form, FAQ)
-- `social.html` — Social Media Integration (verified channel registry, hashtag copy kit, anti-impersonation advisory)
+- `index.html` — Home Page
+- `about.html` — About the Party
+- `vision.html` — Vision & Mission
+- `leadership.html` — Party Leadership
+- `committees.html` — State, District & Constituency Committees
+- `news.html` — Latest News & Announcements
+- `events.html` — Events & Campaigns
+- `gallery.html` — Photo & Video Gallery
+- `press-releases.html` — Press Releases
+- `contact.html` — Contact Us & Membership Form
+- `social.html` — Social Media Integration
 
-## Shared Assets
+## Assets
 
-- `styles.css` — Layered CSS (`@layer`) using Sky Blue (`#0099db`), Black (`#111827`), and Red (`#dc2626`) party colors, responsive dropdown navbar, accessible responsive tables, and `:user-invalid` validation styles.
-- `script.js` — Shared responsive multi-level navbar, dialog/lightbox manager, live search/filter controllers, accessible form validation, and clipboard helper.
-- `assets/party-logo.jpg` & `assets/favicon.svg` — Official party flag/logo and matching favicon.
+- `styles.css` — Layered editorial stylesheet with mobile navigation drawer, sticky mobile action bar, ruled architectural grids, and responsive tables.
+- `script.js` — Navigation measurement, single-play hero flag video control, interactive filtering, native `<dialog>` viewers, and accessible form validation.
+- `assets/party-logo.jpg`, `assets/party-flag-video.mp4`, `assets/favicon.svg` — Official party flag, emblem video, and favicon.
 
 ## Local Preview
 
 ```bash
-python3 -m http.server 8080
+python3 -m http.server 3210
 ```
-
-Then open `http://localhost:8080`.

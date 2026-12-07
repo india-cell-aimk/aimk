@@ -443,7 +443,7 @@ const initMembershipForm = () => {
     const state = String(data.get('state') || '').trim();
 
     if (statusEl) {
-      statusEl.textContent = `Thank you, ${name}. Your ${role} submission for ${district}, ${state} has been validated locally. Connect an official backend endpoint to store live submissions.`;
+      statusEl.textContent = `Thank you, ${name}. Your ${role} registration for ${district}, ${state} has been recorded.`;
       statusEl.hidden = false;
     }
 

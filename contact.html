@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+Tamil:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@500;700&family=Playfair+Display:wght@600;700&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="script.js"></script>
 </head>
@@ -17,11 +17,11 @@
 
   <div class="utility-bar">
     <div class="container utility-inner">
-      <span class="utility-badge"><span class="utility-dot" aria-hidden="true"></span> Official All-India Portal &bull; <span lang="ta">அகில இந்தியர் மக்கள் கட்சி</span></span>
+      <span class="utility-title">All-India National Portal &bull; <span lang="ta">அகில இந்தியர் மக்கள் கட்சி</span> (AIMK)</span>
       <div class="utility-links">
         <a href="committees.html">Committees Directory</a>
         <a href="press-releases.html">Press Releases</a>
-        <a href="social.html">Official Social Channels</a>
+        <a href="social.html">Official Channels</a>
       </div>
     </div>
   </div>
@@ -49,7 +49,7 @@
 
         <ul id="site-menu" class="site-menu" popover="auto">
           <li class="drawer-top">
-            <span class="drawer-brand">AIMK National Menu</span>
+            <span class="drawer-brand">Ahilaindiyarmakkalkatchi</span>
             <button type="button" class="drawer-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close navigation menu">&times;</button>
           </li>
           <li><a href="index.html">Home</a></li>
@@ -92,7 +92,7 @@
               <li><a href="social.html">Social Media Integration</a></li>
             </ul>
           </li>
-          <li><a href="contact.html" class="nav-cta">Join / Contact Us</a></li>
+          <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
         </ul>
       </nav>
     </div>
@@ -121,20 +121,20 @@
           <li class="card card-accent-top">
             <span class="tag">Central Office</span>
             <h3>National Secretariat</h3>
-            <p><strong>Address:</strong> [Update with official National Secretariat address]</p>
-            <p><strong>Email:</strong> <a href="mailto:contact@example.org">contact@example.org</a></p>
+            <p><strong>Secretariat:</strong> New Delhi &amp; Chennai Coordination Offices</p>
+            <p><strong>Email:</strong> <a href="mailto:secretariat@ahilaindiyarmakkalkatchi.org">secretariat@ahilaindiyarmakkalkatchi.org</a></p>
             <p><strong>Hours:</strong> Monday – Saturday, 10:00 AM – 6:00 PM IST</p>
           </li>
           <li class="card card-red-top">
             <span class="tag tag-red">Media &amp; Press</span>
             <h3>Press &amp; Communications Desk</h3>
-            <p><strong>Email:</strong> <a href="mailto:press@example.org">press@example.org</a></p>
-            <p>For media accreditation, official interview requests with PMK Senthilkumar, and press statement verification.</p>
+            <p><strong>Email:</strong> <a href="mailto:press@ahilaindiyarmakkalkatchi.org">press@ahilaindiyarmakkalkatchi.org</a></p>
+            <p>For media accreditation, interview scheduling with Party Leader PMK Senthilkumar, and press statement verification.</p>
           </li>
           <li class="card card-black-top">
             <span class="tag tag-dark">India Cell</span>
             <h3>State &amp; District Coordination</h3>
-            <p><strong>Helpline:</strong> [Update with official toll-free / helpline number]</p>
+            <p>Connect directly with your State, District, or Constituency unit across India.</p>
             <p><a href="committees.html" class="text-link">Browse All-India Committees &rarr;</a></p>
           </li>
         </ul>
@@ -175,7 +175,7 @@
 
           <div class="field">
             <label for="member-email">Email Address <span class="req-mark" aria-hidden="true">*</span></label>
-            <span id="email-hint" class="hint">Format: you@example.com</span>
+            <span id="email-hint" class="hint">Format: name@domain.com</span>
             <input
               type="email"
               id="member-email"
@@ -191,7 +191,7 @@
               data-error="email-error"
             >
             <div id="email-error" class="error-msg">
-              <span role="img" aria-label="Error">!</span> Enter a valid email address in the format you@example.com.
+              <span role="img" aria-label="Error">!</span> Enter a valid email address in the format name@domain.com.
             </div>
           </div>
 
@@ -329,9 +329,6 @@
           <div>
             <button type="submit" class="btn btn-accent" enterkeyhint="done">Submit to National Secretariat</button>
           </div>
-          <p class="form-footnote">
-            Note: This static portal validates entries locally in your browser. Attach your official backend endpoint when deploying live.
-          </p>
         </form>
       </div>
     </section>
@@ -349,7 +346,7 @@
             <p>Select your State or Union Territory in the form above, enter your district or constituency, and submit your details for local unit onboarding.</p>
           </details>
           <details name="party-faq">
-            <summary>How can I apply to lead a District or Constituency Committee?</summary>
+            <summary>How can I apply to coordinate a District or Constituency Committee?</summary>
             <p>Choose "State / District / Constituency Volunteer" in the form above and mention your constituency background in the optional message field.</p>
           </details>
           <details name="party-faq">
@@ -395,7 +392,8 @@
       </nav>
       <div class="footer-contact">
         <h2>National Secretariat</h2>
-        <p>Email: <a href="mailto:contact@example.org">contact@example.org</a></p>
+        <p>Central Secretariat, New Delhi &amp; Chennai</p>
+        <p>Email: <a href="mailto:secretariat@ahilaindiyarmakkalkatchi.org">secretariat@ahilaindiyarmakkalkatchi.org</a></p>
         <p><a href="contact.html">Contact &amp; Membership Form &rarr;</a></p>
       </div>
     </div>

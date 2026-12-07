@@ -4,14 +4,72 @@ if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
   });
 }
 
+const currentFileName = () => {
+  const path = window.location.pathname.split('/').pop();
+  return path && path.length > 0 ? path : 'index.html';
+};
+
 const initNavbar = () => {
   const header = document.querySelector('.site-header');
   const inner = document.querySelector('.header-inner');
   const menu = document.getElementById('site-menu');
   if (!header || !inner || !menu) return;
 
+  // Highlight active page link and parent dropdown trigger
+  const current = currentFileName();
+  menu.querySelectorAll('a[href]').forEach((link) => {
+    const href = link.getAttribute('href');
+    if (href === current || (current === 'index.html' && href === 'index.html')) {
+      link.setAttribute('aria-current', 'page');
+      const dropdown = link.closest('.nav-dropdown');
+      const trigger = dropdown?.querySelector('.dropdown-trigger');
+      trigger?.classList.add('is-active');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+
+  const dropdowns = [...menu.querySelectorAll('.nav-dropdown')];
+  const supportsPositionArea = CSS.supports('position-area', 'block-end');
   let lastHeaderWidth = 0;
   let rafId = 0;
+
+  const positionFallbackSubmenu = (trigger, submenu) => {
+    if (supportsPositionArea) return;
+    const tRect = trigger.getBoundingClientRect();
+    const sRect = submenu.getBoundingClientRect();
+    let top = tRect.bottom + 8;
+    if (top + sRect.height > window.innerHeight && tRect.top - sRect.height - 8 >= 0) {
+      top = tRect.top - sRect.height - 8;
+    }
+    const maxLeft = Math.max(0, window.innerWidth - sRect.width - 8);
+    const left = Math.min(Math.max(8, tRect.left), maxLeft);
+    submenu.style.top = `${top}px`;
+    submenu.style.left = `${left}px`;
+  };
+
+  const syncDropdowns = (isWide) => {
+    dropdowns.forEach((item) => {
+      const trigger = item.querySelector('.dropdown-trigger');
+      const submenu = item.querySelector('.dropdown-list');
+      if (!trigger || !submenu) return;
+
+      if (isWide) {
+        submenu.setAttribute('popover', 'auto');
+        submenu.hidden = false;
+        trigger.setAttribute('popovertarget', submenu.id);
+        trigger.setAttribute('aria-expanded', submenu.matches(':popover-open') ? 'true' : 'false');
+      } else {
+        if (submenu.matches(':popover-open')) {
+          submenu.hidePopover?.();
+        }
+        submenu.removeAttribute('popover');
+        trigger.removeAttribute('popovertarget');
+        submenu.hidden = true;
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  };
 
   const measureLayout = () => {
     const wasOpen = !header.classList.contains('is-wide') && menu.matches(':popover-open');
@@ -23,12 +81,14 @@ const initNavbar = () => {
 
     header.classList.add('is-wide');
     menu.removeAttribute('popover');
+    syncDropdowns(true);
 
     const fitsWide = inner.scrollWidth <= inner.clientWidth;
 
     if (!fitsWide) {
       header.classList.remove('is-wide');
       menu.setAttribute('popover', 'auto');
+      syncDropdowns(false);
       if (wasOpen && typeof menu.showPopover === 'function') {
         menu.showPopover();
       }
@@ -40,51 +100,170 @@ const initNavbar = () => {
     });
   };
 
-  const handleResize = () => {
+  const observer = new ResizeObserver(() => {
     const currentWidth = header.clientWidth;
     const isWide = header.classList.contains('is-wide');
     if (isWide || currentWidth > lastHeaderWidth) {
       measureLayout();
     }
     lastHeaderWidth = currentWidth;
-  };
+  });
 
-  const observer = new ResizeObserver(handleResize);
   observer.observe(header);
   observer.observe(menu);
-
   measureLayout();
 
-  // Close mobile popover menu when selecting an in-page link
-  menu.addEventListener('click', (event) => {
-    const link = event.target.closest('a[href^="#"]');
-    if (!link) return;
+  // Dropdown behavior for both wide popovers and narrow inline disclosures
+  dropdowns.forEach((item) => {
+    const trigger = item.querySelector('.dropdown-trigger');
+    const submenu = item.querySelector('.dropdown-list');
+    if (!trigger || !submenu) return;
 
-    menu.querySelectorAll('a[aria-current="page"]').forEach((el) => {
-      el.removeAttribute('aria-current');
+    let isHoverPreview = false;
+
+    submenu.addEventListener('toggle', (event) => {
+      if (!header.classList.contains('is-wide')) return;
+      const isOpen = event.newState === 'open';
+      trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if (isOpen) {
+        positionFallbackSubmenu(trigger, submenu);
+      } else {
+        isHoverPreview = false;
+      }
     });
-    link.setAttribute('aria-current', 'page');
 
-    if (!header.classList.contains('is-wide') && menu.matches(':popover-open')) {
-      menu.hidePopover?.();
+    trigger.addEventListener('click', (event) => {
+      if (header.classList.contains('is-wide')) {
+        if (isHoverPreview && submenu.matches(':popover-open')) {
+          isHoverPreview = false;
+          event.preventDefault();
+        }
+        return;
+      }
+      const nextHidden = !submenu.hidden;
+      submenu.hidden = nextHidden;
+      trigger.setAttribute('aria-expanded', nextHidden ? 'false' : 'true');
+    });
+
+    item.addEventListener('pointerenter', (event) => {
+      if (!header.classList.contains('is-wide')) return;
+      if (!window.matchMedia('(hover: hover)').matches || event.pointerType === 'touch') return;
+      if (!submenu.matches(':popover-open')) {
+        isHoverPreview = true;
+        submenu.showPopover?.({ source: trigger });
+      }
+    });
+
+    item.addEventListener('pointerleave', () => {
+      if (!header.classList.contains('is-wide')) return;
+      if (isHoverPreview && submenu.matches(':popover-open')) {
+        submenu.hidePopover?.();
+      }
+      isHoverPreview = false;
+    });
+
+    item.addEventListener('focusout', (event) => {
+      if (!header.classList.contains('is-wide')) return;
+      if (event.relatedTarget && !item.contains(event.relatedTarget) && submenu.matches(':popover-open')) {
+        submenu.hidePopover?.();
+      }
+    });
+  });
+};
+
+const initDialogs = () => {
+  // Generic static opener buttons via data-dialog-open="<dialog-id>"
+  document.addEventListener('click', (event) => {
+    const openTrigger = event.target.closest('[data-dialog-open]');
+    if (openTrigger) {
+      const dialog = document.getElementById(openTrigger.dataset.dialogOpen);
+      if (!dialog) return;
+
+      // Photo lightbox population
+      if (openTrigger.dataset.photoSrc) {
+        const img = dialog.querySelector('[data-lightbox-img]');
+        const caption = dialog.querySelector('[data-lightbox-caption]');
+        const title = dialog.querySelector('[data-dialog-title]');
+        if (img) {
+          img.src = openTrigger.dataset.photoSrc;
+          img.alt = openTrigger.dataset.photoAlt || '';
+        }
+        if (title) title.textContent = openTrigger.dataset.photoTitle || 'Gallery Item';
+        if (caption) caption.textContent = openTrigger.dataset.photoCaption || '';
+      }
+
+      // Press release reader population
+      if (openTrigger.dataset.prTitle) {
+        const title = dialog.querySelector('[data-dialog-title]');
+        const meta = dialog.querySelector('[data-pr-meta]');
+        const body = dialog.querySelector('[data-pr-body]');
+        if (title) title.textContent = openTrigger.dataset.prTitle;
+        if (meta) {
+          meta.textContent = `${openTrigger.dataset.prId || ''} • ${openTrigger.dataset.prDate || ''}`;
+        }
+        if (body) body.textContent = openTrigger.dataset.prBody || '';
+      }
+
+      dialog.showModal?.();
+      return;
+    }
+
+    const closeTrigger = event.target.closest('[data-dialog-close]');
+    if (closeTrigger) {
+      closeTrigger.closest('dialog')?.close();
     }
   });
 };
 
-const initCharterDialog = () => {
-  const dialog = document.getElementById('charter-dialog');
-  const openBtn = document.getElementById('open-charter-btn');
-  const closeBtn = document.getElementById('close-charter-btn');
-  if (!dialog || !openBtn) return;
+const initFilterContainers = () => {
+  document.querySelectorAll('[data-filter-root]').forEach((root) => {
+    const items = [...root.querySelectorAll('[data-filter-item]')];
+    const searchInput = root.querySelector('[data-filter-search]');
+    const selectInput = root.querySelector('[data-filter-select]');
+    const pills = [...root.querySelectorAll('[data-filter-pill]')];
+    const countEl = root.querySelector('[data-filter-count]');
+    const emptyEl = root.querySelector('[data-filter-empty]');
+    let activeCategory = 'all';
 
-  openBtn.addEventListener('click', () => {
-    if (typeof dialog.showModal === 'function') {
-      dialog.showModal();
-    }
-  });
+    const applyFilter = () => {
+      const query = (searchInput?.value || '').trim().toLowerCase();
+      const selectVal = (selectInput?.value || 'all').toLowerCase();
+      let visible = 0;
 
-  closeBtn?.addEventListener('click', () => {
-    dialog.close();
+      items.forEach((item) => {
+        const itemCat = (item.dataset.category || '').toLowerCase();
+        const itemZone = (item.dataset.zone || '').toLowerCase();
+        const text = item.textContent.toLowerCase();
+
+        const matchesCategory = activeCategory === 'all' || itemCat === activeCategory;
+        const matchesSelect = selectVal === 'all' || itemZone === selectVal;
+        const matchesQuery = !query || text.includes(query);
+
+        const show = matchesCategory && matchesSelect && matchesQuery;
+        item.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      if (countEl) {
+        countEl.textContent = `Showing ${visible} of ${items.length} entries`;
+      }
+      if (emptyEl) {
+        emptyEl.hidden = visible > 0;
+      }
+    };
+
+    searchInput?.addEventListener('input', applyFilter);
+    selectInput?.addEventListener('change', applyFilter);
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        activeCategory = (pill.dataset.filterPill || 'all').toLowerCase();
+        pills.forEach((p) => p.setAttribute('aria-pressed', p === pill ? 'true' : 'false'));
+        applyFilter();
+      });
+    });
+
+    applyFilter();
   });
 };
 
@@ -171,7 +350,6 @@ const initMembershipForm = () => {
     input.classList.toggle('user-valid-fallback', isValid);
   };
 
-  // Initialize aria-invalid="false" on validated controls
   form.querySelectorAll('input:not([type="radio"]), select, textarea').forEach((el) => {
     syncAria(el);
   });
@@ -252,23 +430,42 @@ const initMembershipForm = () => {
     }
 
     if (!form.checkValidity()) {
-      const firstInvalid = form.querySelector(':invalid');
-      firstInvalid?.focus();
+      form.querySelector(':invalid')?.focus();
       return;
     }
 
     const data = new FormData(form);
     const name = String(data.get('name') || '').trim();
-    const role = String(data.get('role') || 'Member');
+    const role = String(data.get('role') || 'Inquiry');
     const district = String(data.get('district') || '').trim();
     const state = String(data.get('state') || '').trim();
 
     if (statusEl) {
-      statusEl.textContent = `Thank you, ${name}. Your ${role} pledge for ${district}, ${state} has been validated. Connect a backend form service to record live submissions.`;
+      statusEl.textContent = `Thank you, ${name}. Your ${role} submission for ${district}, ${state} has been validated locally. Connect an official backend endpoint to store live submissions.`;
       statusEl.hidden = false;
     }
 
     form.reset();
+  });
+};
+
+const initCopyButtons = () => {
+  document.addEventListener('click', async (event) => {
+    const btn = event.target.closest('[data-copy-text]');
+    if (!btn) return;
+    const text = btn.dataset.copyText;
+    const feedback = btn.parentElement?.querySelector('[data-copy-status]');
+    try {
+      await navigator.clipboard.writeText(text);
+      if (feedback) {
+        feedback.textContent = 'Copied to clipboard.';
+        setTimeout(() => {
+          feedback.textContent = '';
+        }, 2500);
+      }
+    } catch {
+      if (feedback) feedback.textContent = 'Copy manually from the box above.';
+    }
   });
 };
 
@@ -278,5 +475,7 @@ if (yearEl) {
 }
 
 initNavbar();
-initCharterDialog();
+initDialogs();
+initFilterContainers();
 initMembershipForm();
+initCopyButtons();

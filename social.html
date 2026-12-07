@@ -6,6 +6,9 @@
   <title>Social Media Integration | Ahilaindiyarmakkalkatchi (AIMK)</title>
   <meta name="description" content="Official verified social media channels, digital outreach toolkit, and live feed integration hub for Ahilaindiyarmakkalkatchi (AIMK).">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+Tamil:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="script.js"></script>
 </head>
@@ -14,7 +17,7 @@
 
   <div class="utility-bar">
     <div class="container utility-inner">
-      <span>Official All-India Portal &bull; <span lang="ta">அகில இந்தியர் மக்கள் கட்சி</span> (AIMK)</span>
+      <span class="utility-badge"><span class="utility-dot" aria-hidden="true"></span> Official All-India Portal &bull; <span lang="ta">அகில இந்தியர் மக்கள் கட்சி</span></span>
       <div class="utility-links">
         <a href="committees.html">Committees Directory</a>
         <a href="press-releases.html">Press Releases</a>
@@ -45,6 +48,10 @@
         </button>
 
         <ul id="site-menu" class="site-menu" popover="auto">
+          <li class="drawer-top">
+            <span class="drawer-brand">AIMK National Menu</span>
+            <button type="button" class="drawer-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close navigation menu">&times;</button>
+          </li>
           <li><a href="index.html">Home</a></li>
           <li class="nav-dropdown">
             <button class="dropdown-trigger" type="button" aria-expanded="false" aria-controls="party-submenu">
@@ -85,7 +92,7 @@
               <li><a href="social.html">Social Media Integration</a></li>
             </ul>
           </li>
-          <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+          <li><a href="contact.html" class="nav-cta">Join / Contact Us</a></li>
         </ul>
       </nav>
     </div>
@@ -119,37 +126,37 @@
         </div>
 
         <ul class="grid-3">
-          <li class="card card-accent-top">
+          <li class="card card-accent-top card-interactive reveal-card">
             <span class="tag">Microblogging</span>
             <h3>X (Formerly Twitter)</h3>
             <span class="social-handle">@AIMK_India [Update URL]</span>
             <p>Real-time national policy updates, press summaries, and public statements from Party Leader PMK Senthilkumar.</p>
           </li>
-          <li class="card card-accent-top">
+          <li class="card card-accent-top card-interactive reveal-card">
             <span class="tag">Video Broadcasts</span>
             <h3>YouTube Official Channel</h3>
             <span class="social-handle">AIMK Official [Update URL]</span>
             <p>Full speeches, national conclaves, press conferences, and district town-hall recordings.</p>
           </li>
-          <li class="card card-red-top">
+          <li class="card card-red-top card-interactive reveal-card">
             <span class="tag tag-red">Community Updates</span>
             <h3>Facebook &amp; Instagram</h3>
             <span class="social-handle">@ahilaindiyarmakkalkatchi [Update URL]</span>
             <p>Visual campaign highlights, State &amp; District Committee outreach stories, and youth dialogues.</p>
           </li>
-          <li class="card">
+          <li class="card card-interactive reveal-card">
             <span class="tag tag-green">Direct Broadcast</span>
             <h3>WhatsApp Official Channel</h3>
             <span class="social-handle">AIMK Citizen Updates [Invite Link]</span>
             <p>Verified circulars, event alerts, and multilingual policy digests directly on mobile.</p>
           </li>
-          <li class="card">
+          <li class="card card-interactive reveal-card">
             <span class="tag tag-dark">Broadcast Feed</span>
             <h3>Telegram Channel</h3>
             <span class="social-handle">t.me/aimk_official [Update URL]</span>
             <p>Press release PDFs, volunteer coordination announcements, and national schedule alerts.</p>
           </li>
-          <li class="card">
+          <li class="card card-interactive reveal-card">
             <span class="tag">Digital Cell</span>
             <h3>India Cell GitHub &amp; Web</h3>
             <span class="social-handle">github.com/india-cell-aimk</span>
@@ -171,7 +178,7 @@
           <div>
             <button
               type="button"
-              class="btn btn-primary btn-sm"
+              class="btn btn-dark btn-sm"
               data-copy-text="#Ahilaindiyarmakkalkatchi #AIMK #PMKSenthilkumar #PeopleFirstIndia"
             >
               Copy Official Hashtags
@@ -236,5 +243,24 @@
       <p>Party Leader: PMK Senthilkumar</p>
     </div>
   </footer>
+
+  <nav class="mobile-action-bar" aria-label="Quick Mobile Actions">
+    <a href="index.html">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="committees.html">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Committees</span>
+    </a>
+    <a href="news.html">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+      <span>News</span>
+    </a>
+    <a href="contact.html#membership-form" class="mobile-bar-cta">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+      <span>Join AIMK</span>
+    </a>
+  </nav>
 </body>
 </html>

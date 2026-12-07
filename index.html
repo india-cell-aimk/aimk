@@ -4,8 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Home | Ahilaindiyarmakkalkatchi (AIMK)</title>
-  <meta name="description" content="Official National Portal of Ahilaindiyarmakkalkatchi (AIMK), an all-India political party led by PMK Senthilkumar dedicated to transparent governance and inclusive national progress.">
+  <meta name="description" content="Official All-India Portal of Ahilaindiyarmakkalkatchi (AIMK), led by PMK Senthilkumar. Explore party policies, committees, news, events, and citizen membership.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+Tamil:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="script.js"></script>
 </head>
@@ -14,7 +17,7 @@
 
   <div class="utility-bar">
     <div class="container utility-inner">
-      <span>Official All-India Portal &bull; <span lang="ta">அகில இந்தியர் மக்கள் கட்சி</span> (AIMK)</span>
+      <span class="utility-badge"><span class="utility-dot" aria-hidden="true"></span> Official All-India Portal &bull; <span lang="ta">அகில இந்தியர் மக்கள் கட்சி</span></span>
       <div class="utility-links">
         <a href="committees.html">Committees Directory</a>
         <a href="press-releases.html">Press Releases</a>
@@ -35,13 +38,7 @@
       </a>
 
       <nav class="site-nav" aria-label="Primary">
-        <button
-          class="menu-button"
-          type="button"
-          popovertarget="site-menu"
-          popovertargetaction="toggle"
-          aria-controls="site-menu"
-        >
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="4" y1="7" x2="20" y2="7"/>
             <line x1="4" y1="12" x2="20" y2="12"/>
@@ -51,6 +48,10 @@
         </button>
 
         <ul id="site-menu" class="site-menu" popover="auto">
+          <li class="drawer-top">
+            <span class="drawer-brand">AIMK National Menu</span>
+            <button type="button" class="drawer-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close navigation menu">&times;</button>
+          </li>
           <li><a href="index.html" aria-current="page">Home</a></li>
           <li class="nav-dropdown">
             <button class="dropdown-trigger" type="button" aria-expanded="false" aria-controls="party-submenu">
@@ -91,40 +92,40 @@
               <li><a href="social.html">Social Media Integration</a></li>
             </ul>
           </li>
-          <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+          <li><a href="contact.html" class="nav-cta">Join / Contact Us</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="hero">
+    <section class="hero-rich">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">All-India National Political Party &bull; AIMK</p>
+          <p class="hero-pill">All-India National Political Party &bull; AIMK</p>
+          <span class="hero-tamil-sub" lang="ta">அகில இந்தியர் மக்கள் கட்சி</span>
           <h1 id="main-heading" tabindex="-1">Ahilaindiyarmakkalkatchi</h1>
           <p class="hero-lead">
-            A national people's movement under the leadership of <strong>PMK Senthilkumar</strong>, uniting citizens
-            across every State and Union Territory for honest governance, educational advancement, agricultural security,
-            and constitutional dignity.
+            A nationwide democratic movement led by <strong>PMK Senthilkumar</strong>, uniting every State and Union Territory
+            behind transparent administration, quality education, farmer dignity, and people-first governance.
           </p>
           <div class="hero-actions">
-            <a href="about.html" class="btn btn-primary">Explore Party Overview</a>
-            <a href="contact.html#membership-form" class="btn btn-accent">Join AIMK Movement</a>
-            <a href="vision.html" class="btn btn-secondary">Vision &amp; Mission</a>
+            <a href="contact.html#membership-form" class="btn btn-accent">Become a Member</a>
+            <a href="vision.html" class="btn btn-primary">Explore Vision &amp; Mission</a>
+            <a href="about.html" class="btn btn-outline-light">About AIMK</a>
           </div>
           <dl class="hero-metrics">
             <div>
-              <dt>National Scope</dt>
-              <dd>28 States &amp; 8 Union Territories</dd>
-            </div>
-            <div>
-              <dt>Party Leadership</dt>
+              <dt>Party Leader</dt>
               <dd>PMK Senthilkumar</dd>
             </div>
             <div>
-              <dt>Core Guiding Ethos</dt>
-              <dd>Equality, Integrity &amp; Service</dd>
+              <dt>National Presence</dt>
+              <dd>28 States &amp; 8 Union Territories</dd>
+            </div>
+            <div>
+              <dt>Guiding Ethos</dt>
+              <dd>Unity, Justice &amp; Progress</dd>
             </div>
           </dl>
         </div>
@@ -132,24 +133,32 @@
         <aside class="hero-emblem-card" aria-label="Official Party Emblem and National Flag">
           <img
             src="assets/party-logo.jpg"
-            alt="Official Ahilaindiyarmakkalkatchi (AIMK) party logo featuring அகில இந்தியர் மக்கள் கட்சி over a sky blue, black, and red flag with the outline map of India and Thiruvalluvar"
+            alt="Official Ahilaindiyarmakkalkatchi party logo featuring அகில இந்தியர் மக்கள் கட்சி over a sky blue, black, and red flag with the outline map of India and Thiruvalluvar"
             width="1024"
             height="753"
             fetchpriority="high"
             class="hero-emblem"
           >
           <p class="card-kicker">Official National Flag &amp; Emblem</p>
-          <p class="card-title"><span lang="ta">அகில இந்தியர் மக்கள் கட்சி</span></p>
+          <p class="card-title">People First. Progress Together.</p>
           <p class="card-note">
-            Sky Blue for aspiration &amp; unity, Black for dignity &amp; justice, Red for courage &amp; progress — united across the map of India.
+            Sky Blue for aspiration &amp; unity, Black for justice &amp; dignity, Red for courage &amp; progress across India.
           </p>
         </aside>
       </div>
     </section>
 
-    <section class="section section-alt">
+    <section class="bulletin-strip" aria-label="Official National Bulletin">
+      <div class="container bulletin-inner">
+        <span class="bulletin-label">Official Bulletin</span>
+        <p class="bulletin-text">All-India State, District &amp; Constituency Committee enrollment and volunteer registration is now open nationwide.</p>
+        <a href="committees.html" class="text-link">Browse Committees &rarr;</a>
+      </div>
+    </section>
+
+    <section class="section">
       <div class="container">
-        <div class="leader-spotlight">
+        <div class="leader-spotlight reveal-card">
           <div class="leader-monogram" aria-hidden="true">PS</div>
           <div>
             <span class="leader-role-badge">National Party Leader</span>
@@ -158,9 +167,38 @@
               "True national strength begins in every village, ward, and district—where governance listens first, serves honestly, and uplifts every family equally."
             </blockquote>
             <p>
-              Leading Ahilaindiyarmakkalkatchi's nationwide grassroots organization, policy formulation, and citizen outreach across India.
+              Leading Ahilaindiyarmakkalkatchi's all-India organization, policy committees, and grassroots listening initiatives across every zone of India.
             </p>
-            <p><a href="leadership.html" class="text-link">Read Leadership Profile &amp; Structure &rarr;</a></p>
+            <p style="margin-block-start: 0.5rem;">
+              <a href="leadership.html" class="text-link">Explore Leadership Profile &amp; Executive Wings &rarr;</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container editorial-split">
+        <div>
+          <img
+            src="assets/campaign-townhall.jpg"
+            alt="Indian citizens, students, elders, and rural residents participating in an outdoor civic town hall meeting"
+            width="1376"
+            height="768"
+            loading="lazy"
+            class="editorial-photo"
+          >
+        </div>
+        <div>
+          <p class="eyebrow">Grassroots Democracy Across India</p>
+          <h2>Listening to Every District, Serving Every Citizen</h2>
+          <p class="section-intro">
+            From rural agricultural belts to fast-growing urban corridors, AIMK builds policy directly from open citizen dialogues,
+            student &amp; worker forums, and transparent local committees.
+          </p>
+          <div style="margin-block-start: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
+            <a href="events.html" class="btn btn-dark">View Campaigns &amp; Town Halls</a>
+            <a href="committees.html" class="btn btn-secondary">Find Your State Committee</a>
           </div>
         </div>
       </div>
@@ -170,107 +208,94 @@
       <div class="container">
         <div class="section-header">
           <p class="eyebrow">National Portal Directory</p>
-          <h2>Explore All Party Sections</h2>
+          <h2>Explore Every Wing of the Party</h2>
           <p class="section-intro">
-            Navigate directly to dedicated institutional pages for governance policies, organizational committees, official media, and citizen services.
+            Dedicated portals for party ideology, leadership, nationwide committees, official announcements, media archives, and citizen engagement.
           </p>
         </div>
 
         <ul class="grid-3">
-          <li class="card card-accent-top">
+          <li class="card card-accent-top card-interactive reveal-card">
             <span class="tag">Party Identity</span>
             <h3>About the Party</h3>
-            <p>Explore our national mission, constitutional values, and the meaning behind our official flag and Thiruvalluvar emblem.</p>
+            <p>All-India mission, constitutional loyalty, and the full symbolism of our Sky Blue, Black, and Red flag.</p>
             <a href="about.html" class="text-link">Open About Page &rarr;</a>
           </li>
-          <li class="card card-accent-top">
+          <li class="card card-accent-top card-interactive reveal-card">
             <span class="tag">Policy Roadmap</span>
             <h3>Vision &amp; Mission</h3>
-            <p>Review AIMK's six national policy pillars covering education, healthcare, farmers, employment, clean governance, and social justice.</p>
+            <p>Our Six National Policy Pillars for schools, healthcare, water &amp; farmers, jobs, clean governance, and equity.</p>
             <a href="vision.html" class="text-link">Open Vision &amp; Mission &rarr;</a>
           </li>
-          <li class="card card-accent-top">
+          <li class="card card-accent-top card-interactive reveal-card">
             <span class="tag">Organization</span>
             <h3>State, District &amp; Constituency Committees</h3>
-            <p>Search our all-India committee directory across North, South, East, West, Central, and North-East zones.</p>
+            <p>Interactive all-India directory spanning North, South, East, West, Central, and North-East zones.</p>
             <a href="committees.html" class="text-link">View Committees Directory &rarr;</a>
           </li>
-          <li class="card card-red-top">
+          <li class="card card-red-top card-interactive reveal-card">
             <span class="tag tag-red">Updates</span>
             <h3>Latest News &amp; Announcements</h3>
-            <p>Stay informed on national circulars, policy updates, and party announcements across states.</p>
+            <p>National circulars, policy consultations, and district organizational updates across India.</p>
             <a href="news.html" class="text-link">Read Latest News &rarr;</a>
           </li>
-          <li class="card card-red-top">
+          <li class="card card-red-top card-interactive reveal-card">
             <span class="tag tag-red">Public Outreach</span>
             <h3>Events &amp; Campaigns</h3>
-            <p>Find schedules for national conclaves, citizen listening sessions, and grassroots volunteer drives.</p>
+            <p>Schedules for national conventions, farmer &amp; youth dialogues, and volunteer orientations.</p>
             <a href="events.html" class="text-link">View Events &amp; Campaigns &rarr;</a>
           </li>
-          <li class="card card-red-top">
+          <li class="card card-red-top card-interactive reveal-card">
             <span class="tag tag-red">Official Desk</span>
             <h3>Press Releases</h3>
-            <p>Access official AIMK statements, policy briefs, and verified media desk communications.</p>
+            <p>Verified statements, release numbers, and media desk communiques from the party.</p>
             <a href="press-releases.html" class="text-link">Read Press Releases &rarr;</a>
           </li>
-          <li class="card">
+          <li class="card card-black-top card-interactive reveal-card">
             <span class="tag tag-dark">Media Archive</span>
             <h3>Photo &amp; Video Gallery</h3>
-            <p>Browse official party visuals, flag showcase, and campaign briefings with full accessibility transcripts.</p>
+            <p>High-resolution campaign photography, convention highlights, and accessible video briefings.</p>
             <a href="gallery.html" class="text-link">Open Gallery &rarr;</a>
           </li>
-          <li class="card">
+          <li class="card card-black-top card-interactive reveal-card">
             <span class="tag tag-dark">Citizen Services</span>
             <h3>Contact Us &amp; Membership</h3>
-            <p>Connect with the National Secretariat, enroll as a member, or submit constituency feedback.</p>
+            <p>Connect with the National Secretariat, enroll across any State/UT, or submit constituency feedback.</p>
             <a href="contact.html" class="text-link">Open Contact Page &rarr;</a>
           </li>
-          <li class="card">
+          <li class="card card-black-top card-interactive reveal-card">
             <span class="tag tag-dark">Digital Cell</span>
             <h3>Social Media Integration</h3>
-            <p>Follow verified AIMK official handles, download campaign toolkits, and join official community channels.</p>
+            <p>Follow verified official AIMK channels, copy campaign hashtags, and verify authentic accounts.</p>
             <a href="social.html" class="text-link">Open Social Hub &rarr;</a>
           </li>
         </ul>
       </div>
     </section>
 
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">National Bulletins</p>
-          <h2>Recent Highlights</h2>
+    <section class="section section-dark">
+      <div class="container editorial-split">
+        <div>
+          <p class="eyebrow">National Convention &amp; Digital Outreach</p>
+          <h2>Be Part of a Transparent, People-First Movement</h2>
+          <p class="section-intro">
+            Join citizens across all 28 States and 8 Union Territories working for clean governance, quality education, and strong local representation.
+          </p>
+          <div style="margin-block-start: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
+            <a href="contact.html#membership-form" class="btn btn-primary">Enroll as a Member</a>
+            <a href="social.html" class="btn btn-outline-light">Follow Official Channels</a>
+          </div>
         </div>
-
-        <ul class="grid-3">
-          <li class="card">
-            <div class="meta-line">
-              <span class="tag">National Circular</span>
-              <time datetime="2026-12-01">Dec 01, 2026</time>
-            </div>
-            <h3>All-India Committee Expansion Drive</h3>
-            <p>Organizational onboarding opened for state, district, and parliamentary constituency coordinators nationwide.</p>
-            <a href="news.html" class="text-link">Read announcement &rarr;</a>
-          </li>
-          <li class="card">
-            <div class="meta-line">
-              <span class="tag tag-red">Campaign</span>
-              <time datetime="2026-12-15">Dec 15, 2026</time>
-            </div>
-            <h3>National Youth &amp; Farmers Dialogue</h3>
-            <p>Public listening town halls focused on skill-linked employment, crop pricing fairness, and irrigation security.</p>
-            <a href="events.html" class="text-link">See campaign schedule &rarr;</a>
-          </li>
-          <li class="card">
-            <div class="meta-line">
-              <span class="tag tag-dark">Press Statement</span>
-              <time datetime="2026-11-28">Nov 28, 2026</time>
-            </div>
-            <h3>Statement on Transparent Public Governance</h3>
-            <p>Official press note outlining AIMK's commitment to open civic audits and citizen service timelines.</p>
-            <a href="press-releases.html" class="text-link">Read press release &rarr;</a>
-          </li>
-        </ul>
+        <div>
+          <img
+            src="assets/national-convention.jpg"
+            alt="Delegates gathered at an Indian national political convention hall illuminated in blue and crimson stage lighting"
+            width="1376"
+            height="768"
+            loading="lazy"
+            class="editorial-photo"
+          >
+        </div>
       </div>
     </section>
   </main>
@@ -289,7 +314,6 @@
           An all-India political party led by PMK Senthilkumar, committed to grassroots democracy, constitutional values, and inclusive national progress.
         </p>
       </div>
-
       <nav class="footer-nav" aria-label="Footer Party Links">
         <h2>Party &amp; Organization</h2>
         <ul>
@@ -300,7 +324,6 @@
           <li><a href="committees.html">State, District &amp; Constituency Committees</a></li>
         </ul>
       </nav>
-
       <nav class="footer-nav" aria-label="Footer Media and News Links">
         <h2>News &amp; Media</h2>
         <ul>
@@ -311,19 +334,36 @@
           <li><a href="social.html">Social Media Integration</a></li>
         </ul>
       </nav>
-
       <div class="footer-contact">
         <h2>National Secretariat</h2>
-        <p>Central Office: [Update with official National Secretariat address, New Delhi / Chennai]</p>
+        <p>Central Office: [Update with official National Secretariat address]</p>
         <p>Email: <a href="mailto:contact@example.org">contact@example.org</a></p>
         <p><a href="contact.html">Contact &amp; Membership Form &rarr;</a></p>
       </div>
     </div>
-
     <div class="container footer-bottom">
       <p>&copy; <span id="current-year">2026</span> Ahilaindiyarmakkalkatchi (AIMK). All-India Official Portal.</p>
       <p>Party Leader: PMK Senthilkumar</p>
     </div>
   </footer>
+
+  <nav class="mobile-action-bar" aria-label="Quick Mobile Actions">
+    <a href="index.html">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="committees.html">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Committees</span>
+    </a>
+    <a href="news.html">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+      <span>News</span>
+    </a>
+    <a href="contact.html#membership-form" class="mobile-bar-cta">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+      <span>Join AIMK</span>
+    </a>
+  </nav>
 </body>
 </html>

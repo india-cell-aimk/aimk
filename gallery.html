@@ -6,6 +6,9 @@
   <title>Photo &amp; Video Gallery | Ahilaindiyarmakkalkatchi (AIMK)</title>
   <meta name="description" content="Official photo archive, party flag branding gallery, and video briefings from Ahilaindiyarmakkalkatchi (AIMK).">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+Tamil:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="script.js"></script>
 </head>
@@ -14,7 +17,7 @@
 
   <div class="utility-bar">
     <div class="container utility-inner">
-      <span>Official All-India Portal &bull; <span lang="ta">அகில இந்தியர் மக்கள் கட்சி</span> (AIMK)</span>
+      <span class="utility-badge"><span class="utility-dot" aria-hidden="true"></span> Official All-India Portal &bull; <span lang="ta">அகில இந்தியர் மக்கள் கட்சி</span></span>
       <div class="utility-links">
         <a href="committees.html">Committees Directory</a>
         <a href="press-releases.html">Press Releases</a>
@@ -45,6 +48,10 @@
         </button>
 
         <ul id="site-menu" class="site-menu" popover="auto">
+          <li class="drawer-top">
+            <span class="drawer-brand">AIMK National Menu</span>
+            <button type="button" class="drawer-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close navigation menu">&times;</button>
+          </li>
           <li><a href="index.html">Home</a></li>
           <li class="nav-dropdown">
             <button class="dropdown-trigger" type="button" aria-expanded="false" aria-controls="party-submenu">
@@ -85,7 +92,7 @@
               <li><a href="social.html">Social Media Integration</a></li>
             </ul>
           </li>
-          <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+          <li><a href="contact.html" class="nav-cta">Join / Contact Us</a></li>
         </ul>
       </nav>
     </div>
@@ -103,7 +110,7 @@
         </nav>
         <h1 id="main-heading" tabindex="-1">Photo &amp; Video Gallery</h1>
         <p class="page-banner-lead">
-          Official AIMK branding assets, event photo slots, and accessible video briefings with written transcripts.
+          Official AIMK branding visuals, national convention photography, community outreach stills, and accessible video briefings.
         </p>
       </div>
     </section>
@@ -127,7 +134,7 @@
         <p class="results-count" role="status" aria-live="polite" data-filter-count></p>
 
         <ul class="gallery-grid">
-          <li class="card media-card" data-filter-item data-category="photo">
+          <li class="card media-card card-interactive reveal-card" data-filter-item data-category="photo">
             <img
               src="assets/party-logo.jpg"
               alt="Official Ahilaindiyarmakkalkatchi flag and emblem"
@@ -141,7 +148,7 @@
               <p>Sky Blue, Black, and Red flag featuring the India map outline, Thiruvalluvar, and the Tamil masthead.</p>
               <button
                 type="button"
-                class="btn btn-secondary btn-sm"
+                class="btn btn-dark btn-sm"
                 data-dialog-open="lightbox-dialog"
                 data-photo-src="assets/party-logo.jpg"
                 data-photo-alt="Official Ahilaindiyarmakkalkatchi flag and emblem"
@@ -153,24 +160,89 @@
             </div>
           </li>
 
-          <li class="card media-card" data-filter-item data-category="photo">
-            <div class="video-poster" style="border-block-end-color: var(--color-blue);">
-              <div class="video-poster-inner">
-                <span class="tag">Photo Archive Slot</span>
-                <strong>All-India Leaders &amp; Rally Photos</strong>
-                <span style="font-size: 0.85rem; color: #cbd5e1;">Upload verified event photographs to <code>assets/</code></span>
-              </div>
-            </div>
+          <li class="card media-card card-interactive reveal-card" data-filter-item data-category="photo">
+            <img
+              src="assets/national-convention.jpg"
+              alt="Delegates gathered inside an Indian national convention auditorium"
+              width="1376"
+              height="768"
+              loading="lazy"
+              class="media-thumb"
+            >
             <div class="media-body">
-              <span class="tag">Campaign Photo Slot</span>
-              <h3>National Conclave &amp; Outreach Stills</h3>
-              <p>Dedicated showcase slot for PMK Senthilkumar and State/District Committee outreach photographs.</p>
-              <a href="events.html" class="text-link">See Upcoming Campaigns &rarr;</a>
+              <span class="tag">Convention Archive</span>
+              <h3>All-India Delegates Convention</h3>
+              <p>National delegate assemblies uniting representatives across States and Union Territories.</p>
+              <button
+                type="button"
+                class="btn btn-dark btn-sm"
+                data-dialog-open="lightbox-dialog"
+                data-photo-src="assets/national-convention.jpg"
+                data-photo-alt="Delegates gathered inside an Indian national convention auditorium"
+                data-photo-title="All-India Delegates Convention"
+                data-photo-caption="Delegates gathered at an all-India civic convention auditorium illuminated in sky blue and crimson stage lighting."
+              >
+                Inspect Full Image
+              </button>
             </div>
           </li>
 
-          <li class="card media-card" data-filter-item data-category="video">
-            <div class="video-poster">
+          <li class="card media-card card-interactive reveal-card" data-filter-item data-category="photo">
+            <img
+              src="assets/campaign-townhall.jpg"
+              alt="Indian citizens participating in an outdoor community town hall"
+              width="1376"
+              height="768"
+              loading="lazy"
+              class="media-thumb"
+            >
+            <div class="media-body">
+              <span class="tag tag-green">Community Outreach</span>
+              <h3>Grassroots Citizen Listening Town Hall</h3>
+              <p>Open neighborhood consultations with students, farmers, women, and senior citizens.</p>
+              <button
+                type="button"
+                class="btn btn-dark btn-sm"
+                data-dialog-open="lightbox-dialog"
+                data-photo-src="assets/campaign-townhall.jpg"
+                data-photo-alt="Indian citizens participating in an outdoor community town hall"
+                data-photo-title="Grassroots Citizen Listening Town Hall"
+                data-photo-caption="Community town hall session engaging citizens across generations in open policy dialogue."
+              >
+                Inspect Full Image
+              </button>
+            </div>
+          </li>
+
+          <li class="card media-card card-interactive reveal-card" data-filter-item data-category="photo">
+            <img
+              src="assets/hero-civic-india.jpg"
+              alt="Monumental Indian civic sandstone avenue at golden sunrise"
+              width="1376"
+              height="768"
+              loading="lazy"
+              class="media-thumb"
+            >
+            <div class="media-body">
+              <span class="tag">National Identity</span>
+              <h3>Civic Heritage &amp; National Vision</h3>
+              <p>Dedicated to democratic institutions and constitutional service across the length and breadth of India.</p>
+              <button
+                type="button"
+                class="btn btn-dark btn-sm"
+                data-dialog-open="lightbox-dialog"
+                data-photo-src="assets/hero-civic-india.jpg"
+                data-photo-alt="Monumental Indian civic sandstone avenue at golden sunrise"
+                data-photo-title="Civic Heritage & National Vision"
+                data-photo-caption="Sunrise over India's national civic avenue symbolizing constitutional governance and unity."
+              >
+                Inspect Full Image
+              </button>
+            </div>
+          </li>
+
+          <li class="card media-card reveal-card" data-filter-item data-category="video">
+            <div class="video-poster video-poster-scrim">
               <div class="video-poster-inner">
                 <span class="play-badge" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
@@ -178,7 +250,7 @@
                   </svg>
                 </span>
                 <strong>Leader Address Briefing Slot</strong>
-                <span style="font-size: 0.85rem; color: #cbd5e1;">Embed official YouTube/MP4 with VTT captions</span>
+                <span style="font-size: 0.85rem; color: #cbd5e1;">Ready for official YouTube / MP4 with VTT captions</span>
               </div>
             </div>
             <div class="media-body">
@@ -197,8 +269,8 @@
             </div>
           </li>
 
-          <li class="card media-card" data-filter-item data-category="video">
-            <div class="video-poster">
+          <li class="card media-card reveal-card" data-filter-item data-category="video">
+            <div class="video-poster video-poster-townhall">
               <div class="video-poster-inner">
                 <span class="play-badge" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
@@ -276,6 +348,25 @@
     </div>
   </footer>
 
+  <nav class="mobile-action-bar" aria-label="Quick Mobile Actions">
+    <a href="index.html">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="committees.html">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Committees</span>
+    </a>
+    <a href="news.html">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+      <span>News</span>
+    </a>
+    <a href="contact.html#membership-form" class="mobile-bar-cta">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+      <span>Join AIMK</span>
+    </a>
+  </nav>
+
   <dialog id="lightbox-dialog" class="portal-dialog" aria-labelledby="lightbox-title" closedby="any">
     <div class="dialog-header">
       <h1 id="lightbox-title" data-dialog-title>Image Preview</h1>
@@ -288,7 +379,7 @@
       </figure>
     </div>
     <form method="dialog" class="dialog-footer">
-      <button type="submit" class="btn btn-primary">Close Preview</button>
+      <button type="submit" class="btn btn-dark">Close Preview</button>
     </form>
   </dialog>
 </body>

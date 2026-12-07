@@ -13,20 +13,24 @@ const initNavbar = () => {
   const header = document.querySelector('.site-header');
   const inner = document.querySelector('.header-inner');
   const menu = document.getElementById('site-menu');
+  const mobileBar = document.querySelector('.mobile-action-bar');
   if (!header || !inner || !menu) return;
 
-  // Highlight active page link and parent dropdown trigger
   const current = currentFileName();
-  menu.querySelectorAll('a[href]').forEach((link) => {
-    const href = link.getAttribute('href');
-    if (href === current || (current === 'index.html' && href === 'index.html')) {
-      link.setAttribute('aria-current', 'page');
-      const dropdown = link.closest('.nav-dropdown');
-      const trigger = dropdown?.querySelector('.dropdown-trigger');
-      trigger?.classList.add('is-active');
-    } else {
-      link.removeAttribute('aria-current');
-    }
+
+  // Sync active page state in primary navigation and mobile bottom bar
+  [menu, mobileBar].forEach((navRoot) => {
+    if (!navRoot) return;
+    navRoot.querySelectorAll('a[href]').forEach((link) => {
+      const href = link.getAttribute('href')?.split('#')[0];
+      if (href === current) {
+        link.setAttribute('aria-current', 'page');
+        const dropdown = link.closest('.nav-dropdown');
+        dropdown?.querySelector('.dropdown-trigger')?.classList.add('is-active');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
   });
 
   const dropdowns = [...menu.querySelectorAll('.nav-dropdown')];
@@ -65,8 +69,10 @@ const initNavbar = () => {
         }
         submenu.removeAttribute('popover');
         trigger.removeAttribute('popovertarget');
-        submenu.hidden = true;
-        trigger.setAttribute('aria-expanded', 'false');
+        // Keep the active dropdown expanded inside the mobile sheet for quick orientation
+        const isActiveGroup = trigger.classList.contains('is-active');
+        submenu.hidden = !isActiveGroup;
+        trigger.setAttribute('aria-expanded', isActiveGroup ? 'true' : 'false');
       }
     });
   };
@@ -113,7 +119,6 @@ const initNavbar = () => {
   observer.observe(menu);
   measureLayout();
 
-  // Dropdown behavior for both wide popovers and narrow inline disclosures
   dropdowns.forEach((item) => {
     const trigger = item.querySelector('.dropdown-trigger');
     const submenu = item.querySelector('.dropdown-list');
@@ -172,14 +177,12 @@ const initNavbar = () => {
 };
 
 const initDialogs = () => {
-  // Generic static opener buttons via data-dialog-open="<dialog-id>"
   document.addEventListener('click', (event) => {
     const openTrigger = event.target.closest('[data-dialog-open]');
     if (openTrigger) {
       const dialog = document.getElementById(openTrigger.dataset.dialogOpen);
       if (!dialog) return;
 
-      // Photo lightbox population
       if (openTrigger.dataset.photoSrc) {
         const img = dialog.querySelector('[data-lightbox-img]');
         const caption = dialog.querySelector('[data-lightbox-caption]');
@@ -192,7 +195,6 @@ const initDialogs = () => {
         if (caption) caption.textContent = openTrigger.dataset.photoCaption || '';
       }
 
-      // Press release reader population
       if (openTrigger.dataset.prTitle) {
         const title = dialog.querySelector('[data-dialog-title]');
         const meta = dialog.querySelector('[data-pr-meta]');

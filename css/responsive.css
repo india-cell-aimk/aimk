@@ -18,18 +18,22 @@
   .brand-lockup__english .brand-short {
     display: none;
   }
+
   .brand-lockup__english .brand-full {
     display: inline;
   }
+
   .brand-lockup__portal {
     display: block;
   }
+
   .brand-lockup__badge img {
     height: 40px;
   }
 }
 
 @media (min-width: 560px) {
+
   .hero-actions,
   .join-actions {
     flex-direction: row;
@@ -51,14 +55,41 @@
 }
 
 @media (min-width: 640px) {
+
   .top-strip__scope,
   .top-strip__link,
   .top-strip__sep {
     display: inline;
   }
 
-  .policy-card-grid {
+  .policy-card-grid,
+  .wing-directory {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .organogram-sub {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .organogram-tier {
+    border-right: 1px solid var(--border);
+  }
+
+  .organogram-tier:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .organogram-tier:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .manifesto-ledger {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+
+  .manifesto-entry:nth-last-child(-n + 2) {
+    border-bottom: 0;
   }
 }
 
@@ -84,6 +115,16 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem 2rem;
     border-top: 0;
+  }
+
+  .organogram-top {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .press-bureau-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
   }
 
   .policy-item {
@@ -137,7 +178,8 @@
     grid-row: 1;
   }
 
-  .hero-video-frame {
+  .hero-video-frame,
+  .hero-stage {
     grid-column: 7 / span 6;
     grid-row: 1 / span 2;
   }
@@ -199,6 +241,52 @@
   .editorial-split {
     grid-template-columns: 5fr 7fr;
     gap: 2.25rem;
+  }
+
+  .manifesto-split {
+    grid-template-columns: 5fr 7fr;
+    gap: 2.5rem;
+  }
+
+  .events-docs-split {
+    grid-template-columns: 7fr 5fr;
+    gap: 2.25rem;
+  }
+
+  .media-channels-split {
+    grid-template-columns: 6fr 6fr;
+    gap: 2.25rem;
+  }
+
+  .hq-cta-grid {
+    grid-template-columns: 1fr auto;
+  }
+
+  .organogram-sub {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .organogram-tier {
+    border-bottom: 0;
+    border-right: 1px solid var(--border);
+  }
+
+  .organogram-tier:last-child {
+    border-right: 0;
+  }
+
+  .timeline-track {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-left: 0;
+    padding-left: 0;
+    border-top: 2px solid var(--charcoal);
+    padding-top: 1.5rem;
+    gap: 1rem;
+  }
+
+  .timeline-node::before {
+    left: 1.15rem;
+    top: -1.87rem;
   }
 
   .org-layout {

@@ -12,6 +12,7 @@ export function initNavigation() {
     const linkPath = href.split('#')[0].split('?')[0].replace(/\/+$/, '') || '/';
     if (linkPath === normalizedPath) {
       link.classList.add('is-active');
+      link.setAttribute('aria-current', 'page');
       const dropdown = link.closest('.nav-dropdown');
       dropdown?.querySelector('.nav-trigger')?.classList.add('is-active');
       const mobileGroup = link.closest('.mobile-group');

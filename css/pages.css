@@ -31,14 +31,47 @@
   gap: 0.85rem;
 }
 
-.hero-trilingual {
-  display: flex;
+.hero-leader-bar {
+  display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.35rem 0.6rem;
-  font-size: 13.5px;
+  gap: 0.45rem 0.7rem;
+  padding: 0.55rem 0.85rem;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--charcoal);
+  border-radius: var(--radius);
+  font-size: 13px;
+  color: var(--text-body);
+}
+
+.hero-stage {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+}
+
+.hero-stage .hero-video-frame {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.hero-stage-caption {
+  padding: 0.6rem 0.95rem;
+  background: var(--charcoal);
+  color: #f1f5f9;
+  font-size: 12px;
   font-weight: 600;
-  color: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-top: 2px solid var(--sky);
 }
 
 .hero-video-frame {
@@ -87,6 +120,54 @@
   justify-content: space-between;
   font-size: 12px;
   color: var(--text-muted);
+}
+
+.flag-color-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  height: 5px;
+  margin-top: 0.65rem;
+  border: 1px solid var(--border);
+}
+
+.principles-strip {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.principle-item {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--charcoal);
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius);
+}
+
+.principle-item--sky {
+  border-left-color: var(--sky);
+}
+
+.principle-item--charcoal {
+  border-left-color: var(--charcoal);
+}
+
+.principle-item--red {
+  border-left-color: var(--red);
+}
+
+.principle-item h3 {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--charcoal);
+}
+
+.principle-item p {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+  line-height: 1.55;
 }
 
 /* SECTION 3: NATIONAL LEADERSHIP */
@@ -440,6 +521,308 @@
   font-size: 11px;
   font-weight: 600;
   border-radius: var(--radius);
+}
+
+.news-wire-panel {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--navy);
+  border-radius: var(--radius);
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.news-wire-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red);
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.news-wire-row {
+  padding-block: 0.95rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.news-wire-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0.2rem;
+}
+
+/* SECTION 5: PRESS & MEDIA BUREAU (Dark Charcoal Archive Table) */
+.press-bureau-table {
+  border: 1px solid #2e343e;
+  background: #1d2026;
+  border-radius: var(--radius);
+}
+
+.press-bureau-row {
+  padding: 1.25rem;
+  border-bottom: 1px solid #2e343e;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.press-bureau-row:last-child {
+  border-bottom: 0;
+}
+
+.press-code-dark {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.55rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--sky);
+  background: rgba(85, 169, 220, 0.12);
+  border: 1px solid rgba(85, 169, 220, 0.35);
+  border-radius: var(--radius);
+}
+
+/* SECTION 6: PARTY ORGANISATION HIERARCHY (Formal Organogram) */
+.organogram-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.organogram-top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+.organogram-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--charcoal);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.15rem;
+}
+
+.organogram-card--sky {
+  border-top-color: var(--sky);
+}
+
+.organogram-card--red {
+  border-top-color: var(--red);
+}
+
+.organogram-sub {
+  display: grid;
+  grid-template-columns: 1fr;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-light);
+}
+
+.organogram-tier {
+  padding: 1rem 1.15rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.organogram-tier:last-child {
+  border-bottom: 0;
+}
+
+/* SECTION 8: MANIFESTO DOSSIER (Political Policy Ledger — Zero Repetitive Cards) */
+.manifesto-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.manifesto-ledger {
+  border-top: 2px solid var(--charcoal);
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.manifesto-entry {
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.manifesto-entry:last-child {
+  border-bottom: 0;
+}
+
+.manifesto-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--red);
+}
+
+/* SECTION 9: PARTY HISTORY & JOURNEY TIMELINE */
+.timeline-track {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-left: 2px solid var(--charcoal);
+  padding-left: 1.25rem;
+  gap: 1.35rem;
+}
+
+.timeline-node {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.timeline-node::before {
+  content: "";
+  position: absolute;
+  left: -1.68rem;
+  top: 1.25rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 99px;
+  background: var(--white);
+  border: 2px solid var(--charcoal);
+}
+
+.timeline-phase {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--navy);
+}
+
+/* SECTION 10: FRONTAL ORGANISATIONS / PARTY WINGS */
+.wing-directory {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.wing-entry {
+  background: var(--bg-light);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--charcoal);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.wing-entry--sky { border-left-color: var(--sky); }
+.wing-entry--red { border-left-color: var(--red); }
+.wing-entry--charcoal { border-left-color: var(--charcoal); }
+.wing-entry--navy { border-left-color: var(--navy); }
+
+/* SECTION 11: EVENTS & OFFICIAL DOCUMENTS SPLIT */
+.events-docs-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.doc-ledger {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--charcoal);
+  border-radius: var(--radius);
+}
+
+.doc-ledger-item {
+  padding: 1rem 1.15rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.doc-ledger-item:last-child {
+  border-bottom: 0;
+}
+
+/* SECTION 12: MEDIA GALLERY & VIDEO GATEWAY + OFFICIAL CHANNELS */
+.media-channels-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.video-gateway-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+}
+
+.video-gateway__poster {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--bg-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.video-gateway__poster img {
+  max-height: 100%;
+  width: auto;
+  object-fit: contain;
+}
+
+.video-gateway__play {
+  position: absolute;
+  bottom: 0.85rem;
+  left: 0.85rem;
+  right: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.9rem;
+  background: rgba(23, 25, 29, 0.92);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: var(--radius);
+}
+
+.video-gateway__foot {
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.hq-cta-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
 }
 
 .news-compact-list {
@@ -824,13 +1207,13 @@
 }
 
 .join-banner--photo {
-  background-color: var(--navy-deep);
+  background-color: var(--charcoal);
   background-image:
-    linear-gradient(100deg, rgba(16, 36, 61, 0.93) 0%, rgba(20, 45, 78, 0.88) 100%),
+    linear-gradient(100deg, rgba(23, 25, 29, 0.94) 0%, rgba(20, 38, 61, 0.90) 100%),
     url('/assets/images/civic-institution-india.jpg');
   background-size: cover;
   background-position: center;
-  border: 1px solid var(--navy);
+  border: 1px solid var(--charcoal);
   border-left: 4px solid var(--sky);
   color: #ffffff;
 }

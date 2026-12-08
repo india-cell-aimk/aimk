@@ -2,22 +2,23 @@
    AIMK Institutional Design System — Tokens, Reset & Clean Typography
    ========================================================================== */
 :root {
-  --navy: #142d4e;
-  --navy-deep: #10243d;
-  --navy-ink: #0b192c;
+  --navy: #14263d;
+  --navy-deep: #102033;
+  --charcoal: #17191d;
+  --navy-ink: #0f1620;
   --white: #ffffff;
-  --bg-light: #f6f7f9;
-  --bg-soft: #eef1f4;
-  --text-body: #263342;
-  --text-muted: #687586;
-  --border: #e1e6ec;
+  --bg-light: #f4f6f8;
+  --bg-soft: #eaeef2;
+  --text-body: #182331;
+  --text-muted: #5a6778;
+  --border: #dce2e8;
   --sky: #55a9dc;
   --red: #c83943;
 
   --container-max: 1240px;
-  --radius: 3px;
-  --shadow-xs: 0 1px 2px rgba(16, 36, 61, 0.04);
-  --shadow-md: 0 8px 24px rgba(16, 36, 61, 0.1);
+  --radius: 2px;
+  --shadow-xs: 0 1px 2px rgba(23, 25, 29, 0.05);
+  --shadow-md: 0 10px 26px rgba(23, 25, 29, 0.12);
 }
 
 *,
@@ -123,6 +124,7 @@ summary:focus-visible {
   html {
     scroll-behavior: auto;
   }
+
   *,
   *::before,
   *::after {
@@ -159,7 +161,8 @@ summary:focus-visible {
 
 /* Institutional Neutral Surface System */
 .section-white,
-.section-light {
+.section-light,
+.section-charcoal {
   padding-block: clamp(3rem, 5.5vw, 4.25rem);
   border-bottom: 1px solid var(--border);
 }
@@ -170,6 +173,12 @@ summary:focus-visible {
 
 .section-light {
   background-color: var(--bg-light);
+}
+
+.section-charcoal {
+  background-color: var(--charcoal);
+  color: #f1f5f9;
+  border-bottom-color: #2b313a;
 }
 
 /* Clean Section Heading System */
@@ -231,14 +240,14 @@ summary:focus-visible {
 
 /* Restrained single thin identity rule on header & footer */
 .editorial-rule {
-  height: 2px;
+  height: 3px;
   width: 100%;
   background: linear-gradient(
     90deg,
     var(--sky) 0%,
     var(--sky) 33.33%,
-    #191919 33.33%,
-    #191919 66.66%,
+    var(--charcoal) 33.33%,
+    var(--charcoal) 66.66%,
     var(--red) 66.66%,
     var(--red) 100%
   );

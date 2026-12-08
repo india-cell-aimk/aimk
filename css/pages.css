@@ -1,26 +1,15 @@
 /* ==========================================================================
-   AIMK Editorial Section Compositions (Art-Directed Mobile + Desktop)
+   AIMK Standard Institutional Page Layouts (Zero decorative clutter)
    ========================================================================== */
 
-/* SECTION 01: NATIONAL HERO */
+/* SECTION 1: HERO */
 .hero-section {
-  position: relative;
-  background: var(--bg-white);
+  background: var(--white);
   border-bottom: 1px solid var(--border);
-  overflow: hidden;
-  padding-block: clamp(1.75rem, 4.5vw, 3.75rem);
-}
-
-.hero-backdrop {
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: 100%;
-  opacity: 0.65;
-  pointer-events: none;
+  padding-block: clamp(1.75rem, 4.5vw, 3.5rem);
 }
 
 .hero-grid {
-  position: relative;
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.25rem;
@@ -39,12 +28,11 @@
   align-items: center;
   gap: 0.35rem 0.6rem;
   font-size: 13.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--navy);
 }
 
 .hero-video-frame {
-  position: relative;
   border: 1px solid var(--border);
   background: #ffffff;
   border-radius: var(--radius);
@@ -68,7 +56,7 @@
   gap: 0.75rem;
 }
 
-/* SECTION 02: PARTY IDENTITY (Distinct light-grey band, zero card clutter) */
+/* SECTION 2: ABOUT AIMK */
 .identity-layout {
   display: grid;
   grid-template-columns: 1fr;
@@ -88,11 +76,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--text-muted);
 }
 
-/* SECTION 03: NATIONAL PRESIDENT (Portrait-first editorial flow) */
+/* SECTION 3: NATIONAL LEADERSHIP */
 .leadership-layout {
   display: grid;
   grid-template-columns: 1fr;
@@ -110,11 +98,11 @@
 }
 
 .leader-quote {
-  border-left: 3px solid var(--red);
+  border-left: 3px solid var(--navy);
   background: var(--bg-light);
   padding: 1rem 1.25rem;
-  font-size: clamp(15px, 0.5vw + 14.5px, 18px);
-  font-weight: 600;
+  font-size: clamp(15px, 0.5vw + 14.5px, 17.5px);
+  font-weight: 500;
   color: var(--navy);
   line-height: 1.65;
 }
@@ -148,64 +136,41 @@
   text-align: right;
 }
 
-/* SECTION 04: VISION & MISSION (Pale Blue Editorial Blocks with Giant Watermark) */
-.vision-blocks {
+/* SECTION 4: VISION & MISSION (Light Neutral Two-Column Divider Layout) */
+.vision-panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.25rem;
 }
 
-.purpose-block {
-  position: relative;
-  background: #ffffff;
-  border: 1px solid #d5e2ee;
-  border-left: 4px solid var(--navy);
+.vision-col {
   padding: clamp(1.35rem, 3vw, 2rem);
-  border-radius: var(--radius);
-  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
 }
 
-.purpose-block--mission {
-  border-left-color: var(--red);
+.vision-col--first {
+  border-bottom: 1px solid var(--border);
 }
 
-.purpose-watermark {
-  position: absolute;
-  right: 0.75rem;
-  top: 0.25rem;
-  font-family: "Manrope", sans-serif;
-  font-size: clamp(2.5rem, 8vw, 4rem);
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  color: rgba(20, 45, 78, 0.045);
-  pointer-events: none;
-  user-select: none;
-  line-height: 1;
-}
-
-.purpose-label {
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
+.vision-col__heading {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--sky);
+  color: var(--navy);
 }
 
-.purpose-block--mission .purpose-label {
-  color: var(--red);
-}
-
-.purpose-quote {
-  position: relative;
-  font-size: clamp(15px, 0.45vw + 14.5px, 17.5px);
+.vision-col__copy {
+  font-size: clamp(15px, 0.45vw + 14.5px, 17px);
   line-height: 1.72;
-  color: var(--text-dark);
+  color: var(--text-body);
 }
 
-/* SECTION 05: SIX NATIONAL POLICY PILLARS (Numbered editorial list -> Desktop 3-col grid) */
+/* SECTION 5: NATIONAL POLICIES (Consistent Neutral Icon List -> Desktop 3-Col Grid) */
 .policy-list {
   display: flex;
   flex-direction: column;
@@ -213,47 +178,22 @@
 }
 
 .policy-item {
-  position: relative;
-  padding-block: 1.25rem;
-  padding-left: 0.875rem;
+  padding-block: 1.2rem;
   border-bottom: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
-}
-
-.policy-item::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 1.25rem;
-  bottom: 1.25rem;
-  width: 3px;
-  background: var(--sky);
-}
-
-.policy-item:nth-child(even)::before {
-  background: var(--red);
+  gap: 0.5rem;
 }
 
 .policy-item__head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 0.75rem;
 }
 
-.policy-item__num {
-  font-family: "Manrope", sans-serif;
-  font-size: 26px;
-  font-weight: 800;
-  line-height: 1;
-  color: rgba(20, 45, 78, 0.22);
-}
-
-.policy-item__icon {
-  width: 32px;
-  height: 32px;
+.policy-icon {
+  width: 34px;
+  height: 34px;
   border: 1px solid var(--border);
   background: var(--bg-light);
   border-radius: var(--radius);
@@ -261,11 +201,12 @@
   align-items: center;
   justify-content: center;
   color: var(--navy);
+  flex-shrink: 0;
 }
 
-.policy-item__icon svg {
-  width: 16px;
-  height: 16px;
+.policy-icon svg {
+  width: 17px;
+  height: 17px;
 }
 
 .policy-item h3 {
@@ -274,13 +215,13 @@
 }
 
 .policy-item p {
-  font-size: 14px;
+  font-size: 14.5px;
   color: var(--text-muted);
-  line-height: 1.62;
+  line-height: 1.64;
   max-width: 56ch;
 }
 
-/* SECTION 06: NATIONAL ORGANISATION (Deep Navy Vertical Timeline + Dark Map) */
+/* SECTION 6: NATIONAL ORGANISATION (Light Neutral Org Chart + Subtle Neutral India Map) */
 .org-layout {
   display: grid;
   grid-template-columns: 1fr;
@@ -288,55 +229,71 @@
   align-items: start;
 }
 
-.timeline-rail {
-  padding-left: 1.15rem;
-  border-left: 2px solid rgba(85, 169, 220, 0.45);
+.org-flowchart {
   display: flex;
   flex-direction: column;
-  gap: 0.875rem;
+  align-items: stretch;
 }
 
-.timeline-step {
-  position: relative;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  padding: 0.85rem 1rem;
-  border-radius: var(--radius);
-}
-
-.timeline-step::before {
-  content: "";
-  position: absolute;
-  left: -1.52rem;
-  top: 1.15rem;
-  width: 10px;
-  height: 10px;
-  background: var(--sky);
-  border: 2px solid var(--navy);
-  border-radius: 999px;
-}
-
-.timeline-step--light {
+.org-node {
   background: #ffffff;
-  border-color: var(--border);
-}
-
-.timeline-step--light::before {
-  border-color: #ffffff;
-}
-
-.timeline-step__title {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem;
   display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.org-node__icon {
+  width: 30px;
+  height: 30px;
+  background: var(--bg-light);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: center;
+  color: var(--navy);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.org-node__icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.org-node h3 {
   font-size: 14.5px;
   font-weight: 700;
+  color: var(--navy);
 }
 
-.timeline-step__code {
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--sky);
+.org-node p {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+.org-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: 2px;
+  color: #94a3b8;
+}
+
+.org-connector::before {
+  content: "";
+  width: 1px;
+  height: 10px;
+  background: #cbd5e1;
+}
+
+.org-connector svg {
+  width: 12px;
+  height: 12px;
 }
 
 .zone-map-wrap {
@@ -346,15 +303,10 @@
 }
 
 .zone-map-card {
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: var(--navy-deep);
+  border: 1px solid var(--border);
+  background: #ffffff;
   padding: 1rem;
   border-radius: var(--radius);
-}
-
-.zone-map-card--light {
-  background: var(--bg-light);
-  border-color: var(--border);
 }
 
 .zone-map-svg {
@@ -365,7 +317,7 @@
 
 .zone-shape {
   cursor: pointer;
-  transition: fill 0.15s ease;
+  transition: fill 0.15s ease, stroke 0.15s ease;
 }
 
 .zone-buttons {
@@ -375,40 +327,28 @@
 }
 
 .zone-btn {
-  padding: 0.625rem 0.75rem;
+  padding: 0.6rem 0.75rem;
   min-height: 44px;
   text-align: left;
   font-size: 12.5px;
   font-weight: 600;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #ffffff;
+  border: 1px solid var(--border);
   border-radius: var(--radius);
-  color: #e2e8f0;
+  color: var(--text-body);
   cursor: pointer;
 }
 
 .zone-btn[aria-pressed="true"] {
-  background: var(--sky);
-  color: var(--navy-deep);
-  border-color: var(--sky);
+  background: var(--bg-soft);
+  color: var(--navy);
+  border-color: var(--navy);
   font-weight: 700;
 }
 
-.zone-map-wrap--light .zone-btn {
-  background: #ffffff;
-  border-color: var(--border);
-  color: var(--text-dark);
-}
-
-.zone-map-wrap--light .zone-btn[aria-pressed="true"] {
-  background: var(--navy);
-  color: #ffffff;
-  border-color: var(--navy);
-}
-
 .zone-detail {
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: var(--navy-deep);
+  border: 1px solid var(--border);
+  background: #ffffff;
   padding: 1.125rem;
   border-radius: var(--radius);
   display: flex;
@@ -416,13 +356,7 @@
   gap: 0.6rem;
 }
 
-.zone-map-wrap--light .zone-detail {
-  background: #ffffff;
-  border-color: var(--border);
-  color: var(--text-dark);
-}
-
-/* SECTION 07: NEWSROOM PUBLICATION LAYOUT (Featured + Compact Rows with Thumbnails) */
+/* SECTION 7: OFFICIAL NEWS */
 .news-layout {
   display: grid;
   grid-template-columns: 1fr;
@@ -459,11 +393,12 @@
   gap: 0.65rem;
 }
 
-.badge-navy {
+.badge-soft {
   display: inline-block;
   padding: 0.2rem 0.55rem;
-  background: var(--navy);
-  color: #ffffff;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  color: var(--navy);
   font-size: 11px;
   font-weight: 600;
   border-radius: var(--radius);
@@ -478,38 +413,18 @@
 .news-compact-row {
   padding-block: 1rem;
   border-bottom: 1px solid var(--border);
-  display: grid;
-  grid-template-columns: 64px 1fr;
-  gap: 0.875rem;
-  align-items: start;
-}
-
-.news-thumb {
-  width: 64px;
-  height: 52px;
-  border: 1px solid var(--border);
-  background: var(--bg-light);
-  border-radius: var(--radius);
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4px;
-  flex-shrink: 0;
-}
-
-.news-thumb img {
-  max-height: 40px;
-  width: auto;
-  object-fit: contain;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
 .news-compact-row h3 {
   font-size: 15.5px;
-  line-height: 1.35;
-  margin-top: 0.2rem;
+  line-height: 1.38;
+  font-weight: 700;
 }
 
-/* SECTION 08: PRESS RELEASES (Formal Documents with Red Identity Accent) */
+/* SECTION 8: PRESS RELEASES */
 .statements-list {
   background: #ffffff;
   border: 1px solid var(--border);
@@ -517,8 +432,7 @@
 }
 
 .statement-row {
-  position: relative;
-  padding: 1.15rem 1.1rem;
+  padding: 1.15rem 1.15rem;
   border-bottom: 1px solid var(--border);
   display: flex;
   flex-direction: column;
@@ -533,20 +447,21 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  border-left: 3px solid var(--red);
+  border: 1px solid var(--border);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 11.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--navy);
   background: var(--bg-light);
-  padding: 0.2rem 0.55rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius);
 }
 
-/* SECTION 09: EVENTS & PROGRAMME TIMELINE */
+/* SECTION 9: EVENTS */
 .notice-banner {
   background: var(--bg-light);
   border: 1px solid var(--border);
-  border-left: 4px solid var(--navy);
+  border-left: 3px solid var(--navy);
   padding: 1rem 1.15rem;
   border-radius: var(--radius);
   display: flex;
@@ -573,7 +488,6 @@
 .editorial-card {
   background: #ffffff;
   border: 1px solid var(--border);
-  border-top: 2px solid var(--navy);
   padding: 1.15rem;
   border-radius: var(--radius);
   display: flex;
@@ -592,7 +506,7 @@
   line-height: 1.62;
 }
 
-/* SECTION 10: BODIES & WINGS */
+/* SECTION 10: LEADERSHIP BODIES & PARTY WINGS */
 .bodies-wings-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -600,18 +514,18 @@
 }
 
 .bodies-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }
 
 .body-item {
-  border-left: 3px solid var(--navy);
-  background: #ffffff;
-  border-top: 1px solid var(--border);
-  border-right: 1px solid var(--border);
+  padding: 1rem 1.15rem;
   border-bottom: 1px solid var(--border);
-  padding: 0.95rem 1.05rem;
+}
+
+.body-item:last-child {
+  border-bottom: 0;
 }
 
 .wings-grid {
@@ -620,7 +534,7 @@
   gap: 0.75rem;
 }
 
-/* SECTION 11: FLAG SYMBOLISM */
+/* SECTION 11: FLAG & SYMBOLISM */
 .symbolism-layout {
   display: grid;
   grid-template-columns: 1fr;
@@ -653,7 +567,7 @@
   margin-top: 2px;
 }
 
-/* SECTION 12: GALLERY (Featured Top + Balanced 2-Column Mobile Grid Below, Zero Video!) */
+/* SECTION 12: GALLERY */
 .gallery-featured-wrap {
   margin-bottom: 0.875rem;
 }
@@ -682,7 +596,7 @@
 .gallery-card__media {
   position: relative;
   aspect-ratio: 16 / 10;
-  background: var(--bg-white);
+  background: var(--bg-light);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -718,7 +632,7 @@
 
 .gallery-placeholder-box {
   aspect-ratio: 16 / 10;
-  background: #ffffff;
+  background: var(--bg-light);
   padding: 1rem;
   display: flex;
   flex-direction: column;
@@ -744,7 +658,7 @@
 }
 
 .channel-card {
-  background: var(--bg-light);
+  background: #ffffff;
   border: 1px solid var(--border);
   padding: 1.15rem;
   border-radius: var(--radius);
@@ -758,26 +672,24 @@
   display: inline-block;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--navy);
-  background: #ffffff;
+  background: var(--bg-light);
   border: 1px solid var(--border);
   padding: 0.2rem 0.55rem;
   border-radius: var(--radius);
 }
 
-/* SECTION 14: DEEP NAVY MEMBERSHIP INVITATION */
-.join-section {
-  background: var(--navy-deep);
-  color: #ffffff;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.join-layout {
-  position: relative;
+/* SECTION 14: RESTRAINED INSTITUTIONAL MEMBERSHIP INVITATION */
+.join-box {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--navy);
+  border-radius: var(--radius);
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .join-actions {
@@ -820,12 +732,12 @@
 .filter-pill {
   min-height: 38px;
   padding: 0.4rem 0.75rem;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
   background: var(--bg-light);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  color: var(--text-dark);
+  color: var(--text-body);
   cursor: pointer;
 }
 
@@ -852,7 +764,7 @@
 .select-field:focus,
 .textarea-field:focus {
   background: #ffffff;
-  border-color: var(--sky);
+  border-color: var(--navy);
 }
 
 .committees-mobile {
@@ -877,13 +789,14 @@
 }
 
 .committees-table th {
-  background: var(--navy);
-  color: #ffffff;
+  background: var(--bg-soft);
+  color: var(--navy);
+  border-bottom: 1px solid var(--border);
   padding: 0.85rem 1rem;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.05em;
 }
 
 .committees-table td {
@@ -900,8 +813,8 @@
 }
 
 .policy-detail-card__head {
-  background: var(--navy);
-  color: #ffffff;
+  background: var(--bg-light);
+  border-bottom: 1px solid var(--border);
   padding: 1.125rem 1.25rem;
   display: flex;
   flex-wrap: wrap;

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AIMK Deliberate Multi-Breakpoint System (320px -> 1920px)
+   AIMK Responsive Breakpoints (320px -> 1920px)
    ========================================================================== */
 
 @media (min-width: 360px) {
@@ -66,15 +66,19 @@
 
 /* Tablet Layout (>= 768px) */
 @media (min-width: 768px) {
-  .section-header-row {
+  .section-head-row {
     flex-direction: row;
     align-items: flex-end;
     justify-content: space-between;
   }
 
-  .vision-blocks {
+  .vision-panel {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
+  }
+
+  .vision-col--first {
+    border-bottom: 0;
+    border-right: 1px solid var(--border);
   }
 
   .policy-list {
@@ -231,7 +235,7 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .join-layout {
+  .join-box {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;

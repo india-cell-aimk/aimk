@@ -140,12 +140,13 @@ function initZoneMap() {
 
     shapes.forEach((s) => {
       const selected = s.getAttribute('data-zone-shape') === activeZone;
-      s.setAttribute('fill', selected ? '#142D4E' : '#FFFFFF');
+      s.setAttribute('fill', selected ? '#EEF1F4' : '#FFFFFF');
+      s.setAttribute('stroke', selected ? '#142D4E' : '#94A3B8');
+      s.setAttribute('stroke-width', selected ? '2' : '1.25');
     });
 
     labels.forEach((l) => {
-      const selected = l.getAttribute('data-zone-label') === activeZone;
-      l.setAttribute('fill', selected ? '#FFFFFF' : '#142D4E');
+      l.setAttribute('fill', '#142D4E');
     });
 
     buttons.forEach((btn) => {

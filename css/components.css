@@ -23,8 +23,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  min-height: 34px;
-  padding-block: 4px;
+  min-height: 28px;
+  padding-block: 2px;
 }
 
 .top-strip__identity {
@@ -93,7 +93,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding-block: 0.6rem;
+  padding-block: 0.42rem;
 }
 
 .brand-lockup {
@@ -113,7 +113,7 @@
 }
 
 .brand-lockup__badge img {
-  height: 34px;
+  height: 30px;
   width: auto;
   object-fit: contain;
 }
@@ -293,14 +293,14 @@
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0 0.75rem;
+  min-width: 38px;
+  min-height: 38px;
+  padding: 0 0.65rem;
   background: var(--bg-light);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   color: var(--navy);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -471,9 +471,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 50px;
-  padding: 0.55rem 0.65rem;
-  font-size: 14.5px;
+  min-height: 42px;
+  padding: 0.45rem 0.6rem;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.02em;
   color: var(--charcoal);
@@ -497,12 +497,12 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 50px;
-  padding: 0.55rem 0.65rem;
+  min-height: 42px;
+  padding: 0.45rem 0.6rem;
   background: transparent;
   border: 0;
   border-left: 3px solid transparent;
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.02em;
   color: var(--charcoal);
@@ -541,9 +541,9 @@
 .mobile-group__link {
   display: flex;
   align-items: center;
-  min-height: 42px;
-  padding: 0.25rem 0.65rem;
-  font-size: 14px;
+  min-height: 36px;
+  padding: 0.2rem 0.6rem;
+  font-size: 13.5px;
   font-weight: 500;
   color: var(--text-body);
 }
@@ -579,10 +579,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
-  min-height: 46px;
-  padding: 0.72rem 1.35rem;
-  font-size: 14px;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0.52rem 0.95rem;
+  font-size: 13px;
   font-weight: 600;
   border-radius: var(--radius);
   border: 1px solid transparent;
@@ -638,19 +638,19 @@
 }
 
 .btn--compact {
-  min-height: 40px;
-  padding: 0.5rem 1rem;
-  font-size: 13px;
+  min-height: 36px;
+  padding: 0.4rem 0.85rem;
+  font-size: 12.5px;
 }
 
 .inline-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  font-size: 13.5px;
+  gap: 0.35rem;
+  font-size: 13px;
   font-weight: 600;
   color: var(--navy);
-  min-height: 36px;
+  min-height: 32px;
 }
 
 .inline-link:hover {
@@ -672,7 +672,7 @@
   position: relative;
   background: var(--bg-light);
   border-bottom: 1px solid var(--border);
-  padding-block: clamp(2rem, 4.5vw, 3.25rem);
+  padding-block: clamp(1.25rem, 4vw, 3.25rem);
 }
 
 .page-header--photo {
@@ -724,15 +724,16 @@
   background: #ffffff;
   border-radius: var(--radius);
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
 }
 
 .president-dossier__bar {
+  grid-column: 1 / -1;
   background: var(--charcoal);
   color: #ffffff;
-  padding: 0.55rem 0.9rem;
-  font-size: 11px;
+  padding: 0.4rem 0.75rem;
+  font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -745,38 +746,55 @@
 
 .president-dossier__plate {
   background: linear-gradient(180deg, #f4f6f8 0%, #ffffff 100%);
-  padding: 1.75rem 1.25rem;
+  padding: 0.6rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.85rem;
-  border-bottom: 1px solid var(--border);
+  gap: 0.4rem;
+  border-right: 1px solid var(--border);
+}
+
+.president-dossier__plate span {
+  display: none;
 }
 
 .president-dossier__plate img {
   width: 100%;
-  max-width: 190px;
+  max-width: 72px;
   height: auto;
   border: 1px solid var(--border);
   background: #ffffff;
-  padding: 0.45rem;
+  padding: 0.25rem;
   object-fit: contain;
 }
 
 .president-dossier__meta {
-  padding: 1.15rem 1.25rem;
+  padding: 0.6rem 0.75rem;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  text-align: center;
+  justify-content: center;
+  gap: 0.15rem;
+  text-align: left;
+  min-width: 0;
+}
+
+.president-dossier__meta .font-heading {
+  font-size: 16px !important;
+  line-height: 1.25;
+}
+
+.president-dossier__meta > p:nth-child(2) {
+  font-size: 12px !important;
+  line-height: 1.35;
 }
 
 .president-dossier__pending {
-  margin-top: 0.5rem;
-  padding-top: 0.5rem;
+  margin-top: 0.28rem;
+  padding-top: 0.28rem;
   border-top: 1px solid var(--border);
-  font-size: 11.5px;
+  font-size: 10px;
+  line-height: 1.35;
   color: var(--text-muted);
 }
 
@@ -787,13 +805,13 @@
 }
 
 .footer-main {
-  padding-block: clamp(2.25rem, 4vw, 3.5rem);
+  padding-block: clamp(1.35rem, 3.5vw, 3.25rem);
 }
 
 .footer-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.75rem;
+  gap: 1.15rem;
 }
 
 .footer-brand {
@@ -865,7 +883,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 48px;
+  min-height: 40px;
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
@@ -899,7 +917,7 @@
 .footer-accordion a {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
+  min-height: 30px;
   font-size: 13.5px;
   color: #cbd5e1;
 }

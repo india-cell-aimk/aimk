@@ -163,7 +163,7 @@ summary:focus-visible {
 .section-white,
 .section-light,
 .section-charcoal {
-  padding-block: clamp(3rem, 5.5vw, 4.25rem);
+  padding-block: clamp(1.5rem, 4.2vw, 4rem);
   border-bottom: 1px solid var(--border);
 }
 
@@ -185,16 +185,16 @@ summary:focus-visible {
 .section-head {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  margin-bottom: clamp(1.5rem, 3.2vw, 2.25rem);
+  gap: 0.35rem;
+  margin-bottom: clamp(0.9rem, 2.5vw, 2.15rem);
   max-width: 62ch;
 }
 
 .section-head-row {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  margin-bottom: clamp(1.5rem, 3.2vw, 2.25rem);
+  gap: 0.5rem;
+  margin-bottom: clamp(0.9rem, 2.5vw, 2.15rem);
 }
 
 .section-head-row .section-head {
@@ -202,7 +202,7 @@ summary:focus-visible {
 }
 
 .section-eyebrow {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -210,30 +210,30 @@ summary:focus-visible {
 }
 
 .section-heading {
-  font-size: clamp(26px, 3.6vw, 36px);
-  line-height: 1.22;
+  font-size: clamp(22px, 3.6vw, 36px);
+  line-height: 1.2;
   font-weight: 700;
   color: var(--navy);
 }
 
 .section-description {
-  font-size: clamp(15px, 0.35vw + 14.5px, 16.5px);
-  line-height: 1.7;
+  font-size: clamp(14px, 0.38vw + 13.5px, 16.5px);
+  line-height: 1.56;
   color: var(--text-muted);
   max-width: 60ch;
 }
 
 .hero-title {
-  font-size: clamp(30px, 5vw, 44px);
-  line-height: 1.16;
+  font-size: clamp(26px, 5vw, 44px);
+  line-height: 1.15;
   letter-spacing: -0.02em;
   font-weight: 700;
   color: var(--navy);
 }
 
 .hero-description {
-  font-size: clamp(15.5px, 0.4vw + 14.8px, 17px);
-  line-height: 1.72;
+  font-size: clamp(14px, 0.42vw + 13.5px, 17px);
+  line-height: 1.56;
   color: var(--text-body);
   max-width: 56ch;
 }
@@ -242,15 +242,13 @@ summary:focus-visible {
 .editorial-rule {
   height: 3px;
   width: 100%;
-  background: linear-gradient(
-    90deg,
-    var(--sky) 0%,
-    var(--sky) 33.33%,
-    var(--charcoal) 33.33%,
-    var(--charcoal) 66.66%,
-    var(--red) 66.66%,
-    var(--red) 100%
-  );
+  background: linear-gradient(90deg,
+      var(--sky) 0%,
+      var(--sky) 33.33%,
+      var(--charcoal) 33.33%,
+      var(--charcoal) 66.66%,
+      var(--red) 66.66%,
+      var(--red) 100%);
 }
 
 .brand-word-safe {

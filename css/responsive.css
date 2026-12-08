@@ -20,9 +20,9 @@
   }
 
   .hero-actions .btn {
-    padding: 0.65rem 0.6rem;
-    font-size: 12.5px;
-    min-height: 44px;
+    padding: 0.5rem 0.55rem;
+    font-size: 12px;
+    min-height: 38px;
     text-align: center;
   }
 }
@@ -188,14 +188,100 @@
     border-top: 0;
   }
 
+  .hero-video-frame,
+  .video-gateway__poster,
+  .policy-card__media,
+  .media-frame img {
+    max-height: none;
+  }
+
+  .editorial-split__photo img {
+    max-height: none;
+    aspect-ratio: 16 / 10;
+  }
+
+  .editorial-feature__media img {
+    max-height: 220px;
+  }
+
+  .btn {
+    min-height: 46px;
+    padding: 0.72rem 1.35rem;
+    font-size: 14px;
+  }
+
+  .btn--compact {
+    min-height: 40px;
+    padding: 0.5rem 1rem;
+    font-size: 13px;
+  }
+
+  .president-dossier {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .president-dossier__bar {
+    padding: 0.55rem 0.9rem;
+    font-size: 11px;
+  }
+
+  .president-dossier__plate {
+    padding: 1.5rem 1.25rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    gap: 0.75rem;
+  }
+
+  .president-dossier__plate span {
+    display: inline;
+  }
+
+  .president-dossier__plate img {
+    max-width: 190px;
+    padding: 0.45rem;
+  }
+
+  .president-dossier__meta {
+    padding: 1.15rem 1.25rem;
+    text-align: center;
+    gap: 0.25rem;
+  }
+
+  .president-dossier__meta .font-heading {
+    font-size: 21px !important;
+  }
+
+  .president-dossier__meta > p:nth-child(2) {
+    font-size: 13.5px !important;
+  }
+
+  .press-bureau-row h3 {
+    font-size: 17px !important;
+  }
+
+  .press-bureau-row p {
+    font-size: 14px !important;
+  }
+
   .organogram-top {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .organogram-card {
+    padding: 1.1rem 1.15rem;
   }
 
   .press-bureau-row {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+    padding: 1.25rem;
+    gap: 0.85rem;
+  }
+
+  .zone-map-svg {
+    max-width: 320px;
   }
 
   .policy-item {

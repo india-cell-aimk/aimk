@@ -447,6 +447,28 @@
   background: var(--bg-light);
 }
 
+.btn--white {
+  background: #ffffff;
+  color: var(--navy-deep);
+  border-color: #ffffff;
+}
+
+.btn--white:hover {
+  background: var(--bg-soft);
+  border-color: var(--bg-soft);
+}
+
+.btn--light-outline {
+  background: transparent;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.btn--light-outline:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #ffffff;
+}
+
 .btn--compact {
   min-height: 40px;
   padding: 0.5rem 1rem;
@@ -479,9 +501,19 @@
 
 /* Inner Page Header */
 .page-header {
+  position: relative;
   background: var(--bg-light);
   border-bottom: 1px solid var(--border);
   padding-block: clamp(2rem, 4.5vw, 3.25rem);
+}
+
+.page-header--photo {
+  background-color: var(--bg-light);
+  background-image:
+    linear-gradient(100deg, rgba(246, 247, 249, 0.96) 0%, rgba(246, 247, 249, 0.90) 58%, rgba(246, 247, 249, 0.84) 100%),
+    var(--page-header-bg);
+  background-size: cover;
+  background-position: center;
 }
 
 .breadcrumb {
@@ -645,6 +677,17 @@
 
 .footer-accordion summary::-webkit-details-marker {
   display: none;
+}
+
+.footer-accordion summary .nav-chevron {
+  width: 16px;
+  height: 16px;
+  color: #94a3b8;
+  transition: transform 0.2s ease;
+}
+
+.footer-accordion[open] summary .nav-chevron {
+  transform: rotate(180deg);
 }
 
 .footer-accordion ul {

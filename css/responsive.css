@@ -12,14 +12,6 @@
   .hamburger-btn__label {
     display: inline;
   }
-
-  .gallery-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .wings-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (min-width: 480px) {
@@ -47,7 +39,9 @@
 
   .secretariat-cards,
   .cards-grid,
-  .channels-grid {
+  .channels-grid,
+  .gallery-grid,
+  .wings-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -61,6 +55,10 @@
   .top-strip__link,
   .top-strip__sep {
     display: inline;
+  }
+
+  .policy-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -192,9 +190,15 @@
     text-align: left;
   }
 
-  .policy-list {
+  .policy-list,
+  .policy-card-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem 2rem;
+    gap: 1.5rem 1.75rem;
+  }
+
+  .editorial-split {
+    grid-template-columns: 5fr 7fr;
+    gap: 2.25rem;
   }
 
   .org-layout {

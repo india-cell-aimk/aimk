@@ -287,19 +287,20 @@
 
   <main id="main-content">
     
-  <!-- SECTION 1: HERO (Mobile: Eyebrow -> Heading -> Intro -> Video -> Buttons) -->
+  <!-- SECTION 01: HERO / NATIONAL IDENTITY (White + Architectural Grid) -->
   <section class="hero-section">
-    <div class="hero-backdrop" aria-hidden="true"></div>
+    <div class="hero-backdrop pattern-grid" aria-hidden="true"></div>
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="hero-eyebrow" data-ta="அகில இந்தியர் மக்கள் கட்சி | அதிகாரப்பூர்வ தேசியத் தளம்" data-hi="अखिल इन्दियर मक्कल कच्ची | आधिकारिक राष्ट्रीय पोर्टल">
+        <p class="section-eyebrow" data-ta="அகில இந்தியர் மக்கள் கட்சி | அதிகாரப்பூர்வ தேசியத் தளம்" data-hi="अखिल इन्दियर मक्कल कच्ची | आधिकारिक राष्ट्रीय पोर्टल">
           AHILAINDIYARMAKKALKATCHI | OFFICIAL NATIONAL PORTAL
         </p>
         <h1 class="hero-title" data-ta="மக்களே முதன்மை. ஒன்றாக முன்னேற்றம்." data-hi="जनता सर्वोपरि। साथ मिलकर प्रगति।">
-          People First. Progress Together.
+          People First.<br />Progress Together.
         </h1>
+        <div class="section-accent" aria-hidden="true"><span></span><span></span></div>
         <p class="hero-description" data-ta="அரசியலமைப்பு விழுமியங்கள், பொறுப்பான ஆட்சி, சம வாய்ப்பு மற்றும் நாட்டின் அனைத்து மாநிலங்கள் மற்றும் யூனியன் பிரதேச மக்களின் நலனுக்காக அர்ப்பணிக்கப்பட்ட அகில இந்திய அரசியல் இயக்கம்." data-hi="संवैधानिक मूल्यों, उत्तरदायी शासन, समान अवसर तथा प्रत्येक राज्य और केंद्र शासित प्रदेश के नागरिकों के कल्याण के लिए प्रतिबद्ध एक अखिल भारतीय राजनीतिक संगठन।">
-          An all-India political organisation committed to constitutional values, responsible governance, equal opportunity and the welfare of citizens across every State and Union Territory.
+          An all-India political organisation committed to constitutional values, responsible governance, equal opportunity and the welfare of citizens.
         </p>
         <p class="hero-trilingual">
           <span lang="ta">அகில இந்தியர் மக்கள் கட்சி</span>
@@ -310,7 +311,7 @@
         </p>
       </div>
 
-      <div class="hero-video-wrap">
+      <div class="editorial-frame hero-video-frame" style="padding:0;border:1px solid var(--border)">
         <video
           id="hero-ambient-video"
           class="hero-ambient-video"
@@ -335,17 +336,25 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
         <a href="/vision" class="btn btn--outline">
-          <span data-ta="நமது நோக்கம் & இலக்கு" data-hi="हमारा दृष्टिकोण एवं मिशन">Our Vision &amp; Mission</span>
+          <span data-ta="நமது நோக்கம்" data-hi="हमारा दृष्टिकोण">Our Vision</span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 2: OFFICIAL PARTY IDENTITY -->
-  <section class="band band--tinted">
-    <div class="container identity-layout">
-      <div>
-        <div class="flag-showcase">
+  <!-- SECTION 02: PARTY IDENTITY (Light Grey + Corner Dots) -->
+  <section class="section-grey pattern-dots">
+    <div class="container">
+      <div class="section-header-block">
+  <span class="section-number" aria-hidden="true">02</span>
+  <p class="section-eyebrow">02 / WHO WE ARE</p>
+  <h2 class="section-heading" data-ta="ஒரு தேசிய அமைப்பு. மக்களுக்கான அர்ப்பணிப்பு." data-hi="एक राष्ट्रीय संगठन। जनता के प्रति समर्पण।">A National Organisation. A Commitment to the People.</h2>
+  <div class="section-accent" aria-hidden="true"><span></span><span></span></div>
+  
+</div>
+
+      <div class="identity-layout">
+        <div class="editorial-frame flag-showcase">
           <img
             src="/assets/images/aimk-official-flag.jpg"
             srcset="/assets/images/aimk-official-flag-480.jpg 480w, /assets/images/aimk-official-flag.jpg 1024w"
@@ -360,100 +369,33 @@
             <strong style="color:var(--navy)">AIMK</strong>
           </div>
         </div>
-      </div>
 
-      <div style="display:flex;flex-direction:column;gap:0.9rem">
-        <p class="section-eyebrow" data-ta="அதிகாரப்பூர்வ கட்சி அடையாளம்" data-hi="आधिकारिक पार्टी पहचान">Official Party Identity</p>
-        <h2 class="section-heading" data-ta="ஒரு தேசிய அமைப்பு. மக்களுக்கான அர்ப்பணிப்பு." data-hi="एक राष्ट्रीय संगठन। जनता के प्रति समर्पण।">
-          A National Organisation. A Commitment to the People.
-        </h2>
-        <p style="font-size:14px;font-weight:700;color:var(--navy);display:flex;flex-wrap:wrap;gap:0.35rem 0.6rem">
-          <span>Ahilaindiyarmakkalkatchi (AIMK)</span>
-          <span aria-hidden="true" style="color:var(--sky)">•</span>
-          <span lang="ta">அகில இந்தியர் மக்கள் கட்சி</span>
-          <span aria-hidden="true" style="color:var(--sky)">•</span>
-          <span lang="hi">अखिल इन्दियर मक्कल कच्ची</span>
-        </p>
-        <p class="lead-copy" style="color:var(--text-primary)">
-          Ahilaindiyarmakkalkatchi is organised as an all-India political party grounded in constitutional democracy, ethical administration, and citizen-centred development from village panchayats and urban wards to national institutions.
-        </p>
-        <div class="identity-principles">
-          <div class="principle-row">
-            <h3>Constitutional Loyalty</h3>
-            <p>Commitment to parliamentary democracy and federal harmony.</p>
-          </div>
-          <div class="principle-row">
-            <h3>Ethical Governance</h3>
-            <p>Inspired by the universal civic wisdom of Thiruvalluvar.</p>
-          </div>
-        </div>
-        <div>
-          <a href="/about" class="inline-link"><span>Discover Our Party</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 3: NATIONAL PRESIDENT -->
-  <section class="band band--white">
-    <div class="container">
-      <div class="section-head-row">
-        <div>
-          <p class="section-eyebrow" data-ta="தேசியத் தலைவர்" data-hi="राष्ट्रीय अध्यक्ष">National President</p>
-          <h2 class="section-heading" data-ta="தலைமை மற்றும் தேசிய வழிகாட்டுதல்" data-hi="नेतृत्व एवं राष्ट्रीय दिशा">Leadership &amp; National Direction</h2>
-        </div>
-      </div>
-
-      <div class="leadership-layout">
-        <div><figure class="portrait-frame">
-  <div class="portrait-frame__inner">
-    <div class="portrait-frame__seal">
-      <img src="/assets/images/aimk-official-flag-480.jpg" alt="AIMK Official Emblem Seal" width="480" height="353" loading="lazy" />
-    </div>
-    <p class="section-eyebrow" style="margin-bottom:0.25rem" data-ta="அதிகாரப்பூர்வத் தலைமைப் பதிவு" data-hi="आधिकारिक नेतृत्व फ्रेम">Official Leadership Frame</p>
-    <p class="portrait-frame__name">PMK Senthilkumar</p>
-    <p class="portrait-frame__role" data-ta="கட்சித் தலைவர் மற்றும் தேசியத் தலைவர்" data-hi="पार्टी नेता एवं राष्ट्रीय अध्यक्ष">Party Leader & National President</p>
-    <div class="portrait-frame__status">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      <span data-ta="அதிகாரப்பூர்வப் புகைப்படம் பதிவேற்றப்பட உள்ளது" data-hi="आधिकारिक उच्च-रिज़ॉल्यूशन चित्र प्रतीक्षित">Official High-Resolution Portrait Awaited</span>
-    </div>
-  </div>
-</figure></div>
-
-        <div style="display:flex;flex-direction:column;gap:1.15rem">
-          <div style="border-bottom:1px solid var(--border);padding-bottom:0.85rem">
-            <h3 class="font-heading" style="font-size:clamp(20px,3vw,26px);font-weight:800">PMK Senthilkumar</h3>
-            <p style="font-size:13.5px;font-weight:600;color:var(--sky)">
-              <span data-ta="கட்சித் தலைவர் மற்றும் தேசியத் தலைவர்" data-hi="पार्टी नेता एवं राष्ट्रीय अध्यक्ष">Party Leader & National President</span> • Ahilaindiyarmakkalkatchi (AIMK)
-            </p>
-          </div>
-
-          <blockquote class="leader-quote" data-ta="நமது உறுதிமொழி எளிமையானதும் உறுதியானதும் ஆகும்: நேர்மையான நிர்வாகம், கண்ணியமான வாழ்வாதாரம் மற்றும் இந்தியாவின் ஒவ்வொரு குடிமகனுக்கும் மரியாதையான பிரதிநிதித்துவம்." data-hi="हमारी प्रतिबद्धता सरल और अडिग है: ईमानदार प्रशासन, सम्मानजनक आजीविका और भारत के प्रत्येक नागरिक का सम्मानजनक प्रतिनिधित्व।">
-            “Our commitment is simple and unwavering: honest administration, dignified livelihoods, and respectful representation for every citizen across India.”
-          </blockquote>
-
-          <p class="lead-copy" style="color:var(--text-primary)">
-            As Party Leader and National President of Ahilaindiyarmakkalkatchi (AIMK), PMK Senthilkumar guides the National Executive Committee, sets all-India organisational direction, oversees policy formulation across the Six Pillars, and directs coordination with regional and constituency frameworks across States and Union Territories.
+        <div style="display:flex;flex-direction:column;gap:0.9rem">
+          <p style="font-size:15px;font-weight:700;color:var(--navy);display:flex;flex-wrap:wrap;gap:0.35rem 0.65rem">
+            <span>Ahilaindiyarmakkalkatchi (AIMK)</span>
+            <span aria-hidden="true" style="color:var(--sky)">•</span>
+            <span lang="ta">அகில இந்தியர் மக்கள் கட்சி</span>
+            <span aria-hidden="true" style="color:var(--sky)">•</span>
+            <span lang="hi">अखिल इन्दियर मक्कल कच्ची</span>
+          </p>
+          <p class="section-description" style="color:var(--text-dark)">
+            Ahilaindiyarmakkalkatchi is an all-India political organisation focused on public welfare, inclusive development and responsible democratic participation.
           </p>
 
-          <div class="leader-facts">
-            <div class="leader-fact">
-              <span>Jurisdiction</span>
-              <strong>All-India National Organisation</strong>
-            </div>
-            <div class="leader-fact">
-              <span>Core Mandate</span>
-              <strong>National Executive &amp; Policy Chair</strong>
-            </div>
-            <div class="leader-fact">
-              <span>Secretariat Desk</span>
-              <strong>New Delhi &amp; Chennai</strong>
+          <div class="editorial-divider" aria-hidden="true">
+            <div class="editorial-divider__mark">
+              <span style="background:var(--sky)"></span>
+              <span style="background:var(--red)"></span>
             </div>
           </div>
 
-          <div>
-            <a href="/leadership" class="btn btn--primary btn--compact" style="min-height:44px">
-              <span>View Full Leadership Profile</span>
+          <p class="section-description">
+            Grounded in the Constitution of India and guided by the universal ethics of Thiruvalluvar, AIMK connects citizen voices from local wards and village panchayats to national policy forums.
+          </p>
+
+          <div style="padding-top:0.35rem">
+            <a href="/about" class="btn btn--primary btn--compact">
+              <span>Explore Our Party</span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
           </div>
@@ -462,180 +404,250 @@
     </div>
   </section>
 
-  <!-- SECTION 4: VISION & MISSION -->
-  <section class="band band--navy">
+  <!-- SECTION 03: NATIONAL PRESIDENT (White Editorial Portrait Flow) -->
+  <section class="section-white">
     <div class="container">
-      <div class="section-head-row">
-        <div>
-          <p class="section-eyebrow" data-ta="நிறுவன இலக்கு" data-hi="संस्थागत लक्ष्य">Institutional Mandate</p>
-          <h2 class="section-heading section-heading--light" data-ta="இந்தியாவிற்கான நமது தொலைநோக்கு" data-hi="भारत के लिए हमारा दृष्टिकोण">Our Vision for India</h2>
-        </div>
-      </div>
+      <div class="section-header-block">
+  <span class="section-number" aria-hidden="true">03</span>
+  <p class="section-eyebrow">03 / NATIONAL LEADERSHIP</p>
+  <h2 class="section-heading" data-ta="தலைமை மற்றும் தேசிய வழிகாட்டுதல்" data-hi="नेतृत्व एवं राष्ट्रीय दिशा">Leadership &amp; National Direction</h2>
+  <div class="section-accent" aria-hidden="true"><span></span><span></span></div>
+  
+</div>
 
-      <div class="vision-cols">
-        <div class="vision-col vision-col--divider">
-          <p class="vision-label">01 • <span data-ta="தொலைநோக்கு" data-hi="दृष्टिकोण">VISION</span></p>
-          <p class="vision-quote" data-ta="பொது நிறுவனங்கள் நேர்மையுடன் செயல்படும், கிராமப்புற மற்றும் நகர்ப்புற பொருளாதாரங்கள் சமச்சீராக வளரும், மேலும் ஒவ்வொரு குடும்பமும் கல்வி, சுகாதாரம், தூய குடிநீர் மற்றும் கண்ணியமான வாழ்வாதாரத்தை சமமாகப் பெறும் ஜனநாயக இந்தியாவை உருவாக்குவது." data-hi="एक ऐसे लोकतांत्रिक भारत का निर्माण करना जहाँ सार्वजनिक संस्थाएँ ईमानदारी से कार्य करें, ग्रामीण और शहरी अर्थव्यवस्थाएँ संतुलित रूप से बढ़ें, और प्रत्येक परिवार को शिक्षा, स्वास्थ्य सेवा, स्वच्छ पेयजल और सम्मानजनक आजीविका समान रूप से प्राप्त हो।">“To foster a democratic India where public institutions work with integrity, rural and urban economies grow in balance, and every family enjoys equal access to education, healthcare, clean water and dignified livelihood.”</p>
-        </div>
-        <div class="vision-col">
-          <p class="vision-label">02 • <span data-ta="செயல் திட்டம்" data-hi="मिशन">MISSION</span></p>
-          <p class="vision-quote" data-ta="செயல்பாட்டுடைய தொகுதி குழுக்கள், ஆதார அடிப்படையிலான பொதுக் கொள்கைகள் மற்றும் பொறுப்புக்கூறும் அடித்தள ஜனநாயக அமைப்புகள் மூலம் பங்கேற்பு ஜனநாயகத்தை வலுப்படுத்துவது." data-hi="सक्रिय निर्वाचन क्षेत्र समितियों, साक्ष्य-आधारित जन नीतियों और जवाबदेह जमीनी संस्थाओं के माध्यम से सहभागी लोकतंत्र को सशक्त बनाना।">“To strengthen participatory democracy through active constituency committees, evidence-based public policy and accountable grassroots institutions.”</p>
-          <div style="padding-top:0.35rem">
-            <a href="/vision" class="inline-link" style="color:var(--sky)"><span>Explore Vision &amp; Core Values</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <div class="leadership-layout">
+        <div><figure class="president-portrait-box">
+  <div class="president-portrait-box__seal">
+    <img src="/assets/images/aimk-official-flag-480.jpg" alt="AIMK Official Emblem Seal" width="480" height="353" loading="lazy" />
+  </div>
+  <p class="section-eyebrow" style="justify-content:center;margin-bottom:0.25rem" data-ta="அதிகாரப்பூர்வத் தலைமைப் பதிவு" data-hi="आधिकारिक नेतृत्व फ्रेम">Official Leadership Frame</p>
+  <p class="font-heading" style="font-size:20px;font-weight:800;color:var(--navy)">PMK Senthilkumar</p>
+  <p style="font-size:13px;color:var(--text-muted);margin-top:0.2rem" data-ta="கட்சித் தலைவர் மற்றும் தேசியத் தலைவர்" data-hi="पार्टी नेता एवं राष्ट्रीय अध्यक्ष">Party Leader & National President</p>
+  <div style="margin-top:0.9rem;display:inline-flex;align-items:center;gap:0.4rem;padding:0.35rem 0.7rem;background:#fff;border:1px solid var(--border);border-radius:var(--radius);font-size:11px;color:var(--text-muted)">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    <span data-ta="அதிகாரப்பூர்வப் புகைப்படம் பதிவேற்றப்பட உள்ளது" data-hi="आधिकारिक उच्च-रिज़ॉल्यूशन चित्र प्रतीक्षित">Official Portrait Awaited</span>
+  </div>
+</figure></div>
+
+        <div style="display:flex;flex-direction:column;gap:1.1rem">
+          <div class="leader-meta-header">
+            <h3 class="font-heading" style="font-size:clamp(22px,3.5vw,28px);font-weight:800">PMK Senthilkumar</h3>
+            <p style="font-size:14px;font-weight:700;color:var(--sky)" data-ta="கட்சித் தலைவர் மற்றும் தேசியத் தலைவர்" data-hi="पार्टी नेता एवं राष्ट्रीय अध्यक्ष">
+              Party Leader & National President &bull; All-India Organisation
+            </p>
+          </div>
+
+          <blockquote class="leader-quote" data-ta="நமது உறுதிமொழி எளிமையானதும் உறுதியானதும் ஆகும்: நேர்மையான நிர்வாகம், கண்ணியமான வாழ்வாதாரம் மற்றும் இந்தியாவின் ஒவ்வொரு குடிமகனுக்கும் மரியாதையான பிரதிநிதித்துவம்." data-hi="हमारी प्रतिबद्धता सरल और अडिग है: ईमानदार प्रशासन, सम्मानजनक आजीविका और भारत के प्रत्येक नागरिक का सम्मानजनक प्रतिनिधित्व।">
+            “Our commitment is simple and unwavering: honest administration, dignified livelihoods, and respectful representation for every citizen across India.”
+          </blockquote>
+
+          <p class="section-description" style="color:var(--text-dark)">
+            As Party Leader and National President of Ahilaindiyarmakkalkatchi (AIMK), PMK Senthilkumar guides the National Executive Committee, sets all-India organisational direction, and oversees policy formulation across every State and Union Territory.
+          </p>
+
+          <div class="leader-facts">
+            <div class="leader-fact"><span>Jurisdiction</span><strong>All-India National Organisation</strong></div>
+            <div class="leader-fact"><span>Mandate</span><strong>National Executive Chair</strong></div>
+            <div class="leader-fact"><span>Secretariat</span><strong>New Delhi &amp; Chennai</strong></div>
+          </div>
+
+          <div>
+            <a href="/leadership" class="btn btn--primary btn--compact">
+              <span>View Full Profile</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 5: SIX NATIONAL POLICY PILLARS -->
-  <section class="band band--tinted">
+  <!-- SECTION 04: VISION AND MISSION (Pale Blue Editorial Surface + Giant Watermarks) -->
+  <section class="section-pale-blue">
     <div class="container">
-      <div class="section-head-row">
-        <div>
-          <p class="section-eyebrow" data-ta="தேசியக் கொள்கைக் கட்டமைப்பு" data-hi="राष्ट्रीय नीति रूपरेखा">National Policy Framework</p>
-          <h2 class="section-heading" data-ta="சமத்துவ இந்தியாவிற்கான ஆறு தூண்கள்" data-hi="समतामूलक भारत के छह स्तंभ">Six Pillars for an Equitable India</h2>
-        </div>
-        <a href="/policies" class="inline-link"><span>View Full Policy Portal</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <div class="section-header-block">
+  <span class="section-number" aria-hidden="true">04</span>
+  <p class="section-eyebrow">04 / OUR PURPOSE</p>
+  <h2 class="section-heading" data-ta="சிறந்த இந்தியாவிற்கான தொலைநோக்கு" data-hi="बेहतर भारत का दृष्टिकोण">A Vision for a Better India</h2>
+  <div class="section-accent" aria-hidden="true"><span></span><span></span></div>
+  
+</div>
+
+      <div class="vision-blocks">
+        <article class="purpose-block">
+          <span class="purpose-watermark" aria-hidden="true">VISION</span>
+          <p class="purpose-label" data-ta="தொலைநோக்கு" data-hi="दृष्टिकोण">VISION</p>
+          <p class="purpose-quote" data-ta="பொது நிறுவனங்கள் நேர்மையுடன் செயல்படும், கிராமப்புற மற்றும் நகர்ப்புற பொருளாதாரங்கள் சமச்சீராக வளரும், மேலும் ஒவ்வொரு குடும்பமும் கல்வி, சுகாதாரம், தூய குடிநீர் மற்றும் கண்ணியமான வாழ்வாதாரத்தை சமமாகப் பெறும் ஜனநாயக இந்தியாவை உருவாக்குவது." data-hi="एक ऐसे लोकतांत्रिक भारत का निर्माण करना जहाँ सार्वजनिक संस्थाएँ ईमानदारी से कार्य करें, ग्रामीण और शहरी अर्थव्यवस्थाएँ संतुलित रूप से बढ़ें, और प्रत्येक परिवार को शिक्षा, स्वास्थ्य सेवा, स्वच्छ पेयजल और सम्मानजनक आजीविका समान रूप से प्राप्त हो।">“To foster a democratic India where public institutions work with integrity, rural and urban economies grow in balance, and every family enjoys equal access to education, healthcare, clean water and dignified livelihood.”</p>
+        </article>
+
+        <article class="purpose-block purpose-block--mission">
+          <span class="purpose-watermark" aria-hidden="true">MISSION</span>
+          <p class="purpose-label" data-ta="செயல் திட்டம்" data-hi="मिशन">MISSION</p>
+          <p class="purpose-quote" data-ta="செயல்பாட்டுடைய தொகுதி குழுக்கள், ஆதார அடிப்படையிலான பொதுக் கொள்கைகள் மற்றும் பொறுப்புக்கூறும் அடித்தள ஜனநாயக அமைப்புகள் மூலம் பங்கேற்பு ஜனநாயகத்தை வலுப்படுத்துவது." data-hi="सक्रिय निर्वाचन क्षेत्र समितियों, साक्ष्य-आधारित जन नीतियों और जवाबदेह जमीनी संस्थाओं के माध्यम से सहभागी लोकतंत्र को सशक्त बनाना।">“To strengthen participatory democracy through active constituency committees, evidence-based public policy and accountable grassroots institutions.”</p>
+          <div style="padding-top:0.35rem">
+            <a href="/vision" class="inline-link"><span>Explore Vision &amp; Values</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 05: SIX NATIONAL POLICY PILLARS (White + Dots + Numbered Editorial List) -->
+  <section class="section-white pattern-dots">
+    <div class="container">
+      <div class="section-header-row">
+        <div class="section-header-block">
+  <span class="section-number" aria-hidden="true">05</span>
+  <p class="section-eyebrow">05 / POLICY FRAMEWORK</p>
+  <h2 class="section-heading" data-ta="சமத்துவ இந்தியாவிற்கான ஆறு தூண்கள்" data-hi="समतामूलक भारत के छह स्तंभ">Six Pillars for an Equitable India</h2>
+  <div class="section-accent" aria-hidden="true"><span></span><span></span></div>
+  <p class="section-description">Our policy framework focuses on essential areas of public welfare, social development and responsible governance.</p>
+</div>
+        <a href="/policies" class="inline-link" style="align-self:flex-start"><span>View Policy Portal</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
 
-      <div class="pillars-grid">
-        <article class="pillar-card">
-          <div class="pillar-card__top">
-            <span class="pillar-num">01</span>
-            <span class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg></span>
+      <div class="policy-list">
+        <article class="policy-item">
+          <div class="policy-item__head">
+            <span class="policy-item__num">01</span>
+            <span class="policy-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg></span>
           </div>
           <h3>Education &amp; Youth Development</h3>
-          <p class="pillar-summary">Modernising public education, improving government schools, strengthening digital literacy, promoting STEM education, scholarships and vocational opportunities.</p>
+          <p>Modernising public education, improving government schools, strengthening digital literacy, promoting STEM education, scholarships and vocational opportunities.</p>
           <div>
-            <a href="/policies#education" class="inline-link" style="font-size:12px;text-transform:uppercase;letter-spacing:0.06em"><span>Learn More</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            <a href="/policies#education" class="inline-link"><span>Learn More</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           </div>
         </article>
-        <article class="pillar-card">
-          <div class="pillar-card__top">
-            <span class="pillar-num">02</span>
-            <span class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+        <article class="policy-item">
+          <div class="policy-item__head">
+            <span class="policy-item__num">02</span>
+            <span class="policy-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
           </div>
           <h3>Universal Primary Healthcare</h3>
-          <p class="pillar-summary">Improving public healthcare infrastructure, primary health centres, district hospitals, maternal care, affordable medicines and accessible diagnostics.</p>
+          <p>Improving public healthcare infrastructure, primary health centres, district hospitals, maternal care, affordable medicines and accessible diagnostics.</p>
           <div>
-            <a href="/policies#healthcare" class="inline-link" style="font-size:12px;text-transform:uppercase;letter-spacing:0.06em"><span>Learn More</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            <a href="/policies#healthcare" class="inline-link"><span>Learn More</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           </div>
         </article>
-        <article class="pillar-card">
-          <div class="pillar-card__top">
-            <span class="pillar-num">03</span>
-            <span class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg></span>
+        <article class="policy-item">
+          <div class="policy-item__head">
+            <span class="policy-item__num">03</span>
+            <span class="policy-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg></span>
           </div>
           <h3>Farmers &amp; Water Security</h3>
-          <p class="pillar-summary">Supporting farmers, fair procurement, irrigation development, water conservation, river and lake restoration and agricultural infrastructure.</p>
+          <p>Supporting farmers, fair procurement, irrigation development, water conservation, river and lake restoration and agricultural infrastructure.</p>
           <div>
-            <a href="/policies#agriculture" class="inline-link" style="font-size:12px;text-transform:uppercase;letter-spacing:0.06em"><span>Learn More</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            <a href="/policies#agriculture" class="inline-link"><span>Learn More</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           </div>
         </article>
-        <article class="pillar-card">
-          <div class="pillar-card__top">
-            <span class="pillar-num">04</span>
-            <span class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+        <article class="policy-item">
+          <div class="policy-item__head">
+            <span class="policy-item__num">04</span>
+            <span class="policy-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
           </div>
           <h3>Employment &amp; MSME Development</h3>
-          <p class="pillar-summary">Encouraging employment opportunities, small businesses, startups, artisans, local industries and balanced regional economic development.</p>
+          <p>Encouraging employment opportunities, small businesses, startups, artisans, local industries and balanced regional economic development.</p>
           <div>
-            <a href="/policies#employment" class="inline-link" style="font-size:12px;text-transform:uppercase;letter-spacing:0.06em"><span>Learn More</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            <a href="/policies#employment" class="inline-link"><span>Learn More</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           </div>
         </article>
-        <article class="pillar-card">
-          <div class="pillar-card__top">
-            <span class="pillar-num">05</span>
-            <span class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span>
+        <article class="policy-item">
+          <div class="policy-item__head">
+            <span class="policy-item__num">05</span>
+            <span class="policy-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span>
           </div>
           <h3>Transparent Governance</h3>
-          <p class="pillar-summary">Promoting accountable public institutions, transparent administration, accessible citizen services and ethical governance.</p>
+          <p>Promoting accountable public institutions, transparent administration, accessible citizen services and ethical governance.</p>
           <div>
-            <a href="/policies#governance" class="inline-link" style="font-size:12px;text-transform:uppercase;letter-spacing:0.06em"><span>Learn More</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            <a href="/policies#governance" class="inline-link"><span>Learn More</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           </div>
         </article>
-        <article class="pillar-card">
-          <div class="pillar-card__top">
-            <span class="pillar-num">06</span>
-            <span class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <article class="policy-item">
+          <div class="policy-item__head">
+            <span class="policy-item__num">06</span>
+            <span class="policy-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
           </div>
           <h3>Women &amp; Social Justice</h3>
-          <p class="pillar-summary">Supporting women's safety, equal opportunities, social dignity, senior citizen welfare and inclusive development.</p>
+          <p>Supporting women's safety, equal opportunities, social dignity, senior citizen welfare and inclusive development.</p>
           <div>
-            <a href="/policies#social-justice" class="inline-link" style="font-size:12px;text-transform:uppercase;letter-spacing:0.06em"><span>Learn More</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            <a href="/policies#social-justice" class="inline-link"><span>Learn More</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 6: NATIONAL ORGANISATION -->
-  <section class="band band--white">
+  <!-- SECTION 06: NATIONAL ORGANISATION (Deep Navy Timeline + India Map) -->
+  <section class="section-dark pattern-diagonal">
     <div class="container">
-      <div class="section-head-row">
-        <div>
-          <p class="section-eyebrow">National Structure</p>
-          <h2 class="section-heading">A National Organisation Across India</h2>
-          <p class="lead-copy" style="margin-top:0.4rem">Building a structured organisation that connects national leadership with state, district and constituency-level representation.</p>
-        </div>
-        <a href="/organisation" class="btn btn--primary btn--compact" style="min-height:44px;align-self:flex-start"><span>Explore National Organisation</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <div class="section-header-row">
+        <div class="section-header-block">
+  <span class="section-number" aria-hidden="true">06</span>
+  <p class="section-eyebrow">06 / ORGANISATIONAL STRUCTURE</p>
+  <h2 class="section-heading">A National Organisation Across India</h2>
+  <div class="section-accent" aria-hidden="true"><span></span><span></span></div>
+  <p class="section-description">An organisational framework connecting national leadership with state, district and constituency-level structures.</p>
+</div>
+        <a href="/organisation" class="btn btn--sky btn--compact" style="align-self:flex-start">
+          <span>Explore Organisation</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
       </div>
 
       <div class="org-layout">
-        <div class="hierarchy-panel">
-          <h3 style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--navy);border-bottom:1px solid var(--border);padding-bottom:0.65rem">Six-Tier Organisational Hierarchy</h3>
-          <ol class="hierarchy-rail">
-            <li class="hierarchy-step">
-              <div class="hierarchy-step__head">
-                <span class="hierarchy-step__code">01</span>
+        <div>
+          <h3 style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--sky);margin-bottom:0.9rem">Organisational Hierarchy</h3>
+          <ol class="timeline-rail">
+            <li class="timeline-step">
+              <div class="timeline-step__title">
+                <span class="timeline-step__code">01</span>
                 <span>National Leadership</span>
               </div>
-              <p>Guided by Party Leader &amp; National President PMK Senthilkumar to set national direction and constitutional standards.</p>
+              <p style="font-size:13px;color:#cbd5e1;margin-top:0.25rem">Guided by Party Leader &amp; National President PMK Senthilkumar to set national direction and constitutional standards.</p>
             </li>
-            <li class="hierarchy-step">
-              <div class="hierarchy-step__head">
-                <span class="hierarchy-step__code">02</span>
+            <li class="timeline-step">
+              <div class="timeline-step__title">
+                <span class="timeline-step__code">02</span>
                 <span>National Executive Committee</span>
               </div>
-              <p>Highest national policy body responsible for national resolutions, charter governance and strategic coordination.</p>
+              <p style="font-size:13px;color:#cbd5e1;margin-top:0.25rem">Highest national policy body responsible for national resolutions, charter governance and strategic coordination.</p>
             </li>
-            <li class="hierarchy-step">
-              <div class="hierarchy-step__head">
-                <span class="hierarchy-step__code">03</span>
+            <li class="timeline-step">
+              <div class="timeline-step__title">
+                <span class="timeline-step__code">03</span>
                 <span>State &amp; Union Territory Committees</span>
               </div>
-              <p>Framework for coordinating regional policy priorities and organisational growth across India’s States and UTs.</p>
+              <p style="font-size:13px;color:#cbd5e1;margin-top:0.25rem">Framework for coordinating regional policy priorities and organisational growth across India’s States and UTs.</p>
             </li>
-            <li class="hierarchy-step">
-              <div class="hierarchy-step__head">
-                <span class="hierarchy-step__code">04</span>
+            <li class="timeline-step">
+              <div class="timeline-step__title">
+                <span class="timeline-step__code">04</span>
                 <span>District Committees</span>
               </div>
-              <p>Designed to connect state direction with civic grievances, municipal and panchayat outreach and member verification.</p>
+              <p style="font-size:13px;color:#cbd5e1;margin-top:0.25rem">Designed to connect state direction with civic grievances, municipal and panchayat outreach and member verification.</p>
             </li>
-            <li class="hierarchy-step">
-              <div class="hierarchy-step__head">
-                <span class="hierarchy-step__code">05</span>
+            <li class="timeline-step">
+              <div class="timeline-step__title">
+                <span class="timeline-step__code">05</span>
                 <span>Constituency Committees</span>
               </div>
-              <p>Parliamentary and Assembly constituency framework aligning local public priorities with national policy.</p>
+              <p style="font-size:13px;color:#cbd5e1;margin-top:0.25rem">Parliamentary and Assembly constituency framework aligning local public priorities with national policy.</p>
             </li>
-            <li class="hierarchy-step">
-              <div class="hierarchy-step__head">
-                <span class="hierarchy-step__code">06</span>
+            <li class="timeline-step">
+              <div class="timeline-step__title">
+                <span class="timeline-step__code">06</span>
                 <span>Local Organisational Units</span>
               </div>
-              <p>Ward, panchayat and community listening structures serving households at the neighbourhood level.</p>
+              <p style="font-size:13px;color:#cbd5e1;margin-top:0.25rem">Ward, panchayat and community listening structures serving households at the neighbourhood level.</p>
             </li>
           </ol>
         </div>
 
         <div id="india-zone-widget" class="zone-map-wrap">
   <div class="zone-map-card">
-    <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:0.625rem;margin-bottom:0.875rem">
-      <span style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--navy)">Six-Zone Coordination Map</span>
-      <span style="font-size:11px;color:var(--text-secondary)">Interactive Zonal Overview</span>
+    <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.14);padding-bottom:0.625rem;margin-bottom:0.875rem">
+      <span style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#ffffff">Six-Zone Coordination Map</span>
+      <span style="font-size:11px;color:#94a3b8">Interactive Zonal Overview</span>
     </div>
     <svg viewBox="0 0 420 440" class="zone-map-svg" role="img" aria-label="Interactive schematic map of India across six geographical zones">
       <path data-zone-shape="north" class="zone-shape" d="M150,25 L205,22 L235,55 L252,102 L222,135 L155,132 L120,108 L130,65 Z" fill="#FFFFFF" stroke="#142D4E" stroke-width="1.5" />
@@ -653,13 +665,13 @@
       <path data-zone-shape="northeast" class="zone-shape" d="M306,112 L378,105 L392,148 L368,195 L322,175 L305,148 Z" fill="#FFFFFF" stroke="#142D4E" stroke-width="1.5" />
       <text data-zone-label="northeast" x="350" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#142D4E" style="pointer-events:none">N-EAST</text>
 
-      <path data-zone-shape="south" class="zone-shape" d="M138,248 L228,232 L212,305 L182,392 L152,375 L128,295 Z" fill="#142D4E" stroke="#142D4E" stroke-width="1.5" />
+      <path data-zone-shape="south" class="zone-shape" d="M138,248 L228,232 L212,305 L182,392 L152,375 L128,295 Z" fill="#142D4E" stroke="#55A9DC" stroke-width="1.5" />
       <text data-zone-label="south" x="174" y="304" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF" style="pointer-events:none">SOUTH</text>
 
       <circle cx="174" cy="110" r="4.5" fill="#55A9DC" stroke="#FFFFFF" stroke-width="1.5" />
       <circle cx="195" cy="336" r="4.5" fill="#C83943" stroke="#FFFFFF" stroke-width="1.5" />
     </svg>
-    <div style="margin-top:0.75rem;display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;font-size:11px;color:var(--text-secondary)">
+    <div style="margin-top:0.75rem;display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;font-size:11px;color:#94a3b8">
       <span><span style="display:inline-block;width:9px;height:9px;border-radius:99px;background:#55A9DC;margin-right:4px"></span>New Delhi Liaison</span>
       <span><span style="display:inline-block;width:9px;height:9px;border-radius:99px;background:#C83943;margin-right:4px"></span>Chennai Secretariat</span>
     </div>
@@ -676,15 +688,15 @@
     </div>
 
     <div class="zone-detail">
-      <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:0.5rem">
-        <h3 id="zone-detail-title" class="font-heading" style="font-size:16px;font-weight:700">South India</h3>
+      <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.14);padding-bottom:0.5rem">
+        <h3 id="zone-detail-title" class="font-heading" style="font-size:16px;font-weight:700;color:#ffffff">South India</h3>
         <span style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--sky)">Zonal Framework</span>
       </div>
       <div>
-        <p style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text-secondary);margin-bottom:0.25rem">States &amp; Union Territories</p>
-        <p id="zone-detail-states" style="font-size:13.5px;color:var(--text-primary)">Tamil Nadu, Puducherry, Karnataka, Kerala, Andhra Pradesh, Telangana, Lakshadweep</p>
+        <p style="font-size:11px;font-weight:700;text-transform:uppercase;color:#94a3b8;margin-bottom:0.25rem">States &amp; Union Territories</p>
+        <p id="zone-detail-states" style="font-size:13.5px;color:#e2e8f0">Tamil Nadu, Puducherry, Karnataka, Kerala, Andhra Pradesh, Telangana, Lakshadweep</p>
       </div>
-      <p id="zone-detail-note" style="font-size:12.5px;color:var(--text-secondary);background:var(--bg-secondary);padding:0.65rem 0.75rem;border-left:2px solid var(--sky)">Coordinated alongside the Chennai Secretariat Office and State Framework Desks.</p>
+      <p id="zone-detail-note" style="font-size:12.5px;color:#94a3b8;background:rgba(255,255,255,0.06);padding:0.65rem 0.75rem;border-left:2px solid var(--sky)">Coordinated alongside the Chennai Secretariat Office and State Framework Desks.</p>
     </div>
   </div>
 </div>
@@ -692,119 +704,137 @@
     </div>
   </section>
 
-  <!-- SECTION 7: LATEST NEWS & ANNOUNCEMENTS -->
-  <section class="band band--tinted">
+  <!-- SECTION 07: OFFICIAL NEWS (White Publication Newsroom) -->
+  <section class="section-white">
     <div class="container">
-      <div class="section-head-row">
-        <div>
-          <p class="section-eyebrow">News &amp; Announcements</p>
-          <h2 class="section-heading">Latest News &amp; Official Announcements</h2>
-        </div>
-        <a href="/news" class="inline-link"><span>View All News</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <div class="section-header-row">
+        <div class="section-header-block">
+  <span class="section-number" aria-hidden="true">07</span>
+  <p class="section-eyebrow">07 / NEWS &amp; UPDATES</p>
+  <h2 class="section-heading">Latest News from AIMK</h2>
+  <div class="section-accent" aria-hidden="true"><span></span><span></span></div>
+  
+</div>
+        <a href="/news" class="inline-link" style="align-self:flex-start"><span>View All News</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
 
       <div class="news-layout">
-        <article class="news-featured">
-          <div class="news-featured__media">
+        <article class="editorial-feature">
+          <div class="editorial-feature__media">
             <img src="/assets/images/aimk-official-flag.jpg" srcset="/assets/images/aimk-official-flag-480.jpg 480w, /assets/images/aimk-official-flag.jpg 1024w" sizes="(max-width: 640px) 90vw, 480px" alt="Ahilaindiyarmakkalkatchi (AIMK) Establishes Redesigned National Institutional Portal" width="1024" height="753" loading="lazy" />
           </div>
-          <div class="news-featured__body">
+          <div class="editorial-feature__body">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.6rem;font-size:12px">
               <span class="badge-navy">Official Announcements</span>
-              <span style="color:var(--text-secondary);font-weight:600">Official Portal Edition</span>
+              <span style="color:var(--text-muted);font-weight:600">Official Portal Edition</span>
             </div>
-            <h3 class="font-heading" style="font-size:clamp(18px,2.5vw,22px);font-weight:800;line-height:1.3">Ahilaindiyarmakkalkatchi (AIMK) Establishes Redesigned National Institutional Portal</h3>
-            <p class="lead-copy" style="color:var(--text-primary);font-size:14.5px">Under the direction of Party Leader PMK Senthilkumar, the official portal presents the party constitution, policy pillars, organisational framework and verified Secretariat channels.</p>
+            <h3 class="font-heading" style="font-size:clamp(19px,2.5vw,23px);font-weight:800;line-height:1.28">Ahilaindiyarmakkalkatchi (AIMK) Establishes Redesigned National Institutional Portal</h3>
+            <p class="section-description" style="font-size:14.5px;color:var(--text-dark)">Under the direction of Party Leader PMK Senthilkumar, the official portal presents the party constitution, policy pillars, organisational framework and verified Secretariat channels.</p>
             <div style="padding-top:0.25rem">
               <a href="/news?article=official-national-portal-charter" class="inline-link"><span>Read More</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
             </div>
           </div>
         </article>
 
-        <div class="news-list">
-          <article class="news-list-item">
-            <div style="display:flex;justify-content:space-between;gap:0.5rem;font-size:11px">
-              <span style="font-weight:700;text-transform:uppercase;color:var(--sky)">Policy</span>
-              <span style="color:var(--text-secondary)">Policy Framework Brief</span>
+        <div class="news-compact-list">
+          <article class="news-compact-row">
+            <div class="news-thumb">
+              <span class="font-heading" style="font-size:14px;font-weight:800;color:var(--navy)">02</span>
             </div>
-            <h3>Six Pillars for an Equitable India: Comprehensive Public Policy Framework</h3>
-            <p>An integrated national charter prioritising Education, Universal Primary Healthcare, Farmers &amp; Water Security, MSMEs, Transparent Governance and Women &amp; Social Justice.</p>
-            <div><a href="/news?article=six-pillars-national-policy-charter" class="inline-link" style="font-size:12.5px"><span>Read More</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+            <div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.5rem;font-size:11px">
+                <span style="font-weight:700;text-transform:uppercase;color:var(--sky)">Policy</span>
+                <span style="color:var(--text-muted)">&bull; Policy Framework Brief</span>
+              </div>
+              <h3>Six Pillars for an Equitable India: Comprehensive Public Policy Framework</h3>
+              <a href="/news?article=six-pillars-national-policy-charter" class="inline-link" style="font-size:12px"><span>Read More</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            </div>
           </article>
-          <article class="news-list-item">
-            <div style="display:flex;justify-content:space-between;gap:0.5rem;font-size:11px">
-              <span style="font-weight:700;text-transform:uppercase;color:var(--sky)">Organisation</span>
-              <span style="color:var(--text-secondary)">Organisational Structure</span>
+          <article class="news-compact-row">
+            <div class="news-thumb">
+              <span class="font-heading" style="font-size:14px;font-weight:800;color:var(--navy)">03</span>
             </div>
-            <h3>Six-Tier All-India Organisational Structure Across Six Geographical Zones</h3>
-            <p>Connecting National Leadership and the National Executive Committee with State, District, Constituency and Local Units across North, South, East, West, Central and North-East India.</p>
-            <div><a href="/news?article=national-organisational-six-zone-framework" class="inline-link" style="font-size:12.5px"><span>Read More</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+            <div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.5rem;font-size:11px">
+                <span style="font-weight:700;text-transform:uppercase;color:var(--sky)">Organisation</span>
+                <span style="color:var(--text-muted)">&bull; Organisational Structure</span>
+              </div>
+              <h3>Six-Tier All-India Organisational Structure Across Six Geographical Zones</h3>
+              <a href="/news?article=national-organisational-six-zone-framework" class="inline-link" style="font-size:12px"><span>Read More</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            </div>
           </article>
-          <article class="news-list-item">
-            <div style="display:flex;justify-content:space-between;gap:0.5rem;font-size:11px">
-              <span style="font-weight:700;text-transform:uppercase;color:var(--sky)">National Updates</span>
-              <span style="color:var(--text-secondary)">Verification Notice</span>
+          <article class="news-compact-row">
+            <div class="news-thumb">
+              <span class="font-heading" style="font-size:14px;font-weight:800;color:var(--navy)">04</span>
             </div>
-            <h3>Official Correspondence &amp; Media Verification Standards via Central Secretariat</h3>
-            <p>Media houses and citizens are advised to verify official party communications, policy texts and authentic visual assets directly through aimk.in and secretariat@ahilaindiyarmakkalkatchi.org.</p>
-            <div><a href="/news?article=communications-and-secretariat-verification" class="inline-link" style="font-size:12.5px"><span>Read More</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+            <div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.5rem;font-size:11px">
+                <span style="font-weight:700;text-transform:uppercase;color:var(--sky)">National Updates</span>
+                <span style="color:var(--text-muted)">&bull; Verification Notice</span>
+              </div>
+              <h3>Official Correspondence &amp; Media Verification Standards via Central Secretariat</h3>
+              <a href="/news?article=communications-and-secretariat-verification" class="inline-link" style="font-size:12px"><span>Read More</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            </div>
           </article>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 8: OFFICIAL PRESS RELEASES -->
-  <section class="band band--white">
+  <!-- SECTION 08: OFFICIAL PRESS RELEASES (Light Grey Document Archive) -->
+  <section class="section-grey">
     <div class="container">
-      <div class="section-head-row">
-        <div>
-          <p class="section-eyebrow">Communications Board</p>
-          <h2 class="section-heading">Official Statements &amp; Press Releases</h2>
-        </div>
-        <a href="/press-releases" class="inline-link"><span>Full Statements Archive</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <div class="section-header-row">
+        <div class="section-header-block">
+  <span class="section-number" aria-hidden="true">08</span>
+  <p class="section-eyebrow">08 / OFFICIAL COMMUNICATIONS</p>
+  <h2 class="section-heading">Statements &amp; Press Releases</h2>
+  <div class="section-accent" aria-hidden="true"><span></span><span></span></div>
+  
+</div>
+        <a href="/press-releases" class="inline-link" style="align-self:flex-start"><span>Full Statements Archive</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
 
       <div class="statements-list">
         <article class="statement-row">
           <div style="max-width:740px;display:flex;flex-direction:column;gap:0.4rem">
-            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.625rem;font-size:12px">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.65rem;font-size:12px">
               <span class="doc-code">AIMK-CHARTER-01</span>
-              <span style="font-weight:600;color:var(--text-secondary)">Official Foundational Charter</span>
+              <span style="font-weight:600;color:var(--text-muted)">Leadership &bull; Official Foundational Charter</span>
             </div>
-            <h3 class="font-heading" style="font-size:16.5px;font-weight:700">National President’s Guiding Statement on Public Integrity &amp; Citizen Representation</h3>
-            <p style="font-size:13.5px;color:var(--text-secondary)">Core pledge by National President PMK Senthilkumar setting constitutional accountability, honest administration and dignified livelihoods as the foundation of AIMK.</p>
+            <h3 class="font-heading" style="font-size:17px;font-weight:700">National President’s Guiding Statement on Public Integrity &amp; Citizen Representation</h3>
+            <p style="font-size:14px;color:var(--text-muted)">Core pledge by National President PMK Senthilkumar setting constitutional accountability, honest administration and dignified livelihoods as the foundation of AIMK.</p>
           </div>
           <a href="/press-releases#stmt-leadership-charter" class="btn btn--outline btn--compact" style="align-self:flex-start">
-            <span>Read Full Statement</span>
+            <span>Read Statement</span>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
         </article>
         <article class="statement-row">
           <div style="max-width:740px;display:flex;flex-direction:column;gap:0.4rem">
-            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.625rem;font-size:12px">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.65rem;font-size:12px">
               <span class="doc-code">AIMK-POLICY-02</span>
-              <span style="font-weight:600;color:var(--text-secondary)">National Policy Resolution</span>
+              <span style="font-weight:600;color:var(--text-muted)">Policy &bull; National Policy Resolution</span>
             </div>
-            <h3 class="font-heading" style="font-size:16.5px;font-weight:700">Six Pillars for an Equitable India — National Vision &amp; Public Service Commitments</h3>
-            <p style="font-size:13.5px;color:var(--text-secondary)">Formal charter documenting AIMK priorities across Education, Healthcare, Farmers &amp; Water Security, MSMEs, Governance and Women &amp; Social Justice.</p>
+            <h3 class="font-heading" style="font-size:17px;font-weight:700">Six Pillars for an Equitable India — National Vision &amp; Public Service Commitments</h3>
+            <p style="font-size:14px;color:var(--text-muted)">Formal charter documenting AIMK priorities across Education, Healthcare, Farmers &amp; Water Security, MSMEs, Governance and Women &amp; Social Justice.</p>
           </div>
           <a href="/press-releases#stmt-vision-mission" class="btn btn--outline btn--compact" style="align-self:flex-start">
-            <span>Read Full Statement</span>
+            <span>Read Statement</span>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
         </article>
         <article class="statement-row">
           <div style="max-width:740px;display:flex;flex-direction:column;gap:0.4rem">
-            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.625rem;font-size:12px">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.65rem;font-size:12px">
               <span class="doc-code">AIMK-IDENTITY-03</span>
-              <span style="font-weight:600;color:var(--text-secondary)">Official Identity Specification</span>
+              <span style="font-weight:600;color:var(--text-muted)">Charter &bull; Official Identity Specification</span>
             </div>
-            <h3 class="font-heading" style="font-size:16.5px;font-weight:700">Official Flag &amp; Emblem Charter: Sky Blue, Black, Red, India Map &amp; Thiruvalluvar</h3>
-            <p style="font-size:13.5px;color:var(--text-secondary)">Official specification preserving the authentic flag symbolism and constitutional values of Ahilaindiyarmakkalkatchi.</p>
+            <h3 class="font-heading" style="font-size:17px;font-weight:700">Official Flag &amp; Emblem Charter: Sky Blue, Black, Red, India Map &amp; Thiruvalluvar</h3>
+            <p style="font-size:14px;color:var(--text-muted)">Official specification preserving the authentic flag symbolism and constitutional values of Ahilaindiyarmakkalkatchi.</p>
           </div>
           <a href="/press-releases#stmt-flag-identity" class="btn btn--outline btn--compact" style="align-self:flex-start">
-            <span>Read Full Statement</span>
+            <span>Read Statement</span>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
         </article>
@@ -812,22 +842,25 @@
     </div>
   </section>
 
-  <!-- SECTION 9: EVENTS AND PUBLIC PROGRAMMES -->
-  <section class="band band--tinted">
+  <!-- SECTION 09: EVENTS & PUBLIC PROGRAMMES (White Editorial Timeline) -->
+  <section class="section-white">
     <div class="container">
-      <div class="section-head-row">
-        <div>
-          <p class="section-eyebrow">National Programmes &amp; Dialogues</p>
-          <h2 class="section-heading">Public Engagement &amp; National Activities</h2>
-        </div>
-        <a href="/events" class="inline-link"><span>Explore All Events</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <div class="section-header-row">
+        <div class="section-header-block">
+  <span class="section-number" aria-hidden="true">09</span>
+  <p class="section-eyebrow">09 / PUBLIC ENGAGEMENT</p>
+  <h2 class="section-heading">Activities &amp; Public Programmes</h2>
+  <div class="section-accent" aria-hidden="true"><span></span><span></span></div>
+  
+</div>
+        <a href="/events" class="inline-link" style="align-self:flex-start"><span>Explore All Events</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
 
       <div class="notice-banner">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         <div>
-          <p style="font-weight:700;color:var(--navy)">Central Secretariat Programme Schedule Notice</p>
-          <p style="color:var(--text-secondary)">Only verified dates and venues formally notified by the Central Secretariat appear in our public calendar. All six engagement streams below reflect AIMK’s active public-programme categories.</p>
+          <p style="font-weight:700;color:var(--navy)">Verified Schedule Notification Standard</p>
+          <p style="color:var(--text-muted)">Only verified programme dates and venues formally notified by the Central Secretariat appear in our public calendar. All six engagement streams below reflect AIMK’s active activity categories.</p>
         </div>
       </div>
 
@@ -860,46 +893,47 @@
     </div>
   </section>
 
-  <!-- SECTION 10: PARTY LEADERSHIP & WINGS -->
-  <section class="band band--white">
+  <!-- SECTION 10: NATIONAL LEADERSHIP & PARTY WINGS (Light Grey Structured Grid) -->
+  <section class="section-grey">
     <div class="container">
-      <div class="section-head-row">
-        <div>
-          <p class="section-eyebrow">Institutional Bodies &amp; Wings</p>
-          <h2 class="section-heading">Organisation &amp; National Leadership</h2>
-        </div>
-      </div>
+      <div class="section-header-block">
+  <span class="section-number" aria-hidden="true">10</span>
+  <p class="section-eyebrow">10 / ORGANISATION</p>
+  <h2 class="section-heading">National Leadership &amp; Party Wings</h2>
+  <div class="section-accent" aria-hidden="true"><span></span><span></span></div>
+  
+</div>
 
       <div class="bodies-wings-grid">
         <div style="display:flex;flex-direction:column;gap:0.875rem">
-          <h3 style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-secondary)">National Institutional Bodies</h3>
+          <h3 style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted)">Verified Institutional Bodies</h3>
           <div class="bodies-stack">
             <div class="body-item">
               <div style="display:flex;align-items:center;gap:0.5rem">
-                <span style="font-size:12px;font-weight:800;color:var(--sky)">01</span>
+                <span style="font-size:12px;font-weight:800;color:var(--red)">01</span>
                 <h4 style="font-size:15.5px;font-weight:700">National Executive Committee</h4>
               </div>
-              <p style="font-size:13.5px;color:var(--text-secondary);margin-top:0.3rem">Formulates national policy resolutions, guides all-India public programmes and ratifies state committee charters.</p>
+              <p style="font-size:13.5px;color:var(--text-muted);margin-top:0.25rem">Formulates national policy resolutions, guides all-India public programmes and ratifies state committee charters.</p>
             </div>
             <div class="body-item">
               <div style="display:flex;align-items:center;gap:0.5rem">
-                <span style="font-size:12px;font-weight:800;color:var(--sky)">02</span>
+                <span style="font-size:12px;font-weight:800;color:var(--red)">02</span>
                 <h4 style="font-size:15.5px;font-weight:700">Central Secretariat &amp; Treasury</h4>
               </div>
-              <p style="font-size:13.5px;color:var(--text-secondary);margin-top:0.3rem">Oversees statutory compliance, official registry records, institutional correspondence and administrative governance.</p>
+              <p style="font-size:13.5px;color:var(--text-muted);margin-top:0.25rem">Oversees statutory compliance, official registry records, institutional correspondence and administrative governance.</p>
             </div>
             <div class="body-item">
               <div style="display:flex;align-items:center;gap:0.5rem">
-                <span style="font-size:12px;font-weight:800;color:var(--sky)">03</span>
+                <span style="font-size:12px;font-weight:800;color:var(--red)">03</span>
                 <h4 style="font-size:15.5px;font-weight:700">National Communications &amp; Media Board</h4>
               </div>
-              <p style="font-size:13.5px;color:var(--text-secondary);margin-top:0.3rem">Maintains verified official press verification, policy briefs, digital portal standards and public announcements.</p>
+              <p style="font-size:13.5px;color:var(--text-muted);margin-top:0.25rem">Maintains verified official press verification, policy briefs, digital portal standards and public announcements.</p>
             </div>
           </div>
         </div>
 
         <div style="display:flex;flex-direction:column;gap:0.875rem">
-          <h3 style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-secondary)">Specialised Party Wings</h3>
+          <h3 style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted)">Specialised Party Wings</h3>
           <div class="wings-grid">
             <div class="editorial-card" style="border-top-color:var(--sky)">
               <h3>Youth &amp; Student Wing</h3>
@@ -923,18 +957,19 @@
     </div>
   </section>
 
-  <!-- SECTION 11: OFFICIAL FLAG & SYMBOLISM -->
-  <section class="band band--tinted">
+  <!-- SECTION 11: PARTY FLAG & SYMBOLISM (White Flag-Led Section) -->
+  <section class="section-white">
     <div class="container">
-      <div class="section-head-row">
-        <div>
-          <p class="section-eyebrow">Flag &amp; Emblem Specification</p>
-          <h2 class="section-heading">The Identity of AIMK</h2>
-        </div>
-      </div>
+      <div class="section-header-block">
+  <span class="section-number" aria-hidden="true">11</span>
+  <p class="section-eyebrow">11 / OUR IDENTITY</p>
+  <h2 class="section-heading">The Identity of AIMK</h2>
+  <div class="section-accent" aria-hidden="true"><span></span><span></span></div>
+  
+</div>
 
       <div class="symbolism-layout">
-        <div class="flag-showcase" style="max-width:none">
+        <div class="editorial-frame">
           <img src="/assets/images/aimk-official-flag.jpg" srcset="/assets/images/aimk-official-flag-480.jpg 480w, /assets/images/aimk-official-flag.jpg 1024w" sizes="(max-width: 640px) 90vw, 520px" alt="Official AIMK Flag Specification" width="1024" height="753" loading="lazy" />
         </div>
         <div class="swatch-list">
@@ -942,28 +977,28 @@
             <span class="swatch-box" style="background:#55A9DC" aria-hidden="true"></span>
             <div>
               <h3 style="font-size:15px;font-weight:700">Sky Blue Band</h3>
-              <p style="font-size:13.5px;color:var(--text-secondary);margin-top:0.15rem">Opportunity, knowledge, peace and national unity across all regions and communities.</p>
+              <p style="font-size:13.5px;color:var(--text-muted);margin-top:0.15rem">Opportunity, knowledge, peace and national unity across all regions and communities.</p>
             </div>
           </div>
           <div class="swatch-item">
             <span class="swatch-box" style="background:#191919" aria-hidden="true"></span>
             <div>
               <h3 style="font-size:15px;font-weight:700">Black Band</h3>
-              <p style="font-size:13.5px;color:var(--text-secondary);margin-top:0.15rem">Equality, human dignity and resolute opposition to discrimination and institutional unfairness.</p>
+              <p style="font-size:13.5px;color:var(--text-muted);margin-top:0.15rem">Equality, human dignity and resolute opposition to discrimination and institutional unfairness.</p>
             </div>
           </div>
           <div class="swatch-item">
             <span class="swatch-box" style="background:#C83943" aria-hidden="true"></span>
             <div>
               <h3 style="font-size:15px;font-weight:700">Red Band</h3>
-              <p style="font-size:13.5px;color:var(--text-secondary);margin-top:0.15rem">Civic courage and the vital contribution of workers, farmers and youth in building the nation.</p>
+              <p style="font-size:13.5px;color:var(--text-muted);margin-top:0.15rem">Civic courage and the vital contribution of workers, farmers and youth in building the nation.</p>
             </div>
           </div>
           <div class="swatch-item">
             <span class="swatch-box" style="background:#142D4E" aria-hidden="true"></span>
             <div>
               <h3 style="font-size:15px;font-weight:700">India Map &amp; Thiruvalluvar</h3>
-              <p style="font-size:13.5px;color:var(--text-secondary);margin-top:0.15rem">National unity integrated with ethical governance and the universal wisdom of the Thirukkural.</p>
+              <p style="font-size:13.5px;color:var(--text-muted);margin-top:0.15rem">National unity integrated with ethical governance and the universal wisdom of the Thirukkural.</p>
             </div>
           </div>
         </div>
@@ -971,69 +1006,73 @@
     </div>
   </section>
 
-  <!-- SECTION 12: PHOTO GALLERY (Zero bottom video as instructed) -->
-  <section class="band band--white">
+  <!-- SECTION 12: PHOTO GALLERY (Light Grey Featured + 2-Column Mobile Grid — Zero Video!) -->
+  <section class="section-grey">
     <div class="container">
-      <div class="section-head-row">
-        <div>
-          <p class="section-eyebrow">Media Archive</p>
-          <h2 class="section-heading">AIMK in Public Life</h2>
-        </div>
-        <div style="display:flex;gap:1.25rem;flex-wrap:wrap">
-          <a href="/gallery" class="inline-link"><span>Photo Gallery →</span></a>
-          <a href="/videos" class="inline-link"><span>Video Gallery →</span></a>
-        </div>
+      <div class="section-header-row">
+        <div class="section-header-block">
+  <span class="section-number" aria-hidden="true">12</span>
+  <p class="section-eyebrow">12 / MEDIA</p>
+  <h2 class="section-heading">AIMK in Public Life</h2>
+  <div class="section-accent" aria-hidden="true"><span></span><span></span></div>
+  
+</div>
+        <a href="/gallery" class="inline-link" style="align-self:flex-start"><span>Open Media Gallery</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
 
-      <div class="gallery-grid">
+      <div class="gallery-featured-wrap">
         <figure class="gallery-card">
-            <button type="button" class="gallery-card__media gallery-card__trigger" data-lightbox-src="/assets/images/aimk-official-flag.jpg" data-lightbox-title="Official Party Flag &amp; Emblem — Ahilaindiyarmakkalkatchi (AIMK)" data-lightbox-caption="Authentic high-resolution official party flag displaying Sky Blue, Black and Red bands, the white India map outline, Thiruvalluvar and the Tamil title அகில இந்தியர் மக்கள் கட்சி.">
-              <img src="/assets/images/aimk-official-flag.jpg" srcset="/assets/images/aimk-official-flag-480.jpg 480w, /assets/images/aimk-official-flag.jpg 1024w" sizes="(max-width: 640px) 90vw, 380px" alt="Official Party Flag &amp; Emblem — Ahilaindiyarmakkalkatchi (AIMK)" width="1024" height="753" loading="lazy" />
-              <span class="gallery-inspect-badge">Inspect</span>
-            </button>
-            <figcaption class="gallery-card__body">
-              <span style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--sky)">Official Identity</span>
-              <h3 style="font-size:15px;font-weight:700">Official Party Flag &amp; Emblem — Ahilaindiyarmakkalkatchi (AIMK)</h3>
-              <p style="font-size:12.5px;color:var(--text-secondary)">Authentic high-resolution official party flag displaying Sky Blue, Black and Red bands, the white India map outline, Thiruvalluvar and the Tamil title அகில இந்தியர் மக்கள் கட்சி.</p>
-            </figcaption>
-          </figure>
+          <button type="button" class="gallery-card__media gallery-card__trigger" data-lightbox-src="/assets/images/aimk-official-flag.jpg" data-lightbox-title="Official Party Flag &amp; Emblem — Ahilaindiyarmakkalkatchi (AIMK)" data-lightbox-caption="Authentic high-resolution official party flag displaying Sky Blue, Black and Red bands, the white India map outline, Thiruvalluvar and the Tamil title அகில இந்தியர் மக்கள் கட்சி.">
+            <img src="/assets/images/aimk-official-flag.jpg" srcset="/assets/images/aimk-official-flag-480.jpg 480w, /assets/images/aimk-official-flag.jpg 1024w" sizes="(max-width: 640px) 90vw, 720px" alt="Official Party Flag &amp; Emblem — Ahilaindiyarmakkalkatchi (AIMK)" width="1024" height="753" loading="lazy" style="max-height:260px" />
+            <span class="gallery-inspect-badge">Inspect Full Artwork</span>
+          </button>
+          <figcaption class="gallery-card__body">
+            <span class="section-eyebrow">Official Identity</span>
+            <h3 style="font-size:17px">Official Party Flag &amp; Emblem — Ahilaindiyarmakkalkatchi (AIMK)</h3>
+            <p style="font-size:13.5px;color:var(--text-muted)">Authentic high-resolution official party flag displaying Sky Blue, Black and Red bands, the white India map outline, Thiruvalluvar and the Tamil title அகில இந்தியர் மக்கள் கட்சி.</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="gallery-subgrid">
         <figure class="gallery-card">
-            <div class="gallery-placeholder-box">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(20,45,78,0.4)" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              <strong style="font-size:12.5px;color:var(--navy)">Reserved Media Archive Frame</strong>
-              <p style="font-size:11.5px;color:var(--text-secondary)">Awaiting verified high-resolution leadership photography from the National Communications Board.</p>
-            </div>
-            <figcaption class="gallery-card__body">
-              <span style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--sky)">Leadership</span>
-              <h3 style="font-size:15px;font-weight:700">National President Official Photography Archive</h3>
-              <p style="font-size:12.5px;color:var(--text-secondary)">Dedicated archival frame reserved for verified official portraits and public addresses of National President PMK Senthilkumar.</p>
-            </figcaption>
-          </figure>
+          <div class="gallery-placeholder-box">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(20,45,78,0.4)" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <strong style="font-size:12px;color:var(--navy)">Reserved Archive Frame</strong>
+            <p style="font-size:11px;color:var(--text-muted)">Awaiting verified high-resolution leadership photography from the National Communications Board.</p>
+          </div>
+          <figcaption class="gallery-card__body">
+            <span style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--sky)">Leadership</span>
+            <h3 style="font-size:14px">National President Official Photography Archive</h3>
+          </figcaption>
+        </figure>
         <figure class="gallery-card">
-            <div class="gallery-placeholder-box">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(20,45,78,0.4)" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              <strong style="font-size:12.5px;color:var(--navy)">Reserved Media Archive Frame</strong>
-              <p style="font-size:11.5px;color:var(--text-secondary)">No unverified or generic stock photographs are used to represent party activities.</p>
-            </div>
-            <figcaption class="gallery-card__body">
-              <span style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--sky)">National Programmes</span>
-              <h3 style="font-size:15px;font-weight:700">National Conferences &amp; Institutional Conventions Archive</h3>
-              <p style="font-size:12.5px;color:var(--text-secondary)">Verified documentation of official national conferences and executive proceedings will be catalogued here upon Secretariat publication.</p>
-            </figcaption>
-          </figure>
+          <div class="gallery-placeholder-box">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(20,45,78,0.4)" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <strong style="font-size:12px;color:var(--navy)">Reserved Archive Frame</strong>
+            <p style="font-size:11px;color:var(--text-muted)">No unverified or generic stock photographs are used to represent party activities.</p>
+          </div>
+          <figcaption class="gallery-card__body">
+            <span style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--sky)">National Programmes</span>
+            <h3 style="font-size:14px">National Conferences &amp; Institutional Conventions Archive</h3>
+          </figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 13: OFFICIAL DIGITAL CHANNELS -->
-  <section class="band band--tinted">
+  <!-- SECTION 13: OFFICIAL DIGITAL CHANNELS (White Channels Directory) -->
+  <section class="section-white">
     <div class="container">
-      <div class="section-head-row">
-        <div>
-          <p class="section-eyebrow">Verified Digital Presence</p>
-          <h2 class="section-heading">Stay Connected with AIMK</h2>
-        </div>
-        <a href="/channels" class="inline-link"><span>Channels Registry</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <div class="section-header-row">
+        <div class="section-header-block">
+  <span class="section-number" aria-hidden="true">13</span>
+  <p class="section-eyebrow">13 / STAY CONNECTED</p>
+  <h2 class="section-heading">Connect with AIMK</h2>
+  <div class="section-accent" aria-hidden="true"><span></span><span></span></div>
+  
+</div>
+        <a href="/channels" class="inline-link" style="align-self:flex-start"><span>Channels Registry</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
 
       <div class="channels-grid">
@@ -1041,7 +1080,7 @@
           <div style="display:flex;flex-direction:column;gap:0.5rem">
             <span style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--navy)">India Cell Digital Portal</span>
             <span class="channel-handle">github.com/india-cell-aimk</span>
-            <p style="font-size:12.5px;color:var(--text-secondary)">Verified official digital engineering repository and open national portal infrastructure maintained by the AIMK India Cell &amp; Digital Wing.</p>
+            <p style="font-size:13px;color:var(--text-muted)">Verified official digital engineering repository and open national portal infrastructure maintained by the AIMK India Cell &amp; Digital Wing.</p>
           </div>
           <a href="https://github.com/india-cell-aimk" target="_blank" rel="noreferrer" class="inline-link" style="font-size:12px"><span>Open Verified Destination →</span></a>
         </article>
@@ -1049,65 +1088,68 @@
           <div style="display:flex;flex-direction:column;gap:0.5rem">
             <span style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--navy)">X (Twitter)</span>
             <span class="channel-handle">@AIMK_India</span>
-            <p style="font-size:12.5px;color:var(--text-secondary)">National policy updates, official announcements and public statements shared under the AIMK communications registry.</p>
+            <p style="font-size:13px;color:var(--text-muted)">National policy updates, official announcements and public statements shared under the AIMK communications registry.</p>
           </div>
-          <a href="/channels" class="inline-link" style="font-size:12px;color:var(--text-secondary)"><span>Official Handle Retained from AIMK Registry →</span></a>
+          <a href="/channels" class="inline-link" style="font-size:12px;color:var(--text-muted)"><span>Official Handle Retained from AIMK Registry →</span></a>
         </article>
         <article class="channel-card">
           <div style="display:flex;flex-direction:column;gap:0.5rem">
             <span style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--navy)">YouTube</span>
             <span class="channel-handle">AIMK Official</span>
-            <p style="font-size:12.5px;color:var(--text-secondary)">Official video communications, flag &amp; emblem presentations and formal broadcasts published by the Communications Board.</p>
+            <p style="font-size:13px;color:var(--text-muted)">Official video communications, flag &amp; emblem presentations and formal broadcasts published by the Communications Board.</p>
           </div>
-          <a href="/channels" class="inline-link" style="font-size:12px;color:var(--text-secondary)"><span>Official Channel Retained from AIMK Registry →</span></a>
+          <a href="/channels" class="inline-link" style="font-size:12px;color:var(--text-muted)"><span>Official Channel Retained from AIMK Registry →</span></a>
         </article>
         <article class="channel-card">
           <div style="display:flex;flex-direction:column;gap:0.5rem">
             <span style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--navy)">Facebook &amp; Instagram</span>
             <span class="channel-handle">@ahilaindiyarmakkalkatchi</span>
-            <p style="font-size:12.5px;color:var(--text-secondary)">Visual highlights, bilingual civic updates and public engagement notices.</p>
+            <p style="font-size:13px;color:var(--text-muted)">Visual highlights, bilingual civic updates and public engagement notices.</p>
           </div>
-          <a href="/channels" class="inline-link" style="font-size:12px;color:var(--text-secondary)"><span>Official Handle Retained from AIMK Registry →</span></a>
+          <a href="/channels" class="inline-link" style="font-size:12px;color:var(--text-muted)"><span>Official Handle Retained from AIMK Registry →</span></a>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 14: JOIN AIMK -->
-  <section class="band band--white">
-    <div class="container">
-      <div class="join-banner">
-        <div style="max-width:640px;display:flex;flex-direction:column;gap:0.65rem">
-          <p class="section-eyebrow" data-ta="குடிமக்கள் பங்கேற்பு" data-hi="नागरिक सहभागिता">Citizen Participation</p>
-          <h2 class="section-heading section-heading--light" data-ta="தேசிய இயக்கத்தின் அங்கமாகுங்கள்" data-hi="राष्ट्रीय आंदोलन का हिस्सा बनें">Be Part of a National Movement</h2>
-          <p style="font-size:15px;color:#e2e8f0;line-height:1.68">Explore opportunities to connect with Ahilaindiyarmakkatchi and participate in organisational and public-service activities.</p>
-        </div>
-        <div class="join-banner__actions">
-          <a href="/join" class="btn btn--sky">Learn About Membership</a>
-          <a href="/contact" class="btn btn--ghost-light">Contact the Secretariat</a>
-        </div>
+  <!-- SECTION 14: MEMBERSHIP INVITATION (Distinct Deep Navy + Diagonal Pattern) -->
+  <section class="section-dark join-section pattern-diagonal">
+    <div class="container join-layout">
+      <div style="max-width:640px;display:flex;flex-direction:column;gap:0.75rem">
+        <p class="section-eyebrow" data-ta="குடிமக்கள் பங்கேற்பு" data-hi="नागरिक सहभागिता">14 / CITIZEN PARTICIPATION</p>
+        <h2 class="section-heading" data-ta="தேசிய இயக்கத்தின் அங்கமாகுங்கள்" data-hi="राष्ट्रीय आंदोलन का हिस्सा बनें">Be Part of a National Movement</h2>
+        <div class="section-accent" aria-hidden="true"><span></span><span></span></div>
+        <p class="section-description">Explore opportunities to connect with Ahilaindiyarmakkatchi and participate in organisational and public-service activities.</p>
+      </div>
+      <div class="join-actions">
+        <a href="/join" class="btn btn--sky">Learn About Membership</a>
+        <a href="/contact" class="btn btn--ghost-light">Contact the Secretariat</a>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 15: NATIONAL SECRETARIAT -->
-  <section class="band band--tinted" style="border-bottom:0">
+  <!-- SECTION 15: CONTACT SECRETARIAT (Light Grey Pre-Footer Band) -->
+  <section class="section-grey" style="border-bottom:0">
     <div class="container secretariat-layout">
-      <div style="display:flex;flex-direction:column;gap:0.5rem">
-        <p class="section-eyebrow">Official Correspondence</p>
-        <h2 class="section-heading">Contact the National Secretariat</h2>
-        <p class="lead-copy">Verified central communication desk for citizen inquiries, press verification and regional coordination.</p>
+      <div>
+        <div class="section-header-block">
+  <span class="section-number" aria-hidden="true">15</span>
+  <p class="section-eyebrow">15 / NATIONAL SECRETARIAT</p>
+  <h2 class="section-heading">Contact the National Secretariat</h2>
+  <div class="section-accent" aria-hidden="true"><span></span><span></span></div>
+  <p class="section-description">Verified central communication desk for citizen inquiries, press verification and regional coordination.</p>
+</div>
       </div>
       <div class="secretariat-cards">
-        <div class="editorial-card" style="border-top:1px solid var(--border)">
-          <span style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--navy)">Central Secretariat</span>
-          <strong style="font-size:15px;color:var(--text-primary)">New Delhi &amp; Chennai</strong>
+        <div class="editorial-card">
+          <span class="section-eyebrow">Central Secretariat</span>
+          <strong style="font-size:15.5px;color:var(--navy)">New Delhi &amp; Chennai</strong>
           <p>Coordination offices supporting all-India institutional communications.</p>
         </div>
-        <div class="editorial-card" style="border-top:1px solid var(--border)">
-          <span style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--navy)">Official Email &amp; Channels</span>
+        <div class="editorial-card">
+          <span class="section-eyebrow">Official Correspondence</span>
           <a href="mailto:secretariat@ahilaindiyarmakkalkatchi.org" style="font-weight:700;color:var(--navy);font-size:14px;word-break:break-all">secretariat@ahilaindiyarmakkalkatchi.org</a>
-          <a href="/contact" class="inline-link" style="font-size:12.5px">Open Secretariat Communication Desk →</a>
+          <a href="/contact" class="inline-link" style="font-size:12px">Open Secretariat Desk →</a>
         </div>
       </div>
     </div>
@@ -1253,7 +1295,7 @@
       <button type="button" class="dialog-close" data-close-lightbox aria-label="Close lightbox">✕</button>
     </div>
     <div class="dialog-body" style="display:flex;justify-content:center;background:#fff">
-      <img id="lightbox-image" src="" alt="" style="max-height:68dvh;width:auto;object-fit:contain;border:1px solid var(--border)" />
+      <img id="lightbox-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" style="max-height:68dvh;width:auto;object-fit:contain;border:1px solid var(--border)" />
     </div>
     <div id="lightbox-caption" class="dialog-foot"></div>
   </dialog>

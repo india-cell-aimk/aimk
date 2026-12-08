@@ -300,19 +300,15 @@
   </div>
 </section>
 
-  <section class="band band--tinted" style="border-bottom:0">
+  <section class="section-grey" style="border-bottom:0">
     <div class="container org-layout">
       <div style="display:flex;flex-direction:column;gap:1rem">
-        <div class="editorial-card">
-          <span class="section-eyebrow">Central Secretariat</span>
-          <strong style="font-size:16px;color:var(--navy)">New Delhi &amp; Chennai</strong>
-          <p>All-India coordination offices serving organisational and citizen correspondence.</p>
-        </div>
+        <div class="editorial-card"><span class="section-eyebrow">Central Secretariat</span><strong style="font-size:16px;color:var(--navy)">New Delhi &amp; Chennai</strong><p>All-India coordination offices serving organisational and citizen correspondence.</p></div>
         <div class="editorial-card">
           <span class="section-eyebrow">Official Email Addresses</span>
-          <p style="font-size:12.5px;color:var(--text-secondary)">General Secretariat Desk:</p>
+          <p style="font-size:12.5px;color:var(--text-muted)">General Secretariat Desk:</p>
           <a href="mailto:secretariat@ahilaindiyarmakkalkatchi.org" style="font-weight:700;color:var(--navy);word-break:break-all">secretariat@ahilaindiyarmakkalkatchi.org</a>
-          <p style="font-size:12.5px;color:var(--text-secondary);margin-top:0.5rem">Press &amp; Media Verification:</p>
+          <p style="font-size:12.5px;color:var(--text-muted);margin-top:0.5rem">Press &amp; Media Verification:</p>
           <a href="mailto:press@ahilaindiyarmakkalkatchi.org" style="font-weight:700;color:var(--navy);word-break:break-all">press@ahilaindiyarmakkalkatchi.org</a>
         </div>
       </div>
@@ -320,39 +316,18 @@
       <form id="secretariat-composer" class="editorial-card" style="padding:clamp(1.25rem,3vw,2rem);gap:1rem">
         <div style="border-bottom:1px solid var(--border);padding-bottom:0.75rem">
           <h2 style="font-size:20px">Prepare Correspondence to the Secretariat</h2>
-          <p style="font-size:13px;color:var(--text-secondary);margin-top:0.25rem">Because aimk.in is a pure static HTML portal with no backend database, your message opens directly in your email application addressed to secretariat@ahilaindiyarmakkalkatchi.org.</p>
+          <p style="font-size:13px;color:var(--text-muted);margin-top:0.25rem">Because aimk.in is a pure static HTML portal with no backend database, your message opens directly in your email application addressed to secretariat@ahilaindiyarmakkalkatchi.org.</p>
         </div>
-
         <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))">
-          <div>
-            <label for="contact-name" style="display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:0.3rem">Full Name</label>
-            <input id="contact-name" type="text" class="input-field" placeholder="Your name" />
-          </div>
-          <div>
-            <label for="contact-state" style="display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:0.3rem">State / Union Territory</label>
-            <input id="contact-state" type="text" class="input-field" placeholder="e.g. Tamil Nadu, Delhi" />
-          </div>
+          <div><label for="contact-name" style="display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:0.3rem">Full Name</label><input id="contact-name" type="text" class="input-field" placeholder="Your name" /></div>
+          <div><label for="contact-state" style="display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:0.3rem">State / Union Territory</label><input id="contact-state" type="text" class="input-field" placeholder="e.g. Tamil Nadu, Delhi" /></div>
         </div>
-
         <div>
           <label for="contact-subject" style="display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:0.3rem">Inquiry Area</label>
-          <select id="contact-subject" class="select-field">
-            <option value="Citizen Inquiry">Citizen Inquiry</option>
-            <option value="Organisational Coordination">Organisational Coordination</option>
-            <option value="Press &amp; Media Accreditation">Press &amp; Media Accreditation</option>
-            <option value="Policy Feedback">Policy Feedback</option>
-          </select>
+          <select id="contact-subject" class="select-field"><option value="Citizen Inquiry">Citizen Inquiry</option><option value="Organisational Coordination">Organisational Coordination</option><option value="Press &amp; Media Accreditation">Press &amp; Media Accreditation</option><option value="Policy Feedback">Policy Feedback</option></select>
         </div>
-
-        <div>
-          <label for="contact-msg" style="display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:0.3rem">Message</label>
-          <textarea id="contact-msg" rows="4" class="textarea-field" placeholder="Write your correspondence for the National Secretariat..."></textarea>
-        </div>
-
-        <div class="hero-actions">
-          <a id="composer-mailto-btn" href="mailto:secretariat@ahilaindiyarmakkalkatchi.org" class="btn btn--primary btn--compact">Open in Email App</a>
-          <button type="button" id="composer-copy-btn" class="btn btn--outline btn--compact">Copy Formatted Inquiry</button>
-        </div>
+        <div><label for="contact-msg" style="display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:0.3rem">Message</label><textarea id="contact-msg" rows="4" class="textarea-field" placeholder="Write your correspondence for the National Secretariat..."></textarea></div>
+        <div class="hero-actions"><a id="composer-mailto-btn" href="mailto:secretariat@ahilaindiyarmakkalkatchi.org" class="btn btn--primary btn--compact">Open in Email App</a><button type="button" id="composer-copy-btn" class="btn btn--outline btn--compact">Copy Formatted Inquiry</button></div>
       </form>
     </div>
   </section>
@@ -497,7 +472,7 @@
       <button type="button" class="dialog-close" data-close-lightbox aria-label="Close lightbox">✕</button>
     </div>
     <div class="dialog-body" style="display:flex;justify-content:center;background:#fff">
-      <img id="lightbox-image" src="" alt="" style="max-height:68dvh;width:auto;object-fit:contain;border:1px solid var(--border)" />
+      <img id="lightbox-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" style="max-height:68dvh;width:auto;object-fit:contain;border:1px solid var(--border)" />
     </div>
     <div id="lightbox-caption" class="dialog-foot"></div>
   </dialog>

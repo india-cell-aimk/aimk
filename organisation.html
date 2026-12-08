@@ -300,18 +300,20 @@
   </div>
 </section>
 
-  <section class="band band--white">
+  <section class="section-white">
     <div class="container" style="display:flex;flex-direction:column;gap:1.5rem">
-      <div>
-        <p class="section-eyebrow">Six Geographical Zones</p>
-        <h2 class="section-heading">All-India Zonal Framework</h2>
-        <p class="lead-copy" style="margin-top:0.35rem">Select any zone on the map or buttons below to inspect constituent States and Union Territories alongside Secretariat coordination notes.</p>
-      </div>
-      <div id="india-zone-widget" class="zone-map-wrap">
-  <div class="zone-map-card">
+      <div class="section-header-block">
+  <span class="section-number" aria-hidden="true">01</span>
+  <p class="section-eyebrow">01 / GEOGRAPHICAL ZONES</p>
+  <h2 class="section-heading">All-India Zonal Framework</h2>
+  <div class="section-accent" aria-hidden="true"><span></span><span></span></div>
+  <p class="section-description">Select any zone on the map or buttons below to inspect constituent States and Union Territories.</p>
+</div>
+      <div id="india-zone-widget" class="zone-map-wrap zone-map-wrap--light">
+  <div class="zone-map-card zone-map-card--light">
     <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:0.625rem;margin-bottom:0.875rem">
       <span style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--navy)">Six-Zone Coordination Map</span>
-      <span style="font-size:11px;color:var(--text-secondary)">Interactive Zonal Overview</span>
+      <span style="font-size:11px;color:var(--text-muted)">Interactive Zonal Overview</span>
     </div>
     <svg viewBox="0 0 420 440" class="zone-map-svg" role="img" aria-label="Interactive schematic map of India across six geographical zones">
       <path data-zone-shape="north" class="zone-shape" d="M150,25 L205,22 L235,55 L252,102 L222,135 L155,132 L120,108 L130,65 Z" fill="#FFFFFF" stroke="#142D4E" stroke-width="1.5" />
@@ -329,13 +331,13 @@
       <path data-zone-shape="northeast" class="zone-shape" d="M306,112 L378,105 L392,148 L368,195 L322,175 L305,148 Z" fill="#FFFFFF" stroke="#142D4E" stroke-width="1.5" />
       <text data-zone-label="northeast" x="350" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#142D4E" style="pointer-events:none">N-EAST</text>
 
-      <path data-zone-shape="south" class="zone-shape" d="M138,248 L228,232 L212,305 L182,392 L152,375 L128,295 Z" fill="#142D4E" stroke="#142D4E" stroke-width="1.5" />
+      <path data-zone-shape="south" class="zone-shape" d="M138,248 L228,232 L212,305 L182,392 L152,375 L128,295 Z" fill="#142D4E" stroke="#55A9DC" stroke-width="1.5" />
       <text data-zone-label="south" x="174" y="304" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF" style="pointer-events:none">SOUTH</text>
 
       <circle cx="174" cy="110" r="4.5" fill="#55A9DC" stroke="#FFFFFF" stroke-width="1.5" />
       <circle cx="195" cy="336" r="4.5" fill="#C83943" stroke="#FFFFFF" stroke-width="1.5" />
     </svg>
-    <div style="margin-top:0.75rem;display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;font-size:11px;color:var(--text-secondary)">
+    <div style="margin-top:0.75rem;display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;font-size:11px;color:var(--text-muted)">
       <span><span style="display:inline-block;width:9px;height:9px;border-radius:99px;background:#55A9DC;margin-right:4px"></span>New Delhi Liaison</span>
       <span><span style="display:inline-block;width:9px;height:9px;border-radius:99px;background:#C83943;margin-right:4px"></span>Chennai Secretariat</span>
     </div>
@@ -353,98 +355,59 @@
 
     <div class="zone-detail">
       <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:0.5rem">
-        <h3 id="zone-detail-title" class="font-heading" style="font-size:16px;font-weight:700">South India</h3>
+        <h3 id="zone-detail-title" class="font-heading" style="font-size:16px;font-weight:700;color:var(--navy)">South India</h3>
         <span style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--sky)">Zonal Framework</span>
       </div>
       <div>
-        <p style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text-secondary);margin-bottom:0.25rem">States &amp; Union Territories</p>
-        <p id="zone-detail-states" style="font-size:13.5px;color:var(--text-primary)">Tamil Nadu, Puducherry, Karnataka, Kerala, Andhra Pradesh, Telangana, Lakshadweep</p>
+        <p style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.25rem">States &amp; Union Territories</p>
+        <p id="zone-detail-states" style="font-size:13.5px;color:var(--text-dark)">Tamil Nadu, Puducherry, Karnataka, Kerala, Andhra Pradesh, Telangana, Lakshadweep</p>
       </div>
-      <p id="zone-detail-note" style="font-size:12.5px;color:var(--text-secondary);background:var(--bg-secondary);padding:0.65rem 0.75rem;border-left:2px solid var(--sky)">Coordinated alongside the Chennai Secretariat Office and State Framework Desks.</p>
+      <p id="zone-detail-note" style="font-size:12.5px;color:var(--text-muted);background:var(--bg-light);padding:0.65rem 0.75rem;border-left:2px solid var(--sky)">Coordinated alongside the Chennai Secretariat Office and State Framework Desks.</p>
     </div>
   </div>
 </div>
     </div>
   </section>
 
-  <section class="band band--tinted">
+  <section class="section-dark pattern-diagonal">
     <div class="container">
-      <div class="section-head-row">
-        <div>
-          <p class="section-eyebrow">Chain of Representation</p>
-          <h2 class="section-heading">Six-Tier Institutional Architecture</h2>
-        </div>
-        <a href="/committees" class="btn btn--primary btn--compact" style="align-self:flex-start">Open Committees Directory</a>
+      <div class="section-header-row">
+        <div class="section-header-block">
+  <span class="section-number" aria-hidden="true">02</span>
+  <p class="section-eyebrow">02 / CHAIN OF REPRESENTATION</p>
+  <h2 class="section-heading">Six-Tier Institutional Architecture</h2>
+  <div class="section-accent" aria-hidden="true"><span></span><span></span></div>
+  
+</div>
+        <a href="/committees" class="btn btn--sky btn--compact" style="align-self:flex-start">Open Committees Directory</a>
       </div>
-      <div class="cards-grid">
-        <article class="editorial-card">
-          <span class="badge-navy" style="align-self:flex-start">Tier 01</span>
-          <h3>National Leadership</h3>
-          <p>Guided by Party Leader &amp; National President PMK Senthilkumar to set national direction and constitutional standards.</p>
-        </article>
-        <article class="editorial-card">
-          <span class="badge-navy" style="align-self:flex-start">Tier 02</span>
-          <h3>National Executive Committee</h3>
-          <p>Highest national policy body responsible for national resolutions, charter governance and strategic coordination.</p>
-        </article>
-        <article class="editorial-card">
-          <span class="badge-navy" style="align-self:flex-start">Tier 03</span>
-          <h3>State &amp; Union Territory Committees</h3>
-          <p>Framework for coordinating regional policy priorities and organisational growth across India’s States and UTs.</p>
-        </article>
-        <article class="editorial-card">
-          <span class="badge-navy" style="align-self:flex-start">Tier 04</span>
-          <h3>District Committees</h3>
-          <p>Designed to connect state direction with civic grievances, municipal and panchayat outreach and member verification.</p>
-        </article>
-        <article class="editorial-card">
-          <span class="badge-navy" style="align-self:flex-start">Tier 05</span>
-          <h3>Constituency Committees</h3>
-          <p>Parliamentary and Assembly constituency framework aligning local public priorities with national policy.</p>
-        </article>
-        <article class="editorial-card">
-          <span class="badge-navy" style="align-self:flex-start">Tier 06</span>
-          <h3>Local Organisational Units</h3>
-          <p>Ward, panchayat and community listening structures serving households at the neighbourhood level.</p>
-        </article>
-      </div>
+      <ol class="timeline-rail">
+        <li class="timeline-step"><div class="timeline-step__title"><span class="timeline-step__code">01</span><span>National Leadership</span></div><p style="font-size:13.5px;color:#cbd5e1;margin-top:0.25rem">Guided by Party Leader &amp; National President PMK Senthilkumar to set national direction and constitutional standards.</p></li>
+        <li class="timeline-step"><div class="timeline-step__title"><span class="timeline-step__code">02</span><span>National Executive Committee</span></div><p style="font-size:13.5px;color:#cbd5e1;margin-top:0.25rem">Highest national policy body responsible for national resolutions, charter governance and strategic coordination.</p></li>
+        <li class="timeline-step"><div class="timeline-step__title"><span class="timeline-step__code">03</span><span>State &amp; Union Territory Committees</span></div><p style="font-size:13.5px;color:#cbd5e1;margin-top:0.25rem">Framework for coordinating regional policy priorities and organisational growth across India’s States and UTs.</p></li>
+        <li class="timeline-step"><div class="timeline-step__title"><span class="timeline-step__code">04</span><span>District Committees</span></div><p style="font-size:13.5px;color:#cbd5e1;margin-top:0.25rem">Designed to connect state direction with civic grievances, municipal and panchayat outreach and member verification.</p></li>
+        <li class="timeline-step"><div class="timeline-step__title"><span class="timeline-step__code">05</span><span>Constituency Committees</span></div><p style="font-size:13.5px;color:#cbd5e1;margin-top:0.25rem">Parliamentary and Assembly constituency framework aligning local public priorities with national policy.</p></li>
+        <li class="timeline-step"><div class="timeline-step__title"><span class="timeline-step__code">06</span><span>Local Organisational Units</span></div><p style="font-size:13.5px;color:#cbd5e1;margin-top:0.25rem">Ward, panchayat and community listening structures serving households at the neighbourhood level.</p></li>
+      </ol>
     </div>
   </section>
 
-  <section class="band band--white" style="border-bottom:0">
-    <div class="container" style="display:flex;flex-direction:column;gap:1.25rem">
-      <h2 class="section-heading">Regional Zone Directory Overview</h2>
+  <section class="section-grey" style="border-bottom:0">
+    <div class="container">
+      <div class="section-header-block">
+  <span class="section-number" aria-hidden="true">03</span>
+  <p class="section-eyebrow">03 / ZONE OVERVIEW</p>
+  <h2 class="section-heading">Regional Zone Directory Overview</h2>
+  <div class="section-accent" aria-hidden="true"><span></span><span></span></div>
+  
+</div>
       <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
-        <article class="editorial-card" style="border-top:1px solid var(--border)">
-          <h3>North India</h3>
-          <p style="color:var(--text-primary)">Delhi (NCT), Uttar Pradesh, Uttarakhand, Punjab, Haryana, Himachal Pradesh, Chandigarh, Jammu &amp; Kashmir, Ladakh</p>
-          <p style="font-size:12.5px">Coordinated through the Central Secretariat Liaison Framework in New Delhi.</p>
-        </article>
-        <article class="editorial-card" style="border-top:1px solid var(--border)">
-          <h3>South India</h3>
-          <p style="color:var(--text-primary)">Tamil Nadu, Puducherry, Karnataka, Kerala, Andhra Pradesh, Telangana, Lakshadweep</p>
-          <p style="font-size:12.5px">Coordinated alongside the Chennai Secretariat Office and State Framework Desks.</p>
-        </article>
-        <article class="editorial-card" style="border-top:1px solid var(--border)">
-          <h3>West India</h3>
-          <p style="color:var(--text-primary)">Maharashtra, Goa, Gujarat, Rajasthan, Dadra &amp; Nagar Haveli and Daman &amp; Diu</p>
-          <p style="font-size:12.5px">Regional organisational framework open for verified district and citizen coordination.</p>
-        </article>
-        <article class="editorial-card" style="border-top:1px solid var(--border)">
-          <h3>Central India</h3>
-          <p style="color:var(--text-primary)">Madhya Pradesh, Chhattisgarh</p>
-          <p style="font-size:12.5px">Focused on rural water security, agriculture and rural-civic engagement frameworks.</p>
-        </article>
-        <article class="editorial-card" style="border-top:1px solid var(--border)">
-          <h3>East India</h3>
-          <p style="color:var(--text-primary)">West Bengal, Bihar, Jharkhand, Odisha, Andaman &amp; Nicobar Islands</p>
-          <p style="font-size:12.5px">Regional liaison framework supporting MSME employment, skills and agricultural outreach.</p>
-        </article>
-        <article class="editorial-card" style="border-top:1px solid var(--border)">
-          <h3>North-East India</h3>
-          <p style="color:var(--text-primary)">Assam, Meghalaya, Manipur, Tripura, Mizoram, Nagaland, Arunachal Pradesh, Sikkim</p>
-          <p style="font-size:12.5px">Zonal outreach framework anchored in equitable infrastructure and youth development.</p>
-        </article>
+        <article class="editorial-card"><h3>North India</h3><p style="color:var(--text-dark)">Delhi (NCT), Uttar Pradesh, Uttarakhand, Punjab, Haryana, Himachal Pradesh, Chandigarh, Jammu &amp; Kashmir, Ladakh</p><p style="font-size:12.5px">Coordinated through the Central Secretariat Liaison Framework in New Delhi.</p></article>
+        <article class="editorial-card"><h3>South India</h3><p style="color:var(--text-dark)">Tamil Nadu, Puducherry, Karnataka, Kerala, Andhra Pradesh, Telangana, Lakshadweep</p><p style="font-size:12.5px">Coordinated alongside the Chennai Secretariat Office and State Framework Desks.</p></article>
+        <article class="editorial-card"><h3>West India</h3><p style="color:var(--text-dark)">Maharashtra, Goa, Gujarat, Rajasthan, Dadra &amp; Nagar Haveli and Daman &amp; Diu</p><p style="font-size:12.5px">Regional organisational framework open for verified district and citizen coordination.</p></article>
+        <article class="editorial-card"><h3>Central India</h3><p style="color:var(--text-dark)">Madhya Pradesh, Chhattisgarh</p><p style="font-size:12.5px">Focused on rural water security, agriculture and rural-civic engagement frameworks.</p></article>
+        <article class="editorial-card"><h3>East India</h3><p style="color:var(--text-dark)">West Bengal, Bihar, Jharkhand, Odisha, Andaman &amp; Nicobar Islands</p><p style="font-size:12.5px">Regional liaison framework supporting MSME employment, skills and agricultural outreach.</p></article>
+        <article class="editorial-card"><h3>North-East India</h3><p style="color:var(--text-dark)">Assam, Meghalaya, Manipur, Tripura, Mizoram, Nagaland, Arunachal Pradesh, Sikkim</p><p style="font-size:12.5px">Zonal outreach framework anchored in equitable infrastructure and youth development.</p></article>
       </div>
     </div>
   </section>
@@ -589,7 +552,7 @@
       <button type="button" class="dialog-close" data-close-lightbox aria-label="Close lightbox">✕</button>
     </div>
     <div class="dialog-body" style="display:flex;justify-content:center;background:#fff">
-      <img id="lightbox-image" src="" alt="" style="max-height:68dvh;width:auto;object-fit:contain;border:1px solid var(--border)" />
+      <img id="lightbox-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" style="max-height:68dvh;width:auto;object-fit:contain;border:1px solid var(--border)" />
     </div>
     <div id="lightbox-caption" class="dialog-foot"></div>
   </dialog>

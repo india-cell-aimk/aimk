@@ -304,9 +304,8 @@
   </div>
 </section>
 
-  <section class="band band--tinted" style="border-bottom:0">
+  <section class="section-grey" style="border-bottom:0">
     <div class="container">
-      <!-- List & Filter View -->
       <div id="news-list-view" style="display:flex;flex-direction:column;gap:1.5rem">
         <div class="filter-bar">
           <div class="filter-pills">
@@ -316,109 +315,72 @@
             <button type="button" class="filter-pill" data-news-cat="Organisation" aria-pressed="false">Organisation</button>
             <button type="button" class="filter-pill" data-news-cat="National Updates" aria-pressed="false">National Updates</button>
           </div>
-          <div style="min-width:240px">
-            <input id="news-search" type="search" class="input-field" placeholder="Search announcements..." aria-label="Search announcements" />
-          </div>
+          <div style="min-width:240px"><input id="news-search" type="search" class="input-field" placeholder="Search announcements..." aria-label="Search announcements" /></div>
         </div>
 
         <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
           <article class="editorial-card" data-news-card data-news-card-cat="Official Announcements" style="justify-content:space-between;gap:1rem">
             <div style="display:flex;flex-direction:column;gap:0.5rem">
-              <div style="display:flex;justify-content:space-between;gap:0.5rem;font-size:11.5px">
-                <span class="badge-navy">Official Announcements</span>
-                <span style="color:var(--text-secondary)">Official Portal Edition</span>
-              </div>
+              <div style="display:flex;justify-content:space-between;gap:0.5rem;font-size:11.5px"><span class="badge-navy">Official Announcements</span><span style="color:var(--text-muted)">Official Portal Edition</span></div>
               <h2 style="font-size:18px;line-height:1.3">Ahilaindiyarmakkalkatchi (AIMK) Establishes Redesigned National Institutional Portal</h2>
               <p>Under the direction of Party Leader PMK Senthilkumar, the official portal presents the party constitution, policy pillars, organisational framework and verified Secretariat channels.</p>
             </div>
-            <div style="border-top:1px solid var(--border);padding-top:0.75rem">
-              <a href="/news?article=official-national-portal-charter" data-open-article="official-national-portal-charter" class="inline-link"><span>Read Full Article</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-            </div>
+            <div style="border-top:1px solid var(--border);padding-top:0.75rem"><a href="/news?article=official-national-portal-charter" data-open-article="official-national-portal-charter" class="inline-link"><span>Read Full Article</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
           </article>
           <article class="editorial-card" data-news-card data-news-card-cat="Policy" style="justify-content:space-between;gap:1rem">
             <div style="display:flex;flex-direction:column;gap:0.5rem">
-              <div style="display:flex;justify-content:space-between;gap:0.5rem;font-size:11.5px">
-                <span class="badge-navy">Policy</span>
-                <span style="color:var(--text-secondary)">Policy Framework Brief</span>
-              </div>
+              <div style="display:flex;justify-content:space-between;gap:0.5rem;font-size:11.5px"><span class="badge-navy">Policy</span><span style="color:var(--text-muted)">Policy Framework Brief</span></div>
               <h2 style="font-size:18px;line-height:1.3">Six Pillars for an Equitable India: Comprehensive Public Policy Framework</h2>
               <p>An integrated national charter prioritising Education, Universal Primary Healthcare, Farmers &amp; Water Security, MSMEs, Transparent Governance and Women &amp; Social Justice.</p>
             </div>
-            <div style="border-top:1px solid var(--border);padding-top:0.75rem">
-              <a href="/news?article=six-pillars-national-policy-charter" data-open-article="six-pillars-national-policy-charter" class="inline-link"><span>Read Full Article</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-            </div>
+            <div style="border-top:1px solid var(--border);padding-top:0.75rem"><a href="/news?article=six-pillars-national-policy-charter" data-open-article="six-pillars-national-policy-charter" class="inline-link"><span>Read Full Article</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
           </article>
           <article class="editorial-card" data-news-card data-news-card-cat="Organisation" style="justify-content:space-between;gap:1rem">
             <div style="display:flex;flex-direction:column;gap:0.5rem">
-              <div style="display:flex;justify-content:space-between;gap:0.5rem;font-size:11.5px">
-                <span class="badge-navy">Organisation</span>
-                <span style="color:var(--text-secondary)">Organisational Structure</span>
-              </div>
+              <div style="display:flex;justify-content:space-between;gap:0.5rem;font-size:11.5px"><span class="badge-navy">Organisation</span><span style="color:var(--text-muted)">Organisational Structure</span></div>
               <h2 style="font-size:18px;line-height:1.3">Six-Tier All-India Organisational Structure Across Six Geographical Zones</h2>
               <p>Connecting National Leadership and the National Executive Committee with State, District, Constituency and Local Units across North, South, East, West, Central and North-East India.</p>
             </div>
-            <div style="border-top:1px solid var(--border);padding-top:0.75rem">
-              <a href="/news?article=national-organisational-six-zone-framework" data-open-article="national-organisational-six-zone-framework" class="inline-link"><span>Read Full Article</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-            </div>
+            <div style="border-top:1px solid var(--border);padding-top:0.75rem"><a href="/news?article=national-organisational-six-zone-framework" data-open-article="national-organisational-six-zone-framework" class="inline-link"><span>Read Full Article</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
           </article>
           <article class="editorial-card" data-news-card data-news-card-cat="National Updates" style="justify-content:space-between;gap:1rem">
             <div style="display:flex;flex-direction:column;gap:0.5rem">
-              <div style="display:flex;justify-content:space-between;gap:0.5rem;font-size:11.5px">
-                <span class="badge-navy">National Updates</span>
-                <span style="color:var(--text-secondary)">Verification Notice</span>
-              </div>
+              <div style="display:flex;justify-content:space-between;gap:0.5rem;font-size:11.5px"><span class="badge-navy">National Updates</span><span style="color:var(--text-muted)">Verification Notice</span></div>
               <h2 style="font-size:18px;line-height:1.3">Official Correspondence &amp; Media Verification Standards via Central Secretariat</h2>
               <p>Media houses and citizens are advised to verify official party communications, policy texts and authentic visual assets directly through aimk.in and secretariat@ahilaindiyarmakkalkatchi.org.</p>
             </div>
-            <div style="border-top:1px solid var(--border);padding-top:0.75rem">
-              <a href="/news?article=communications-and-secretariat-verification" data-open-article="communications-and-secretariat-verification" class="inline-link"><span>Read Full Article</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-            </div>
+            <div style="border-top:1px solid var(--border);padding-top:0.75rem"><a href="/news?article=communications-and-secretariat-verification" data-open-article="communications-and-secretariat-verification" class="inline-link"><span>Read Full Article</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
           </article>
         </div>
         <div id="news-empty" class="editorial-card is-hidden" style="text-align:center">No matching articles found.</div>
       </div>
 
-      <!-- Article Reader View -->
       <div id="news-reader-view" class="is-hidden" style="display:flex;flex-direction:column;gap:1.5rem">
-        <div>
-          <button type="button" id="news-back-btn" class="btn btn--outline btn--compact">← Back to All News</button>
-        </div>
+        <div><button type="button" id="news-back-btn" class="btn btn--outline btn--compact">← Back to All News</button></div>
         <article class="editorial-card" data-article-panel="official-national-portal-charter" style="padding:clamp(1.25rem,3vw,2.25rem);gap:1.15rem">
-          <div style="display:flex;gap:0.75rem;align-items:center;font-size:12px">
-            <span class="badge-navy">Official Announcements</span>
-            <span style="color:var(--text-secondary);font-weight:600">Official Portal Edition</span>
-          </div>
+          <div style="display:flex;gap:0.75rem;align-items:center;font-size:12px"><span class="badge-navy">Official Announcements</span><span style="color:var(--text-muted);font-weight:600">Official Portal Edition</span></div>
           <h2 style="font-size:clamp(22px,3.5vw,30px)">Ahilaindiyarmakkalkatchi (AIMK) Establishes Redesigned National Institutional Portal</h2>
-          <div class="flag-showcase" style="margin-inline:0;max-width:460px"><img src="/assets/images/aimk-official-flag.jpg" alt="Ahilaindiyarmakkalkatchi (AIMK) Establishes Redesigned National Institutional Portal" width="1024" height="753" loading="lazy" /></div>
-          <p style="font-size:16px;color:var(--text-primary);line-height:1.75;max-width:68ch">Ahilaindiyarmakkalkatchi (AIMK) operates with a singular institutional principle: clear, accountable communication between national leadership and citizens across every State and Union Territory.</p>
-          <p style="font-size:16px;color:var(--text-primary);line-height:1.75;max-width:68ch">The official national portal consolidates the Vision &amp; Mission charter, the Six Pillars for an Equitable India, the six-tier organisational structure and direct contact pathways to the Central Secretariat in New Delhi &amp; Chennai.</p>
+          <div class="editorial-frame" style="max-width:460px"><img src="/assets/images/aimk-official-flag.jpg" alt="Ahilaindiyarmakkalkatchi (AIMK) Establishes Redesigned National Institutional Portal" width="1024" height="753" loading="lazy" /></div>
+          <p style="font-size:16px;color:var(--text-dark);line-height:1.75;max-width:68ch">Ahilaindiyarmakkalkatchi (AIMK) operates with a singular institutional principle: clear, accountable communication between national leadership and citizens across every State and Union Territory.</p>
+          <p style="font-size:16px;color:var(--text-dark);line-height:1.75;max-width:68ch">The official national portal consolidates the Vision &amp; Mission charter, the Six Pillars for an Equitable India, the six-tier organisational structure and direct contact pathways to the Central Secretariat in New Delhi &amp; Chennai.</p>
         </article>
         <article class="editorial-card" data-article-panel="six-pillars-national-policy-charter" style="padding:clamp(1.25rem,3vw,2.25rem);gap:1.15rem">
-          <div style="display:flex;gap:0.75rem;align-items:center;font-size:12px">
-            <span class="badge-navy">Policy</span>
-            <span style="color:var(--text-secondary);font-weight:600">Policy Framework Brief</span>
-          </div>
+          <div style="display:flex;gap:0.75rem;align-items:center;font-size:12px"><span class="badge-navy">Policy</span><span style="color:var(--text-muted);font-weight:600">Policy Framework Brief</span></div>
           <h2 style="font-size:clamp(22px,3.5vw,30px)">Six Pillars for an Equitable India: Comprehensive Public Policy Framework</h2>
           
-          <p style="font-size:16px;color:var(--text-primary);line-height:1.75;max-width:68ch">AIMK approaches national development through balanced rural and urban progress. Rather than fragmented short-term measures, the Six Pillars establish interconnected civic priorities covering schooling, primary health centres, irrigation lakes, local industry, public ethics and dignity.</p>
+          <p style="font-size:16px;color:var(--text-dark);line-height:1.75;max-width:68ch">AIMK approaches national development through balanced rural and urban progress. Rather than fragmented short-term measures, the Six Pillars establish interconnected civic priorities covering schooling, primary health centres, irrigation lakes, local industry, public ethics and dignity.</p>
         </article>
         <article class="editorial-card" data-article-panel="national-organisational-six-zone-framework" style="padding:clamp(1.25rem,3vw,2.25rem);gap:1.15rem">
-          <div style="display:flex;gap:0.75rem;align-items:center;font-size:12px">
-            <span class="badge-navy">Organisation</span>
-            <span style="color:var(--text-secondary);font-weight:600">Organisational Structure</span>
-          </div>
+          <div style="display:flex;gap:0.75rem;align-items:center;font-size:12px"><span class="badge-navy">Organisation</span><span style="color:var(--text-muted);font-weight:600">Organisational Structure</span></div>
           <h2 style="font-size:clamp(22px,3.5vw,30px)">Six-Tier All-India Organisational Structure Across Six Geographical Zones</h2>
           
-          <p style="font-size:16px;color:var(--text-primary);line-height:1.75;max-width:68ch">The AIMK organisational blueprint is structured transparently across six tiers from the National Executive Committee down to Local Organisational Units. Confirmation of regional units is formally updated solely through Central Secretariat notification.</p>
+          <p style="font-size:16px;color:var(--text-dark);line-height:1.75;max-width:68ch">The AIMK organisational blueprint is structured transparently across six tiers from the National Executive Committee down to Local Organisational Units. Confirmation of regional units is formally updated solely through Central Secretariat notification.</p>
         </article>
         <article class="editorial-card" data-article-panel="communications-and-secretariat-verification" style="padding:clamp(1.25rem,3vw,2.25rem);gap:1.15rem">
-          <div style="display:flex;gap:0.75rem;align-items:center;font-size:12px">
-            <span class="badge-navy">National Updates</span>
-            <span style="color:var(--text-secondary);font-weight:600">Verification Notice</span>
-          </div>
+          <div style="display:flex;gap:0.75rem;align-items:center;font-size:12px"><span class="badge-navy">National Updates</span><span style="color:var(--text-muted);font-weight:600">Verification Notice</span></div>
           <h2 style="font-size:clamp(22px,3.5vw,30px)">Official Correspondence &amp; Media Verification Standards via Central Secretariat</h2>
           
-          <p style="font-size:16px;color:var(--text-primary);line-height:1.75;max-width:68ch">To maintain institutional integrity, official statements and verified digital channels are cross-linked strictly from the Central Secretariat registry on this portal.</p>
+          <p style="font-size:16px;color:var(--text-dark);line-height:1.75;max-width:68ch">To maintain institutional integrity, official statements and verified digital channels are cross-linked strictly from the Central Secretariat registry on this portal.</p>
         </article>
       </div>
     </div>
@@ -564,7 +526,7 @@
       <button type="button" class="dialog-close" data-close-lightbox aria-label="Close lightbox">✕</button>
     </div>
     <div class="dialog-body" style="display:flex;justify-content:center;background:#fff">
-      <img id="lightbox-image" src="" alt="" style="max-height:68dvh;width:auto;object-fit:contain;border:1px solid var(--border)" />
+      <img id="lightbox-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" style="max-height:68dvh;width:auto;object-fit:contain;border:1px solid var(--border)" />
     </div>
     <div id="lightbox-caption" class="dialog-foot"></div>
   </dialog>

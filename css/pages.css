@@ -140,6 +140,10 @@
   align-items: center;
 }
 
+.identity-layout > :nth-child(2) {
+  order: -1;
+}
+
 .media-frame img {
   width: 100%;
   max-height: 190px;

@@ -325,6 +325,10 @@
     gap: 1.75rem;
   }
 
+  .identity-layout > :nth-child(2) {
+    order: 0;
+  }
+
   .flag-showcase {
     max-width: none;
   }

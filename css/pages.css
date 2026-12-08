@@ -136,12 +136,15 @@
 .identity-layout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
-  align-items: center;
+  gap: 1.15rem;
+  align-items: start;
 }
 
-.identity-layout > :nth-child(2) {
-  order: -1;
+.identity-header,
+.identity-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
 }
 
 .media-frame img {

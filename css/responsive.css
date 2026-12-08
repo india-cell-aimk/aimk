@@ -322,11 +322,26 @@
 
   .identity-layout {
     grid-template-columns: 5fr 7fr;
-    gap: 1.75rem;
+    grid-template-rows: auto auto;
+    column-gap: 1.75rem;
+    row-gap: 0.75rem;
+    align-items: start;
   }
 
-  .identity-layout > :nth-child(2) {
-    order: 0;
+  .identity-flag {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+
+  .identity-header {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .identity-body {
+    grid-column: 2;
+    grid-row: 2;
   }
 
   .flag-showcase {

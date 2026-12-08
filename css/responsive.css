@@ -67,6 +67,7 @@
   .secretariat-cards,
   .cards-grid,
   .channels-grid,
+  .commitments-grid,
   .gallery-grid,
   .wings-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -83,10 +84,7 @@
     display: none;
   }
 
-  .top-strip__full,
-  .top-strip__scope,
-  .top-strip__link,
-  .top-strip__sep {
+  .top-strip__full {
     display: inline;
   }
 
@@ -284,6 +282,56 @@
     max-width: 320px;
   }
 
+  .hero-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    column-gap: 1.75rem;
+    row-gap: 1rem;
+  }
+
+  .hero-copy {
+    grid-column: 1 / span 6;
+    grid-row: 1;
+  }
+
+  .hero-video-frame,
+  .hero-stage {
+    grid-column: 7 / span 6;
+    grid-row: 1 / span 2;
+  }
+
+  .hero-actions {
+    grid-column: 1 / span 6;
+    grid-row: 2;
+  }
+
+  .identity-layout {
+    grid-template-columns: 5fr 7fr;
+    gap: 1.75rem;
+  }
+
+  .flag-showcase {
+    max-width: none;
+  }
+
+  .leadership-layout {
+    grid-template-columns: 235px minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .leader-meta-header {
+    text-align: left;
+  }
+
+  .events-docs-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+
+  .hq-cta-grid {
+    grid-template-columns: 1fr auto;
+  }
+
   .policy-item {
     padding-block: 1.15rem;
     border-top: 1px solid var(--border);
@@ -323,36 +371,19 @@
 
 /* Small Laptop & Desktop Layout (>= 1024px) */
 @media (min-width: 1024px) {
+  .top-strip__scope,
+  .top-strip__link,
+  .top-strip__sep {
+    display: inline;
+  }
+
   .hero-grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: auto auto;
     column-gap: 2.5rem;
     row-gap: 1.25rem;
   }
 
-  .hero-copy {
-    grid-column: 1 / span 6;
-    grid-row: 1;
-  }
-
-  .hero-video-frame,
-  .hero-stage {
-    grid-column: 7 / span 6;
-    grid-row: 1 / span 2;
-  }
-
-  .hero-actions {
-    grid-column: 1 / span 6;
-    grid-row: 2;
-  }
-
   .identity-layout {
-    grid-template-columns: 5fr 7fr;
     gap: 2.5rem;
-  }
-
-  .flag-showcase {
-    max-width: none;
   }
 
   .leadership-layout {
@@ -362,10 +393,6 @@
 
   .president-portrait-box {
     max-width: none;
-  }
-
-  .leader-meta-header {
-    text-align: left;
   }
 
   .leader-facts {
@@ -390,9 +417,14 @@
   }
 
   .policy-list,
-  .policy-card-grid {
+  .policy-card-grid,
+  .commitments-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem 1.75rem;
+    gap: 1.25rem 1.5rem;
+  }
+
+  .commitment-card {
+    padding: 1.05rem 1.15rem;
   }
 
   .editorial-split {
@@ -413,10 +445,6 @@
   .media-channels-split {
     grid-template-columns: 6fr 6fr;
     gap: 2.25rem;
-  }
-
-  .hq-cta-grid {
-    grid-template-columns: 1fr auto;
   }
 
   .organogram-sub {

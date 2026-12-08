@@ -734,6 +734,39 @@
   display: block;
 }
 
+/* SECTION 4: SIX CORE GOALS RESPONSIVE GRID */
+.commitments-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+}
+
+.commitment-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--sky);
+  border-radius: var(--radius);
+  padding: 0.82rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.commitment-card--charcoal {
+  border-top-color: var(--charcoal);
+}
+
+.commitment-card--red {
+  border-top-color: var(--red);
+}
+
+.commitment-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
 /* SECTION 8: MANIFESTO DOSSIER (Political Policy Ledger — Zero Repetitive Cards) */
 .manifesto-split {
   display: grid;

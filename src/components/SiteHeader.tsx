@@ -139,20 +139,20 @@ export const SiteHeader: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-40 w-full bg-white shadow-[0_1px_0_0_#E5E9EF]">
-      {/* Top Information Strip */}
+      {/* Thin Institutional Top Information Strip */}
       <div className="bg-[#10243D] text-white text-[11px] sm:text-xs border-b border-white/10">
-        <div className="institutional-container flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-1.5">
-          <div className="flex items-center gap-2 text-slate-200 tracking-wide">
-            <span className="font-medium text-white">
+        <div className="institutional-container flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-1.5">
+          <div className="flex items-center gap-1.5 sm:gap-2 text-slate-200 tracking-wide min-w-0">
+            <span className="font-medium text-white truncate">
               {t('Official Website', 'அதிகாரப்பூர்வ இணையதளம்', 'आधिकारिक वेबसाइट')}
             </span>
-            <span aria-hidden="true" className="text-slate-400">|</span>
-            <span>
+            <span aria-hidden="true" className="text-slate-400 hidden sm:inline">|</span>
+            <span className="hidden sm:inline truncate">
               {t('All-India National Political Party', 'அகில இந்திய தேசிய அரசியல் கட்சி', 'अखिल भारतीय राष्ट्रीय राजनीतिक दल')}
             </span>
           </div>
 
-          <div className="flex items-center gap-3 text-slate-200">
+          <div className="flex items-center gap-2.5 sm:gap-3 text-slate-200 shrink-0">
             <div
               className="flex items-center gap-1"
               role="group"
@@ -162,7 +162,7 @@ export const SiteHeader: React.FC = () => {
                 type="button"
                 onClick={() => setLang('ta')}
                 aria-pressed={lang === 'ta'}
-                className={`px-1.5 py-0.5 rounded-sm transition-colors cursor-pointer ${
+                className={`px-1.5 py-0.5 rounded-sm transition-colors cursor-pointer min-h-[26px] ${
                   lang === 'ta'
                     ? 'bg-[#55A9DC] text-[#10243D] font-semibold'
                     : 'text-slate-200 hover:text-white'
@@ -175,7 +175,7 @@ export const SiteHeader: React.FC = () => {
                 type="button"
                 onClick={() => setLang('en')}
                 aria-pressed={lang === 'en'}
-                className={`px-1.5 py-0.5 rounded-sm transition-colors cursor-pointer ${
+                className={`px-1.5 py-0.5 rounded-sm transition-colors cursor-pointer min-h-[26px] ${
                   lang === 'en'
                     ? 'bg-[#55A9DC] text-[#10243D] font-semibold'
                     : 'text-slate-200 hover:text-white'
@@ -188,7 +188,7 @@ export const SiteHeader: React.FC = () => {
                 type="button"
                 onClick={() => setLang('hi')}
                 aria-pressed={lang === 'hi'}
-                className={`px-1.5 py-0.5 rounded-sm transition-colors cursor-pointer ${
+                className={`px-1.5 py-0.5 rounded-sm transition-colors cursor-pointer min-h-[26px] ${
                   lang === 'hi'
                     ? 'bg-[#55A9DC] text-[#10243D] font-semibold'
                     : 'text-slate-200 hover:text-white'
@@ -197,28 +197,28 @@ export const SiteHeader: React.FC = () => {
                 <span lang="hi">हिन्दी</span>
               </button>
             </div>
-            <span aria-hidden="true" className="text-slate-500 hidden sm:inline">|</span>
-            <Link to="/channels" className="hover:text-white transition-colors hidden sm:inline">
+            <span aria-hidden="true" className="text-slate-500 hidden md:inline">|</span>
+            <Link to="/channels" className="hover:text-white transition-colors hidden md:inline">
               {t('Official Channels', 'அதிகாரப்பூர்வ தளங்கள்', 'आधिकारिक चैनल')}
             </Link>
-            <span aria-hidden="true" className="text-slate-500 hidden sm:inline">|</span>
-            <Link to="/contact" className="hover:text-white transition-colors hidden sm:inline">
+            <span aria-hidden="true" className="text-slate-500 hidden md:inline">|</span>
+            <Link to="/contact" className="hover:text-white transition-colors hidden md:inline">
               {t('Contact', 'தொடர்பு', 'संपर्क')}
             </Link>
           </div>
         </div>
       </div>
 
-      {/* Restrained AIMK Three-Band Accent Rule */}
+      {/* Restrained AIMK Three-Band Identity Rule */}
       <div className="editorial-rule" aria-hidden="true" />
 
       {/* Main Institutional Header */}
       <div ref={navRef} className="bg-white">
-        <div className="institutional-container flex items-center justify-between gap-3 py-2.5 lg:py-3">
-          {/* Official Emblem + Trilingual Masthead */}
+        <div className="institutional-container flex items-center justify-between gap-2.5 sm:gap-4 py-2 sm:py-2.5 lg:py-3">
+          {/* Official Emblem + Compact Trilingual Masthead */}
           <Link
             to="/"
-            className="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink group"
+            className="flex items-center gap-2 sm:gap-3 min-w-0 shrink group"
             aria-label="Ahilaindiyarmakkalkatchi (AIMK) Home"
           >
             <div className="shrink-0 rounded-[2px] border border-[#E5E9EF] bg-white p-0.5 shadow-xs">
@@ -227,21 +227,22 @@ export const SiteHeader: React.FC = () => {
                 alt="Ahilaindiyarmakkalkatchi Official Flag and Emblem"
                 width={52}
                 height={38}
-                className="block h-9 w-auto sm:h-10 object-contain"
+                className="block h-8 w-auto sm:h-10 object-contain"
               />
             </div>
             <div className="min-w-0 leading-tight">
-              <p className="text-[12px] sm:text-[13px] font-bold text-[#142D4E] truncate">
+              <p className="text-[11px] sm:text-[13px] font-bold text-[#142D4E] truncate">
                 {lang === 'hi' ? (
                   <span lang="hi">{PARTY_IDENTITY.hindiName}</span>
                 ) : (
                   <span lang="ta">{PARTY_IDENTITY.tamilName}</span>
                 )}
               </p>
-              <p className="font-heading text-[12px] sm:text-[14px] font-extrabold tracking-tight text-[#191919] brand-word-safe">
-                AHILAINDIYARMAKKALKATCHI
+              <p className="font-heading text-[11px] sm:text-[13px] lg:text-[14px] font-extrabold tracking-tight text-[#191919] brand-word-safe">
+                <span className="sm:hidden">AIMK</span>
+                <span className="hidden sm:inline">AHILAINDIYARMAKKALKATCHI</span>
               </p>
-              <p className="text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.08em] text-[#657181]">
+              <p className="hidden sm:block text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.08em] text-[#657181]">
                 {t('Official National Portal', 'அதிகாரப்பூர்வ தேசியத் தளம்', 'आधिकारिक राष्ट्रीय पोर्टल')}
               </p>
             </div>
@@ -322,11 +323,11 @@ export const SiteHeader: React.FC = () => {
             </Link>
           </nav>
 
-          {/* Tablet/Mobile Toggle */}
+          {/* Compact Mobile / Tablet Right Controls */}
           <div className="flex items-center gap-2 xl:hidden shrink-0">
             <Link
               to="/join"
-              className="hidden sm:inline-flex items-center px-3 py-2 text-[11px] font-bold uppercase tracking-wider rounded-[2px] bg-[#142D4E] text-white hover:bg-[#10243D] transition-colors"
+              className="hidden sm:inline-flex items-center px-3.5 min-h-[40px] text-[11px] font-bold uppercase tracking-wider rounded-[2px] bg-[#142D4E] text-white hover:bg-[#10243D] transition-colors"
             >
               {t('JOIN AIMK', 'இணையுங்கள்', 'जुड़ें')}
             </Link>
@@ -336,7 +337,7 @@ export const SiteHeader: React.FC = () => {
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={mobileOpen ? t('Close navigation menu', 'பட்டியலை மூடு', 'मेनू बंद करें') : t('Open navigation menu', 'பட்டியலைத் திற', 'मेनू खोलें')}
-              className="inline-flex items-center gap-1.5 min-h-[44px] min-w-[44px] justify-center px-3 py-2 rounded-[2px] border border-[#E5E9EF] bg-[#F5F7FA] text-[#142D4E] text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1.5 min-h-[44px] min-w-[44px] justify-center px-3 rounded-[2px] border border-[#E5E9EF] bg-[#F5F7FA] text-[#142D4E] text-xs font-semibold cursor-pointer"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
               <span className="hidden xs:inline">{t('Menu', 'பட்டியல்', 'मेनू')}</span>
@@ -344,20 +345,25 @@ export const SiteHeader: React.FC = () => {
           </div>
         </div>
 
-        {/* Mobile Drawer Navigation */}
+        {/* Full-Width Accessible Mobile Menu Drawer */}
         {mobileOpen && (
           <div
             id="mobile-nav-drawer"
-            className="xl:hidden border-t border-[#E5E9EF] bg-white max-h-[calc(100dvh-110px)] overflow-y-auto"
+            className="xl:hidden border-t border-[#E5E9EF] bg-white shadow-lg max-h-[calc(100dvh-100px)] overflow-y-auto"
           >
             <nav className="institutional-container py-4 space-y-1" aria-label="Mobile Navigation">
               {NAV_GROUPS.map((group) => {
+                const groupActive = isGroupActive(group);
                 if (!group.children && group.to) {
                   return (
                     <Link
                       key={group.id}
                       to={group.to}
-                      className="flex items-center justify-between min-h-[48px] px-3 text-sm font-semibold text-[#142D4E] hover:bg-[#F5F7FA] rounded-[2px]"
+                      className={`flex items-center justify-between min-h-[48px] px-3 text-sm font-semibold rounded-[2px] border-l-2 ${
+                        groupActive
+                          ? 'bg-[#F5F7FA] text-[#142D4E] border-[#55A9DC]'
+                          : 'text-[#142D4E] border-transparent hover:bg-[#F5F7FA]'
+                      }`}
                     >
                       <span>{t(group.label.en, group.label.ta, group.label.hi)}</span>
                     </Link>
@@ -370,7 +376,11 @@ export const SiteHeader: React.FC = () => {
                       type="button"
                       aria-expanded={isExpanded}
                       onClick={() => setMobileAccordion((cur) => (cur === group.id ? null : group.id))}
-                      className="w-full flex items-center justify-between min-h-[48px] px-3 text-sm font-semibold text-[#142D4E] hover:bg-[#F5F7FA] text-left cursor-pointer"
+                      className={`w-full flex items-center justify-between min-h-[48px] px-3 text-sm font-semibold text-left cursor-pointer border-l-2 ${
+                        groupActive
+                          ? 'bg-[#F5F7FA] text-[#142D4E] border-[#55A9DC]'
+                          : 'text-[#142D4E] border-transparent hover:bg-[#F5F7FA]'
+                      }`}
                     >
                       <span>{t(group.label.en, group.label.ta, group.label.hi)}</span>
                       <ChevronDown
@@ -398,15 +408,15 @@ export const SiteHeader: React.FC = () => {
               <div className="pt-3 flex flex-col gap-2">
                 <Link
                   to="/join"
-                  className="flex items-center justify-center min-h-[48px] w-full bg-[#142D4E] text-white text-sm font-bold tracking-wider uppercase rounded-[2px]"
+                  className="flex items-center justify-center min-h-[48px] w-full bg-[#142D4E] text-white text-sm font-bold tracking-wider uppercase rounded-[2px] hover:bg-[#C83943] transition-colors"
                 >
                   {t('JOIN AIMK — CITIZEN PARTICIPATION', 'AIMK-வில் இணையுங்கள்', 'AIMK से जुड़ें — नागरिक सहभागिता')}
                 </Link>
-                <div className="flex items-center justify-between px-3 py-2 bg-[#F5F7FA] text-xs text-[#657181] rounded-[2px]">
-                  <Link to="/channels" className="font-medium text-[#142D4E]">
+                <div className="flex items-center justify-between px-3 py-2.5 bg-[#F5F7FA] text-xs text-[#657181] rounded-[2px]">
+                  <Link to="/channels" className="font-semibold text-[#142D4E] min-h-[32px] inline-flex items-center">
                     {t('Official Channels', 'அதிகாரப்பூர்வ தளங்கள்', 'आधिकारिक चैनल')}
                   </Link>
-                  <Link to="/contact" className="font-medium text-[#142D4E]">
+                  <Link to="/contact" className="font-semibold text-[#142D4E] min-h-[32px] inline-flex items-center">
                     {t('Secretariat Contact', 'செயலகத் தொடர்பு', 'सचिवालय संपर्क')}
                   </Link>
                 </div>

@@ -136,8 +136,41 @@ export const CommitteesPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="bg-white border border-[#E5E9EF] rounded-[2px] overflow-x-auto">
-            <table className="w-full text-left border-collapse min-w-[680px]">
+          {/* Mobile Card Layout (No horizontal table scroll) */}
+          <div className="space-y-3 md:hidden">
+            {filteredUnits.length > 0 ? (
+              filteredUnits.map((unit) => (
+                <article key={unit.id} className="bg-white border border-[#E5E9EF] p-4 rounded-[2px] space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#55A9DC]">
+                      {t(unit.zoneName.en, unit.zoneName.ta)}
+                    </span>
+                    <span className="inline-block px-2 py-0.5 text-[11px] font-semibold bg-[#F5F7FA] border border-[#E5E9EF] text-[#142D4E] rounded-[2px]">
+                      {t(unit.status.en, unit.status.ta)}
+                    </span>
+                  </div>
+                  <h3 className="font-heading text-base font-bold text-[#142D4E]">
+                    {t(unit.unitName.en, unit.unitName.ta)}
+                  </h3>
+                  <p className="text-xs text-[#657181] leading-relaxed">
+                    {t(unit.coverageScope.en, unit.coverageScope.ta)}
+                  </p>
+                  <p className="text-xs text-[#202B38] pt-1 border-t border-[#E5E9EF]">
+                    <span className="text-[#657181]">{t('Coordination:', 'தொடர்பு:')} </span>
+                    <span className="font-medium break-all">{t(unit.coordinationDesk.en, unit.coordinationDesk.ta)}</span>
+                  </p>
+                </article>
+              ))
+            ) : (
+              <div className="bg-white border border-[#E5E9EF] p-6 text-center text-sm text-[#657181]">
+                {t('No matching units found. Clear filters to view all zonal frameworks.', 'பொருத்தமான பதிவுகள் இல்லை.')}
+              </div>
+            )}
+          </div>
+
+          {/* Desktop & Tablet Institutional Table */}
+          <div className="hidden md:block bg-white border border-[#E5E9EF] rounded-[2px] overflow-hidden">
+            <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-[#142D4E] text-white text-xs uppercase tracking-wider">
                   <th className="py-3.5 px-4 font-semibold">{t('Committee / Framework Unit', 'குழு / கட்டமைப்பு')}</th>
@@ -160,7 +193,7 @@ export const CommitteesPage: React.FC = () => {
                       <td className="py-3.5 px-4 text-[#657181]">
                         {t(unit.coverageScope.en, unit.coverageScope.ta)}
                       </td>
-                      <td className="py-3.5 px-4 text-[#202B38]">
+                      <td className="py-3.5 px-4 text-[#202B38] break-all">
                         {t(unit.coordinationDesk.en, unit.coordinationDesk.ta)}
                       </td>
                       <td className="py-3.5 px-4">

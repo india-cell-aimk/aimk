@@ -25,7 +25,8 @@ export const VideosPage: React.FC = () => {
             <div className="aspect-video bg-[#10243D]">
               <video
                 controls
-                preload="metadata"
+                preload="none"
+                controlsList="nodownload"
                 poster="/assets/party-logo.jpg"
                 className="w-full h-full object-contain"
               >

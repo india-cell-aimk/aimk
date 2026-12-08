@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -9,7 +9,6 @@ import {
   Mail,
   MapPin,
   Maximize2,
-  Play,
   Share2,
   ShieldCheck,
 } from 'lucide-react';
@@ -35,13 +34,25 @@ import { ImageLightbox } from '../components/ImageLightbox';
 export const HomePage: React.FC = () => {
   const { t } = useLanguage();
   const [lightboxItem, setLightboxItem] = useState<{ src: string; title: string; caption: string } | null>(null);
+  const heroVideoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const video = heroVideoRef.current;
+    if (!video) return;
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        // Autoplay restricted by browser policy: fallback silently to poster artwork without play controls
+      });
+    }
+  }, []);
 
   const featuredNews = NEWS_ARTICLES[0];
   const supportingNews = NEWS_ARTICLES.slice(1, 4);
 
   return (
     <div className="bg-white text-[#202B38]">
-      {/* SECTION 1: NATIONAL HERO */}
+      {/* SECTION 1: NATIONAL HERO WITH AUTOPLAY AMBIENT VIDEO */}
       <section className="relative bg-white border-b border-[#E5E9EF] overflow-hidden">
         {/* Subtle institutional geometric pattern inspired by India coordinates and navy/sky architectural lines */}
         <div
@@ -54,12 +65,13 @@ export const HomePage: React.FC = () => {
           }}
         />
 
-        <div className="institutional-container relative py-12 sm:py-16 lg:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left Editorial Hero Column */}
-            <div className="lg:col-span-7 space-y-6">
+        <div className="institutional-container relative py-8 sm:py-14 lg:py-16">
+          {/* Desktop: 2-column composition (Left: copy + buttons, Right: hero video). Mobile exact flow: Label -> Heading -> Intro -> Video -> Buttons */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-6 lg:gap-x-10 lg:gap-y-6 items-center">
+            {/* 1–3 (Mobile) & Left Top (Desktop): Eyebrow, Headline & Institutional Introduction */}
+            <div className="lg:col-span-6 lg:col-start-1 lg:row-start-1 space-y-4 sm:space-y-5">
               <div className="inline-flex items-center gap-2 border-l-4 border-[#55A9DC] pl-3">
-                <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#142D4E]">
+                <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] text-[#142D4E]">
                   {t(
                     'AHILAINDIYARMAKKALKATCHI | OFFICIAL NATIONAL PORTAL',
                     'அகில இந்தியர் மக்கள் கட்சி | அதிகாரப்பூர்வ தேசியத் தளம்',
@@ -68,11 +80,11 @@ export const HomePage: React.FC = () => {
                 </span>
               </div>
 
-              <h1 className="font-heading text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold text-[#142D4E] leading-[1.15]">
+              <h1 className="font-heading hero-heading font-extrabold text-[#142D4E]">
                 {t(PARTY_IDENTITY.heroHeading.en, PARTY_IDENTITY.heroHeading.ta, PARTY_IDENTITY.heroHeading.hi)}
               </h1>
 
-              <p className="text-base sm:text-lg text-[#202B38] leading-relaxed max-w-2xl">
+              <p className="text-[#202B38] leading-relaxed max-w-2xl">
                 {t(PARTY_IDENTITY.heroDescription.en, PARTY_IDENTITY.heroDescription.ta, PARTY_IDENTITY.heroDescription.hi)}
               </p>
 
@@ -83,64 +95,45 @@ export const HomePage: React.FC = () => {
                 <span aria-hidden="true" className="text-[#55A9DC]">&bull;</span>
                 <span>{PARTY_IDENTITY.shortName}</span>
               </p>
+            </div>
 
-              <div className="flex flex-wrap items-center gap-3.5 pt-2">
-                <Link
-                  to="/about"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#142D4E] text-white text-sm font-semibold rounded-[2px] hover:bg-[#10243D] transition-colors"
+            {/* 4 (Mobile) & Right Side Primary Visual (Desktop): Autoplaying Muted Loop Hero Video without controls or overlays */}
+            <div className="lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:row-span-2">
+              <div className="border border-[#E5E9EF] bg-[#10243D] rounded-[2px] overflow-hidden shadow-xs aspect-video w-full">
+                <video
+                  ref={heroVideoRef}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  poster="/assets/party-logo.jpg"
+                  aria-hidden="true"
+                  tabIndex={-1}
+                  disablePictureInPicture
+                  controlsList="nodownload nofullscreen noremoteplayback"
+                  className="hero-ambient-video w-full h-full object-contain pointer-events-none select-none block"
                 >
-                  <span>{t('Explore AIMK', 'AIMK-வை அறிய', 'AIMK के बारे में जानें')}</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  to="/vision"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-white border border-[#142D4E] text-[#142D4E] text-sm font-semibold rounded-[2px] hover:bg-[#F5F7FA] transition-colors"
-                >
-                  <span>{t('Our Vision & Mission', 'நமது நோக்கம் & இலக்கு', 'हमारा दृष्टिकोण एवं मिशन')}</span>
-                </Link>
+                  <source src="/assets/party-flag-video.mp4" type="video/mp4" />
+                </video>
               </div>
             </div>
 
-            {/* Right Editorial Composition: Authentic Official Flag + Leader Designation Frame */}
-            <div className="lg:col-span-5 space-y-4">
-              <div className="border border-[#E5E9EF] bg-[#F5F7FA] p-4 sm:p-5 rounded-[2px] shadow-xs space-y-4">
-                <div className="flex items-center justify-between border-b border-[#E5E9EF] pb-2.5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#142D4E]">
-                    {t('National President & Party Symbol', 'தேசியத் தலைவர் & கட்சிச் சின்னம்')}
-                  </span>
-                  <span className="h-2 w-2 rounded-full bg-[#55A9DC]" aria-hidden="true" />
-                </div>
-
-                {/* Official Supplied Flag Artwork */}
-                <div className="bg-white border border-[#E5E9EF] p-3 rounded-[2px]">
-                  <img
-                    src="/assets/party-logo.jpg"
-                    alt="Ahilaindiyarmakkalkatchi (AIMK) Official Flag and Emblem"
-                    width={1024}
-                    height={753}
-                    className="w-full h-auto object-contain"
-                  />
-                </div>
-
-                {/* Leadership Identity Strip */}
-                <div className="bg-white border border-[#E5E9EF] p-4 rounded-[2px] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div>
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#657181]">
-                      {t(PARTY_IDENTITY.leaderTitle.en, PARTY_IDENTITY.leaderTitle.ta)}
-                    </p>
-                    <p className="font-heading text-lg font-extrabold text-[#142D4E]">
-                      {PARTY_IDENTITY.leaderName}
-                    </p>
-                  </div>
-                  <Link
-                    to="/leadership"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#142D4E] hover:text-[#55A9DC] transition-colors shrink-0"
-                  >
-                    <span>{t('Leadership Profile', 'தலைமை விவரம்')}</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-              </div>
+            {/* 5 (Mobile) & Left Bottom (Desktop): Primary and Secondary CTA Buttons */}
+            <div className="lg:col-span-6 lg:col-start-1 lg:row-start-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+              <Link
+                to="/about"
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 bg-[#142D4E] text-white text-sm font-semibold rounded-[2px] hover:bg-[#10243D] transition-colors"
+              >
+                <span>{t('Explore AIMK', 'AIMK-வை அறிய', 'AIMK के बारे में जानें')}</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                to="/vision"
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 bg-white border border-[#142D4E] text-[#142D4E] text-sm font-semibold rounded-[2px] hover:bg-[#F5F7FA] transition-colors"
+              >
+                <span>{t('Our Vision & Mission', 'நமது நோக்கம் & இலக்கு', 'हमारा दृष्टिकोण एवं मिशन')}</span>
+              </Link>
             </div>
           </div>
         </div>
@@ -148,7 +141,7 @@ export const HomePage: React.FC = () => {
 
       {/* SECTION 2: OFFICIAL PARTY IDENTITY */}
       <section className="bg-[#F5F7FA] border-b border-[#E5E9EF]">
-        <div className="institutional-container py-14 lg:py-16">
+        <div className="institutional-container py-10 sm:py-14 lg:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-5">
               <div className="bg-white border border-[#E5E9EF] p-4 rounded-[2px] shadow-xs">
@@ -157,6 +150,7 @@ export const HomePage: React.FC = () => {
                   alt="Official AIMK Flag displaying Sky Blue, Black, and Red bands with India map and Thiruvalluvar"
                   width={1024}
                   height={753}
+                  loading="lazy"
                   className="w-full h-auto object-contain"
                 />
                 <div className="pt-3 mt-3 border-t border-[#E5E9EF] flex items-center justify-between text-xs text-[#657181]">
@@ -170,7 +164,7 @@ export const HomePage: React.FC = () => {
               <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#55A9DC]">
                 {t('Official Party Identity', 'அதிகாரப்பூர்வ கட்சி அடையாளம்', 'आधिकारिक पार्टी पहचान')}
               </p>
-              <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#142D4E] leading-tight">
+              <h2 className="font-heading section-heading font-extrabold text-[#142D4E] leading-tight">
                 {t(
                   'A National Organisation. A Commitment to the People.',
                   'ஒரு தேசிய அமைப்பு. மக்களுக்கான அர்ப்பணிப்பு.',
@@ -226,12 +220,12 @@ export const HomePage: React.FC = () => {
 
       {/* SECTION 3: NATIONAL PRESIDENT */}
       <section className="bg-white border-b border-[#E5E9EF]">
-        <div className="institutional-container py-14 lg:py-16">
+        <div className="institutional-container py-10 sm:py-14 lg:py-16">
           <div className="max-w-2xl mb-8 space-y-2">
             <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#55A9DC]">
               {t('National President', 'தேசியத் தலைவர்', 'राष्ट्रीय अध्यक्ष')}
             </p>
-            <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#142D4E]">
+            <h2 className="font-heading section-heading font-extrabold text-[#142D4E]">
               {t('Leadership & National Direction', 'தலைமை மற்றும் தேசிய வழிகாட்டுதல்', 'नेतृत्व एवं राष्ट्रीय दिशा')}
             </h2>
           </div>
@@ -306,12 +300,12 @@ export const HomePage: React.FC = () => {
 
       {/* SECTION 4: VISION AND MISSION */}
       <section className="bg-[#142D4E] text-white border-b border-[#10243D]">
-        <div className="institutional-container py-14 lg:py-16">
+        <div className="institutional-container py-10 sm:py-14 lg:py-16">
           <div className="max-w-2xl mb-10 space-y-2">
             <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#55A9DC]">
               {t('Institutional Mandate', 'நிறுவன இலக்கு', 'संस्थागत लक्ष्य')}
             </p>
-            <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-white">
+            <h2 className="font-heading section-heading font-extrabold text-white">
               {t('Our Vision for India', 'இந்தியாவிற்கான நமது தொலைநோக்கு', 'भारत के लिए हमारा दृष्टिकोण')}
             </h2>
           </div>
@@ -349,13 +343,13 @@ export const HomePage: React.FC = () => {
 
       {/* SECTION 5: NATIONAL POLICY FRAMEWORK */}
       <section className="bg-[#F5F7FA] border-b border-[#E5E9EF]">
-        <div className="institutional-container py-14 lg:py-16">
+        <div className="institutional-container py-10 sm:py-14 lg:py-16">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div className="space-y-2 max-w-2xl">
               <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#55A9DC]">
                 {t('National Policy Framework', 'தேசியக் கொள்கைக் கட்டமைப்பு', 'राष्ट्रीय नीति रूपरेखा')}
               </p>
-              <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#142D4E]">
+              <h2 className="font-heading section-heading font-extrabold text-[#142D4E]">
                 {t('Six Pillars for an Equitable India', 'சமத்துவ இந்தியாவிற்கான ஆறு தூண்கள்', 'समतामूलक भारत के छह स्तंभ')}
               </h2>
             </div>
@@ -408,13 +402,13 @@ export const HomePage: React.FC = () => {
 
       {/* SECTION 6: NATIONAL ORGANISATION */}
       <section className="bg-white border-b border-[#E5E9EF]">
-        <div className="institutional-container py-14 lg:py-16">
+        <div className="institutional-container py-10 sm:py-14 lg:py-16">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div className="space-y-2 max-w-2xl">
               <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#55A9DC]">
                 {t('National Structure', 'தேசிய கட்டமைப்பு')}
               </p>
-              <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#142D4E]">
+              <h2 className="font-heading section-heading font-extrabold text-[#142D4E]">
                 {t('A National Organisation Across India', 'இந்தியா முழுவதும் பரவிய தேசிய அமைப்பு')}
               </h2>
               <p className="text-sm sm:text-base text-[#657181]">
@@ -475,13 +469,13 @@ export const HomePage: React.FC = () => {
 
       {/* SECTION 7: LATEST NEWS */}
       <section className="bg-[#F5F7FA] border-b border-[#E5E9EF]">
-        <div className="institutional-container py-14 lg:py-16">
+        <div className="institutional-container py-10 sm:py-14 lg:py-16">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div className="space-y-2">
               <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#55A9DC]">
                 {t('News & Announcements', 'செய்திகள் & அறிவிப்புகள்')}
               </p>
-              <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#142D4E]">
+              <h2 className="font-heading section-heading font-extrabold text-[#142D4E]">
                 {t('Latest News & Official Announcements', 'சமீபத்திய செய்திகள் & அதிகாரப்பூர்வ அறிவிப்புகள்')}
               </h2>
             </div>
@@ -512,6 +506,9 @@ export const HomePage: React.FC = () => {
                     <img
                       src="/assets/party-logo.jpg"
                       alt={featuredNews.headline.en}
+                      width={1024}
+                      height={753}
+                      loading="lazy"
                       className="max-h-56 w-auto object-contain"
                     />
                   </div>
@@ -574,13 +571,13 @@ export const HomePage: React.FC = () => {
 
       {/* SECTION 8: OFFICIAL PRESS RELEASES */}
       <section className="bg-white border-b border-[#E5E9EF]">
-        <div className="institutional-container py-14 lg:py-16">
+        <div className="institutional-container py-10 sm:py-14 lg:py-16">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div className="space-y-2">
               <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#55A9DC]">
                 {t('Communications Board', 'தகவல் தொடர்பு வாரியம்')}
               </p>
-              <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#142D4E]">
+              <h2 className="font-heading section-heading font-extrabold text-[#142D4E]">
                 {t('Official Statements & Press Releases', 'அதிகாரப்பூர்வ அறிக்கைகள் & செய்தி வெளியீடுகள்')}
               </h2>
             </div>
@@ -632,13 +629,13 @@ export const HomePage: React.FC = () => {
 
       {/* SECTION 9: EVENTS AND PUBLIC PROGRAMMES */}
       <section className="bg-[#F5F7FA] border-b border-[#E5E9EF]">
-        <div className="institutional-container py-14 lg:py-16">
+        <div className="institutional-container py-10 sm:py-14 lg:py-16">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div className="space-y-2 max-w-2xl">
               <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#55A9DC]">
                 {t('National Programmes & Dialogues', 'தேசியத் திட்டங்கள் & கலந்துரையாடல்கள்')}
               </p>
-              <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#142D4E]">
+              <h2 className="font-heading section-heading font-extrabold text-[#142D4E]">
                 {t('Public Engagement & National Activities', 'பொதுத் தொடர்பு & தேசிய செயல்பாடுகள்')}
               </h2>
             </div>
@@ -683,12 +680,12 @@ export const HomePage: React.FC = () => {
 
       {/* SECTION 10: PARTY LEADERSHIP AND WINGS */}
       <section className="bg-white border-b border-[#E5E9EF]">
-        <div className="institutional-container py-14 lg:py-16">
+        <div className="institutional-container py-10 sm:py-14 lg:py-16">
           <div className="max-w-2xl mb-10 space-y-2">
             <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#55A9DC]">
               {t('Institutional Bodies & Wings', 'நிறுவன அமைப்புகள் & அணிகள்')}
             </p>
-            <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#142D4E]">
+            <h2 className="font-heading section-heading font-extrabold text-[#142D4E]">
               {t('Organisation & National Leadership', 'அமைப்பு மற்றும் தேசியத் தலைமை')}
             </h2>
           </div>
@@ -738,12 +735,12 @@ export const HomePage: React.FC = () => {
 
       {/* SECTION 11: OFFICIAL FLAG AND SYMBOLISM */}
       <section className="bg-[#F5F7FA] border-b border-[#E5E9EF]">
-        <div className="institutional-container py-14 lg:py-16">
+        <div className="institutional-container py-10 sm:py-14 lg:py-16">
           <div className="max-w-2xl mb-10 space-y-2">
             <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#55A9DC]">
               {t('Flag & Emblem Specification', 'கொடி & சின்ன விளக்கம்')}
             </p>
-            <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#142D4E]">
+            <h2 className="font-heading section-heading font-extrabold text-[#142D4E]">
               {t('The Identity of AIMK', 'AIMK-வின் அடையாளம்')}
             </h2>
           </div>
@@ -755,6 +752,7 @@ export const HomePage: React.FC = () => {
                 alt="Official AIMK Flag Specification"
                 width={1024}
                 height={753}
+                loading="lazy"
                 className="w-full h-auto object-contain"
               />
             </div>
@@ -787,13 +785,13 @@ export const HomePage: React.FC = () => {
 
       {/* SECTION 12: PHOTO AND VIDEO GALLERY */}
       <section className="bg-white border-b border-[#E5E9EF]">
-        <div className="institutional-container py-14 lg:py-16">
+        <div className="institutional-container py-10 sm:py-14 lg:py-16">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div className="space-y-2">
               <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#55A9DC]">
                 {t('Media Archive', 'ஊடகத் தொகுப்பு')}
               </p>
-              <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#142D4E]">
+              <h2 className="font-heading section-heading font-extrabold text-[#142D4E]">
                 {t('AIMK in Public Life', 'பொது வாழ்வில் AIMK')}
               </h2>
             </div>
@@ -808,37 +806,8 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* Authentic Official Video */}
-            <div className="border border-[#E5E9EF] bg-[#F5F7FA] rounded-[2px] overflow-hidden flex flex-col">
-              <div className="aspect-[16/10] bg-[#10243D] relative">
-                <video
-                  controls
-                  preload="metadata"
-                  poster="/assets/party-logo.jpg"
-                  className="w-full h-full object-contain"
-                >
-                  <source src="/assets/party-flag-video.mp4" type="video/mp4" />
-                </video>
-              </div>
-              <div className="p-4 bg-white flex-1 space-y-1.5 border-t border-[#E5E9EF]">
-                <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#55A9DC]">
-                  <Play className="h-3.5 w-3.5" />
-                  {t('Official Video', 'அதிகாரப்பூர்வக் காணொளி')}
-                </p>
-                <h3 className="font-heading text-base font-bold text-[#142D4E]">
-                  {t('AIMK Official Flag & Emblem Reveal', 'AIMK அதிகாரப்பூர்வக் கொடி & சின்ன அறிமுகம்')}
-                </h3>
-                <p className="text-xs text-[#657181]">
-                  {t(
-                    'Official animated reveal of the three party bands, India map and Thiruvalluvar crest.',
-                    'மூன்று வண்ணப் பட்டைகள், இந்திய வரைபடம் மற்றும் திருவள்ளுவர் சின்னத்தின் அதிகாரப்பூர்வக் காணொளி.'
-                  )}
-                </p>
-              </div>
-            </div>
-
-            {/* Authentic Official Flag Graphic with Lightbox */}
-            {GALLERY_ITEMS.slice(0, 2).map((item) => (
+            {/* Curated Authentic Identity & Reserved Media Archive Cards (Zero bottom video duplication) */}
+            {GALLERY_ITEMS.slice(0, 3).map((item) => (
               <div
                 key={item.id}
                 className="border border-[#E5E9EF] bg-white rounded-[2px] overflow-hidden flex flex-col"
@@ -858,9 +827,10 @@ export const HomePage: React.FC = () => {
                     <img
                       src={item.src}
                       alt={t(item.title.en, item.title.ta)}
+                      loading="lazy"
                       className="w-full h-full object-contain"
                     />
-                    <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-1 bg-[#142D4E] text-white text-[11px] font-semibold rounded-[2px] opacity-90 group-hover:opacity-100">
+                    <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-1.5 bg-[#142D4E] text-white text-[11px] font-semibold rounded-[2px] opacity-90 group-hover:opacity-100">
                       <Maximize2 className="h-3 w-3" />
                       {t('Inspect', 'பெரிதாக்கு')}
                     </span>
@@ -876,7 +846,7 @@ export const HomePage: React.FC = () => {
                     </p>
                   </div>
                 )}
-                <div className="p-4 space-y-1.5 border-t border-[#E5E9EF]">
+                <div className="p-4 space-y-1.5 border-t border-[#E5E9EF] flex-1">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-[#55A9DC]">
                     {t(item.category, item.categoryTa)}
                   </p>
@@ -901,8 +871,8 @@ export const HomePage: React.FC = () => {
               <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#55A9DC]">
                 {t('Verified Digital Presence', 'சரிபார்க்கப்பட்ட டிஜிட்டல் தளம்')}
               </p>
-              <h2 className="font-heading text-2xl font-extrabold text-[#142D4E]">
-                {t('Stay Connected with AIMK', 'AIMK-வுடன் இணைந்திருங்கள்')}
+              <h2 className="font-heading section-heading font-extrabold text-[#142D4E]">
+                {t('Stay Connected with AIMK', 'AIMK-வுடன் இணைந்திருங்கள்', 'AIMK से जुड़े रहें')}
               </h2>
             </div>
             <Link
@@ -963,35 +933,36 @@ export const HomePage: React.FC = () => {
 
       {/* SECTION 14: JOIN AIMK */}
       <section className="bg-white border-b border-[#E5E9EF]">
-        <div className="institutional-container py-14">
-          <div className="bg-[#142D4E] text-white p-8 sm:p-10 lg:p-12 rounded-[2px] border-t-4 border-[#55A9DC] flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div className="institutional-container py-10 sm:py-14">
+          <div className="bg-[#142D4E] text-white p-6 sm:p-10 lg:p-12 rounded-[2px] border-t-4 border-[#55A9DC] flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8">
             <div className="space-y-3 max-w-2xl">
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#55A9DC]">
-                {t('Citizen Participation', 'குடிமக்கள் பங்கேற்பு')}
+                {t('Citizen Participation', 'குடிமக்கள் பங்கேற்பு', 'नागरिक सहभागिता')}
               </p>
-              <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-white">
-                {t('Be Part of a National Movement', 'தேசிய இயக்கத்தின் அங்கமாகுங்கள்')}
+              <h2 className="font-heading section-heading font-extrabold text-white">
+                {t('Be Part of a National Movement', 'தேசிய இயக்கத்தின் அங்கமாகுங்கள்', 'राष्ट्रीय आंदोलन का हिस्सा बनें')}
               </h2>
               <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
                 {t(
                   'Explore opportunities to connect with Ahilaindiyarmakkatchi and participate in organisational and public-service activities.',
-                  'அகில இந்தியர் மக்கள் கட்சியுடன் இணைந்து அமைப்பு மற்றும் பொதுச் சேவை நடவடிக்கைகளில் பங்கேற்கும் வாய்ப்புகளை அறியுங்கள்.'
+                  'அகில இந்தியர் மக்கள் கட்சியுடன் இணைந்து அமைப்பு மற்றும் பொதுச் சேவை நடவடிக்கைகளில் பங்கேற்கும் வாய்ப்புகளை அறியுங்கள்.',
+                  'अखिल इन्दियर मक्कल कच्ची से जुड़ने तथा संगठनात्मक एवं जनसेवा गतिविधियों में भाग लेने के अवसरों के बारे में जानें।'
                 )}
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 shrink-0">
               <Link
                 to="/join"
-                className="px-5 py-3 bg-[#55A9DC] text-[#10243D] text-xs sm:text-sm font-bold uppercase tracking-wider rounded-[2px] hover:bg-white transition-colors"
+                className="inline-flex items-center justify-center min-h-[48px] px-5 py-3 bg-[#55A9DC] text-[#10243D] text-xs sm:text-sm font-bold uppercase tracking-wider rounded-[2px] hover:bg-white transition-colors"
               >
-                {t('Learn About Membership', 'உறுப்பினர் தகவல்கள்')}
+                {t('Learn About Membership', 'உறுப்பினர் தகவல்கள்', 'सदस्यता जानकारी')}
               </Link>
               <Link
                 to="/contact"
-                className="px-5 py-3 border border-white/40 text-white text-xs sm:text-sm font-bold uppercase tracking-wider rounded-[2px] hover:bg-white/10 transition-colors"
+                className="inline-flex items-center justify-center min-h-[48px] px-5 py-3 border border-white/40 text-white text-xs sm:text-sm font-bold uppercase tracking-wider rounded-[2px] hover:bg-white/10 transition-colors"
               >
-                {t('Contact the Secretariat', 'செயலகத்தைத் தொடர்பு கொள்க')}
+                {t('Contact the Secretariat', 'செயலகத்தைத் தொடர்பு கொள்க', 'सचिवालय से संपर्क करें')}
               </Link>
             </div>
           </div>
@@ -1006,8 +977,8 @@ export const HomePage: React.FC = () => {
               <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#55A9DC]">
                 {t('Official Correspondence', 'அதிகாரப்பூர்வத் தொடர்பு')}
               </p>
-              <h2 className="font-heading text-2xl font-extrabold text-[#142D4E]">
-                {t('Contact the National Secretariat', 'தேசிய செயலகத்தைத் தொடர்பு கொள்க')}
+              <h2 className="font-heading section-heading font-extrabold text-[#142D4E]">
+                {t('Contact the National Secretariat', 'தேசிய செயலகத்தைத் தொடர்பு கொள்க', 'राष्ट्रीय सचिवालय से संपर्क करें')}
               </h2>
               <p className="text-sm text-[#657181]">
                 {t(

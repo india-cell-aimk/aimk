@@ -405,8 +405,21 @@ function initContactAndCopy() {
   });
 }
 
+function initOrganogramAccordions() {
+  const triggers = [...document.querySelectorAll('[data-org-toggle]')];
+  if (!triggers.length) return;
+  triggers.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (window.matchMedia('(min-width: 768px)').matches) return;
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+    });
+  });
+}
+
 export function initInteractions() {
   initHeroVideo();
+  initOrganogramAccordions();
   initZoneMap();
   initCommitteesFilter();
   initNewsFilterAndReader();

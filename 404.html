@@ -38,7 +38,8 @@
     <div class="top-strip">
       <div class="container top-strip__inner">
         <div class="top-strip__identity">
-          <strong data-ta="அகில இந்தியர் மக்கள் கட்சி" data-hi="अखिल इन्दियर मक्कल कच्ची">Ahilaindiyarmakkalkatchi (AIMK)</strong>
+          <strong class="top-strip__abbr" data-ta="AIMK போர்டல்" data-hi="AIMK पोर्टल">AIMK &bull; National Portal</strong>
+          <strong class="top-strip__full" data-ta="அகில இந்தியர் மக்கள் கட்சி" data-hi="अखिल इन्दियर मक्कल कच्ची">Ahilaindiyarmakkalkatchi (AIMK)</strong>
           <span class="top-strip__sep" aria-hidden="true">|</span>
           <span class="top-strip__scope" lang="ta">அகில இந்தியர் மக்கள் கட்சி</span>
           <span class="top-strip__sep" aria-hidden="true">|</span>
@@ -170,103 +171,120 @@
 
       <div class="mobile-controls">
         <a href="/join" class="mobile-join-pill" data-ta="இணையுங்கள்" data-hi="जुड़ें">JOIN AIMK</a>
-        <button type="button" id="mobile-menu-toggle" class="hamburger-btn" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
-          <svg data-icon-open viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
-          <svg data-icon-close class="is-hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <button type="button" id="mobile-menu-toggle" class="hamburger-btn" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
           <span class="hamburger-btn__label" data-ta="பட்டியல்" data-hi="मेनू">Menu</span>
         </button>
       </div>
     </div>
+  </header>
 
-    <div id="mobile-nav-drawer" class="mobile-drawer">
-      <nav class="container mobile-drawer__inner" aria-label="Mobile Navigation">
-        <a href="/" class="mobile-nav-link" data-ta="முகப்பு" data-hi="मुख्य पृष्ठ">HOME</a>
-
-        <div class="mobile-group">
-          <button type="button" class="mobile-group__trigger" aria-expanded="false">
-            <span data-ta="கட்சி" data-hi="पार्टी">THE PARTY</span>
-            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  <!-- Native Swipe-Capable Full-Height Mobile Navigation Drawer -->
+  <dialog id="mobile-nav-drawer" class="mobile-dialog-drawer" aria-label="Primary Mobile Navigation">
+    <div class="drawer-scroller">
+      <nav class="drawer-sheet" aria-label="Mobile Navigation">
+        <div class="drawer-head">
+          <div class="drawer-brand">
+            <img src="/assets/images/aimk-official-flag-480.jpg" alt="AIMK Official Emblem" width="480" height="353" />
+            <div>
+              <span class="drawer-brand__ta" lang="ta">அகில இந்தியர் மக்கள் கட்சி</span>
+              <span class="drawer-brand__sub">AIMK &bull; CENTRAL HQ</span>
+            </div>
+          </div>
+          <button type="button" id="mobile-menu-close" class="drawer-close-btn" aria-label="Close navigation menu" autofocus>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
-          <ul class="mobile-group__list">
-            <li><a href="/about" class="mobile-group__link">About AIMK</a></li>
-            <li><a href="/about#charter" class="mobile-group__link">Party Principles</a></li>
-            <li><a href="/vision" class="mobile-group__link">Vision &amp; Mission</a></li>
-            <li><a href="/about#history" class="mobile-group__link">Party History</a></li>
-            <li><a href="/leadership" class="mobile-group__link">Party Leadership</a></li>
-          </ul>
         </div>
 
-        <div class="mobile-group">
-          <button type="button" class="mobile-group__trigger" aria-expanded="false">
-            <span data-ta="அமைப்பு" data-hi="संगठन">ORGANISATION</span>
-            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <ul class="mobile-group__list">
-            <li><a href="/organisation" class="mobile-group__link">Organisational Structure</a></li>
-            <li><a href="/leadership#executive" class="mobile-group__link">National Executive</a></li>
-            <li><a href="/leadership#bodies" class="mobile-group__link">Central Secretariat</a></li>
-            <li><a href="/committees#states" class="mobile-group__link">State Committees</a></li>
-            <li><a href="/committees#districts" class="mobile-group__link">District Committees</a></li>
-            <li><a href="/committees#constituencies" class="mobile-group__link">Constituency Committees</a></li>
-            <li><a href="/leadership#wings" class="mobile-group__link">Party Wings</a></li>
-          </ul>
+        <div class="drawer-nav-body">
+          <a href="/" class="mobile-nav-link" data-ta="முகப்பு" data-hi="मुख्य पृष्ठ">HOME</a>
+
+          <div class="mobile-group">
+            <button type="button" class="mobile-group__trigger" aria-expanded="false">
+              <span data-ta="கட்சி" data-hi="पार्टी">THE PARTY</span>
+              <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <ul class="mobile-group__list">
+              <li><a href="/about" class="mobile-group__link">About AIMK</a></li>
+              <li><a href="/about#charter" class="mobile-group__link">Party Principles</a></li>
+              <li><a href="/vision" class="mobile-group__link">Vision &amp; Mission</a></li>
+              <li><a href="/about#history" class="mobile-group__link">Party History</a></li>
+              <li><a href="/leadership" class="mobile-group__link">Party Leadership</a></li>
+            </ul>
+          </div>
+
+          <div class="mobile-group">
+            <button type="button" class="mobile-group__trigger" aria-expanded="false">
+              <span data-ta="அமைப்பு" data-hi="संगठन">ORGANISATION</span>
+              <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <ul class="mobile-group__list">
+              <li><a href="/organisation" class="mobile-group__link">Organisational Structure</a></li>
+              <li><a href="/leadership#executive" class="mobile-group__link">National Executive</a></li>
+              <li><a href="/leadership#bodies" class="mobile-group__link">Central Secretariat</a></li>
+              <li><a href="/committees#states" class="mobile-group__link">State Committees</a></li>
+              <li><a href="/committees#districts" class="mobile-group__link">District Committees</a></li>
+              <li><a href="/committees#constituencies" class="mobile-group__link">Constituency Committees</a></li>
+              <li><a href="/leadership#wings" class="mobile-group__link">Party Wings</a></li>
+            </ul>
+          </div>
+
+          <div class="mobile-group">
+            <button type="button" class="mobile-group__trigger" aria-expanded="false">
+              <span data-ta="அரசியல் செய்திகள்" data-hi="राजनीतिक समाचार">POLITICAL UPDATES</span>
+              <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <ul class="mobile-group__list">
+              <li><a href="/news" class="mobile-group__link">Latest News</a></li>
+              <li><a href="/news?category=Official%20Announcements" class="mobile-group__link">Official Announcements</a></li>
+              <li><a href="/press-releases" class="mobile-group__link">Press Releases</a></li>
+              <li><a href="/press-releases#statements" class="mobile-group__link">Statements</a></li>
+              <li><a href="/events" class="mobile-group__link">Events &amp; Conferences</a></li>
+            </ul>
+          </div>
+
+          <div class="mobile-group">
+            <button type="button" class="mobile-group__trigger" aria-expanded="false">
+              <span data-ta="கொள்கைகள்" data-hi="नीतियाँ">POLICIES</span>
+              <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <ul class="mobile-group__list">
+              <li><a href="/policies" class="mobile-group__link">National Policy Agenda</a></li>
+              <li><a href="/policies#education" class="mobile-group__link">Education</a></li>
+              <li><a href="/policies#healthcare" class="mobile-group__link">Healthcare</a></li>
+              <li><a href="/policies#agriculture" class="mobile-group__link">Agriculture</a></li>
+              <li><a href="/policies#employment" class="mobile-group__link">Employment</a></li>
+              <li><a href="/policies#governance" class="mobile-group__link">Governance</a></li>
+              <li><a href="/policies#social-justice" class="mobile-group__link">Social Justice</a></li>
+            </ul>
+          </div>
+
+          <div class="mobile-group">
+            <button type="button" class="mobile-group__trigger" aria-expanded="false">
+              <span data-ta="ஊடகம்" data-hi="मीडिया">MEDIA</span>
+              <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <ul class="mobile-group__list">
+              <li><a href="/press-releases" class="mobile-group__link">Press &amp; Media</a></li>
+              <li><a href="/gallery" class="mobile-group__link">Photo Gallery</a></li>
+              <li><a href="/videos" class="mobile-group__link">Video Gallery</a></li>
+              <li><a href="/press-releases#documents" class="mobile-group__link">Official Publications</a></li>
+            </ul>
+          </div>
+
+          <a href="/contact" class="mobile-nav-link" data-ta="தொடர்பு" data-hi="संपर्क">CONTACT</a>
         </div>
 
-        <div class="mobile-group">
-          <button type="button" class="mobile-group__trigger" aria-expanded="false">
-            <span data-ta="அரசியல் செய்திகள்" data-hi="राजनीतिक समाचार">POLITICAL UPDATES</span>
-            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <ul class="mobile-group__list">
-            <li><a href="/news" class="mobile-group__link">Latest News</a></li>
-            <li><a href="/news?category=Official%20Announcements" class="mobile-group__link">Official Announcements</a></li>
-            <li><a href="/press-releases" class="mobile-group__link">Press Releases</a></li>
-            <li><a href="/press-releases#statements" class="mobile-group__link">Statements</a></li>
-            <li><a href="/events" class="mobile-group__link">Events &amp; Conferences</a></li>
-          </ul>
-        </div>
-
-        <div class="mobile-group">
-          <button type="button" class="mobile-group__trigger" aria-expanded="false">
-            <span data-ta="கொள்கைகள்" data-hi="नीतियाँ">POLICIES</span>
-            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <ul class="mobile-group__list">
-            <li><a href="/policies" class="mobile-group__link">National Policy Agenda</a></li>
-            <li><a href="/policies#education" class="mobile-group__link">Education</a></li>
-            <li><a href="/policies#healthcare" class="mobile-group__link">Healthcare</a></li>
-            <li><a href="/policies#agriculture" class="mobile-group__link">Agriculture</a></li>
-            <li><a href="/policies#employment" class="mobile-group__link">Employment</a></li>
-            <li><a href="/policies#governance" class="mobile-group__link">Governance</a></li>
-            <li><a href="/policies#social-justice" class="mobile-group__link">Social Justice</a></li>
-          </ul>
-        </div>
-
-        <div class="mobile-group">
-          <button type="button" class="mobile-group__trigger" aria-expanded="false">
-            <span data-ta="ஊடகம்" data-hi="मीडिया">MEDIA</span>
-            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <ul class="mobile-group__list">
-            <li><a href="/press-releases" class="mobile-group__link">Press &amp; Media</a></li>
-            <li><a href="/gallery" class="mobile-group__link">Photo Gallery</a></li>
-            <li><a href="/videos" class="mobile-group__link">Video Gallery</a></li>
-            <li><a href="/press-releases#documents" class="mobile-group__link">Official Publications</a></li>
-          </ul>
-        </div>
-
-        <a href="/contact" class="mobile-nav-link" data-ta="தொடர்பு" data-hi="संपर्क">CONTACT</a>
-
-        <div class="mobile-drawer__cta">
-          <a href="/join" class="btn btn--primary" data-ta="AIMK-வில் இணையுங்கள்" data-hi="AIMK से जुड़ें">JOIN AIMK — MEMBERSHIP INFO</a>
+        <div class="drawer-footer">
+          <a href="/join" class="btn btn--primary" style="width:100%;background:var(--charcoal)" data-ta="AIMK-வில் இணையுங்கள்" data-hi="AIMK से जुड़ें">JOIN AIMK — MEMBERSHIP INFO</a>
           <div class="mobile-drawer__quick">
             <a href="/channels">Official Channels</a>
-            <a href="/contact">Central Secretariat</a>
+            <a href="mailto:secretariat@ahilaindiyarmakkalkatchi.org">Secretariat Email</a>
           </div>
         </div>
       </nav>
     </div>
-  </header>
+  </dialog>
 
   <main id="main-content">
     

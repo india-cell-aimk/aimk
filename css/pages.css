@@ -6,7 +6,7 @@
 .hero-section {
   background: var(--white);
   border-bottom: 1px solid var(--border);
-  padding-block: clamp(1.75rem, 4.5vw, 3.5rem);
+  padding-block: clamp(1.25rem, 4vw, 3.25rem);
 }
 
 .hero-section--photo {
@@ -21,28 +21,32 @@
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.25rem;
+  gap: 0.95rem;
   align-items: center;
 }
 
 .hero-copy {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.65rem;
 }
 
 .hero-leader-bar {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.45rem 0.7rem;
-  padding: 0.55rem 0.85rem;
+  gap: 0.35rem 0.65rem;
+  padding: 0.45rem 0.75rem;
   background: var(--white);
   border: 1px solid var(--border);
   border-left: 3px solid var(--charcoal);
   border-radius: var(--radius);
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--text-body);
+}
+
+.hero-leader-bar__sep {
+  display: none;
 }
 
 .hero-stage {
@@ -62,15 +66,15 @@
 }
 
 .hero-stage-caption {
-  padding: 0.6rem 0.95rem;
+  padding: 0.52rem 0.85rem;
   background: var(--charcoal);
   color: #f1f5f9;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.5rem;
   border-top: 2px solid var(--sky);
 }
 
@@ -133,16 +137,15 @@
 .principles-strip {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.75rem;
+  border-top: 1px solid var(--border);
   margin-top: 0.25rem;
 }
 
 .principle-item {
-  background: #ffffff;
-  border: 1px solid var(--border);
+  background: transparent;
+  border-bottom: 1px solid var(--border);
   border-left: 3px solid var(--charcoal);
-  padding: 0.85rem 1rem;
-  border-radius: var(--radius);
+  padding: 0.85rem 0 0.85rem 0.95rem;
 }
 
 .principle-item--sky {
@@ -258,6 +261,38 @@
   font-size: clamp(15px, 0.45vw + 14.5px, 17px);
   line-height: 1.72;
   color: var(--text-body);
+}
+
+/* SECTION 3B: EDITORIAL VISION & MISSION TYPOGRAPHIC BAND */
+.vision-editorial-band {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 2px solid var(--charcoal);
+  border-bottom: 1px solid var(--border);
+}
+
+.vision-editorial-col {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.vision-editorial-col:last-child {
+  border-bottom: 0;
+}
+
+.vision-editorial-quote {
+  border-left: 3px solid var(--sky);
+  padding-left: 1rem;
+  font-size: clamp(16px, 0.5vw + 14.8px, 18.5px);
+  line-height: 1.7;
+  color: var(--charcoal);
+}
+
+.vision-editorial-quote--red {
+  border-left-color: var(--red);
 }
 
 /* SECTION 5: NATIONAL POLICIES (Photo-Led Editorial Grid + Consistent SVG Icons) */
@@ -626,12 +661,48 @@
 }
 
 .organogram-tier {
-  padding: 1rem 1.15rem;
+  padding: 0.9rem 1.05rem;
   border-bottom: 1px solid var(--border);
 }
 
 .organogram-tier:last-child {
   border-bottom: 0;
+}
+
+.organogram-tier__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.organogram-tier__chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.organogram-tier__trigger[aria-expanded="true"] .organogram-tier__chevron {
+  transform: rotate(180deg);
+}
+
+.organogram-tier__desc {
+  display: none;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 0.4rem;
+}
+
+.organogram-tier__trigger[aria-expanded="true"] + .organogram-tier__desc {
+  display: block;
 }
 
 /* SECTION 8: MANIFESTO DOSSIER (Political Policy Ledger — Zero Repetitive Cards) */
@@ -674,26 +745,30 @@
   display: grid;
   grid-template-columns: 1fr;
   border-left: 2px solid var(--charcoal);
-  padding-left: 1.25rem;
-  gap: 1.35rem;
+  padding-left: 1.15rem;
+  gap: 1rem;
 }
 
 .timeline-node {
   position: relative;
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.1rem 1.15rem;
+  background: transparent;
+  border-bottom: 1px solid var(--border);
+  padding: 0.2rem 0 1.05rem;
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
 }
 
+.timeline-node:last-child {
+  border-bottom: 0;
+  padding-bottom: 0.2rem;
+}
+
 .timeline-node::before {
   content: "";
   position: absolute;
-  left: -1.68rem;
-  top: 1.25rem;
+  left: -1.58rem;
+  top: 0.35rem;
   width: 10px;
   height: 10px;
   border-radius: 99px;
@@ -713,24 +788,42 @@
 .wing-directory {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem;
+  gap: 0;
+  border-top: 1px solid var(--border);
 }
 
 .wing-entry {
-  background: var(--bg-light);
-  border: 1px solid var(--border);
+  background: transparent;
+  border-bottom: 1px solid var(--border);
   border-left: 4px solid var(--charcoal);
-  border-radius: var(--radius);
-  padding: 1.25rem;
+  padding: 1rem 0 1rem 1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.5rem;
 }
 
-.wing-entry--sky { border-left-color: var(--sky); }
-.wing-entry--red { border-left-color: var(--red); }
-.wing-entry--charcoal { border-left-color: var(--charcoal); }
-.wing-entry--navy { border-left-color: var(--navy); }
+.wing-entry--sky {
+  border-left-color: var(--sky);
+}
+
+.wing-entry--red {
+  border-left-color: var(--red);
+}
+
+.wing-entry--charcoal {
+  border-left-color: var(--charcoal);
+}
+
+.wing-entry--navy {
+  border-left-color: var(--navy);
+}
+
+.media-strip-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
 
 /* SECTION 11: EVENTS & OFFICIAL DOCUMENTS SPLIT */
 .events-docs-split {
@@ -1166,19 +1259,22 @@
 .channel-handle {
   display: inline-block;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--navy);
   background: var(--bg-light);
   border: 1px solid var(--border);
   padding: 0.2rem 0.55rem;
   border-radius: var(--radius);
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .channel-card__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.45rem 0.65rem;
 }
 
 .channel-icon-box {

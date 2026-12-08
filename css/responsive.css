@@ -6,6 +6,25 @@
   .gallery-subgrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .media-strip-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 360px) and (max-width: 559px) {
+  .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .hero-actions .btn {
+    padding: 0.65rem 0.6rem;
+    font-size: 12.5px;
+    min-height: 44px;
+    text-align: center;
+  }
 }
 
 @media (min-width: 400px) {
@@ -29,6 +48,10 @@
 
   .brand-lockup__badge img {
     height: 40px;
+  }
+
+  .hero-leader-bar__sep {
+    display: inline;
   }
 }
 
@@ -56,6 +79,11 @@
 
 @media (min-width: 640px) {
 
+  .top-strip__abbr {
+    display: none;
+  }
+
+  .top-strip__full,
   .top-strip__scope,
   .top-strip__link,
   .top-strip__sep {
@@ -65,7 +93,22 @@
   .policy-card-grid,
   .wing-directory {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    border-top: 0;
   }
+
+  .wing-entry {
+    background: var(--bg-light);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--charcoal);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+  }
+
+  .wing-entry--sky { border-left-color: var(--sky); }
+  .wing-entry--red { border-left-color: var(--red); }
+  .wing-entry--charcoal { border-left-color: var(--charcoal); }
+  .wing-entry--navy { border-left-color: var(--navy); }
 
   .organogram-sub {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -101,8 +144,36 @@
     justify-content: space-between;
   }
 
-  .vision-panel {
+  .vision-panel,
+  .vision-editorial-band {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vision-editorial-col {
+    padding: 1.75rem 2rem;
+    border-bottom: 0;
+    border-right: 1px solid var(--border);
+  }
+
+  .vision-editorial-col:first-child {
+    padding-left: 0;
+  }
+
+  .vision-editorial-col:last-child {
+    border-right: 0;
+    padding-right: 0;
+  }
+
+  .organogram-tier__chevron {
+    display: none;
+  }
+
+  .organogram-tier__trigger {
+    cursor: default;
+  }
+
+  .organogram-tier__desc {
+    display: block !important;
   }
 
   .vision-col--first {
@@ -284,6 +355,18 @@
     gap: 1rem;
   }
 
+  .timeline-node {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.15rem;
+  }
+
+  .timeline-node:last-child {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1.1rem;
+  }
+
   .timeline-node::before {
     left: 1.15rem;
     top: -1.87rem;
@@ -365,7 +448,7 @@
   }
 
   .mobile-controls,
-  .mobile-drawer {
+  .mobile-dialog-drawer {
     display: none !important;
   }
 }

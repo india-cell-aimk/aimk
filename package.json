@@ -1,0 +1,32 @@
+{
+  "name": "aimk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Official All-India National Political Party Portal for Ahilaindiyarmakkalkatchi (AIMK) / அகில இந்தியர் மக்கள் கட்சி, led by PMK Senthilkumar.",
+  "scripts": {
+    "dev": "vite --port 3210",
+    "build": "tsc --noEmit && vite build && node scripts/prerender-meta.mjs",
+    "preview": "vite preview --port 3210",
+    "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/india-cell-aimk/aimk.git"
+  },
+  "dependencies": {
+    "lucide-react": "^1.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.0",
+    "vite": "^7.0.0"
+  }
+}

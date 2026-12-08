@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f7fa;
+  --navy: #142d4e;
+  --navy-deep: #10243d;
+  --sky: #55a9dc;
+  --red: #c83943;
+  --black: #191919;
+  --text-primary: #202b38;
+  --text-secondary: #657181;
+  --border: #e5e9ef;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: "Inter", "Noto Sans Tamil", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-heading {
+    font-family: "Manrope", "Noto Sans Tamil", "Inter", sans-serif;
+    letter-spacing: -0.015em;
+  }
+
+  [lang="ta"] {
+    font-family: "Noto Sans Tamil", "Inter", sans-serif;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--sky);
+    outline-offset: 2px;
+  }
+}
+
+.institutional-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 2.25rem);
+  min-inline-size: 0;
+}
+
+.editorial-rule {
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--sky) 0%,
+    var(--sky) 33.33%,
+    var(--black) 33.33%,
+    var(--black) 66.66%,
+    var(--red) 66.66%,
+    var(--red) 100%
+  );
+}
+
+.section-reveal {
+  animation: subtleFadeUp 0.35s ease-out both;
+}
+
+@keyframes subtleFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.brand-word-safe {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}

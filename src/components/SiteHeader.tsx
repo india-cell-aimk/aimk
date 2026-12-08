@@ -1,0 +1,399 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { ChevronDown, Menu, X } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
+import { BilingualText, PARTY_IDENTITY } from '../data/partyData';
+
+interface NavSubItem {
+  label: BilingualText;
+  to: string;
+}
+
+interface NavGroup {
+  id: string;
+  label: BilingualText;
+  to?: string;
+  children?: NavSubItem[];
+}
+
+const NAV_GROUPS: NavGroup[] = [
+  {
+    id: 'home',
+    label: { en: 'HOME', ta: 'முகப்பு' },
+    to: '/',
+  },
+  {
+    id: 'party',
+    label: { en: 'PARTY', ta: 'கட்சி' },
+    children: [
+      { label: { en: 'About AIMK', ta: 'கட்சியைப் பற்றி' }, to: '/about' },
+      { label: { en: 'Party History', ta: 'கட்சி வரலாறு' }, to: '/about#history' },
+      { label: { en: 'Flag & Emblem', ta: 'கொடி & சின்னம்' }, to: '/about#flag-emblem' },
+      { label: { en: 'Vision & Mission', ta: 'நோக்கம் & இலக்கு' }, to: '/vision' },
+      { label: { en: 'Party Constitution / Charter', ta: 'கட்சி சாசனம்' }, to: '/about#charter' },
+    ],
+  },
+  {
+    id: 'leadership',
+    label: { en: 'LEADERSHIP', ta: 'தலைமை' },
+    children: [
+      { label: { en: 'National President', ta: 'தேசியத் தலைவர்' }, to: '/leadership#president' },
+      { label: { en: 'National Executive', ta: 'தேசிய செயற்குழு' }, to: '/leadership#executive' },
+      { label: { en: 'National Committees', ta: 'தேசியக் குழுக்கள்' }, to: '/leadership#bodies' },
+      { label: { en: 'National Wings', ta: 'தேசிய அணிகள்' }, to: '/leadership#wings' },
+    ],
+  },
+  {
+    id: 'organisation',
+    label: { en: 'ORGANISATION', ta: 'அமைப்பு' },
+    children: [
+      { label: { en: 'National Structure', ta: 'தேசிய கட்டமைப்பு' }, to: '/organisation' },
+      { label: { en: 'State Committees', ta: 'மாநிலக் குழுக்கள்' }, to: '/committees#states' },
+      { label: { en: 'District Committees', ta: 'மாவட்டக் குழுக்கள்' }, to: '/committees#districts' },
+      { label: { en: 'Constituency Committees', ta: 'தொகுதி குழுக்கள்' }, to: '/committees#constituencies' },
+      { label: { en: 'Organisational Directory', ta: 'அமைப்புப் பதிவேடு' }, to: '/committees' },
+    ],
+  },
+  {
+    id: 'policies',
+    label: { en: 'POLICIES', ta: 'கொள்கைகள்' },
+    children: [
+      { label: { en: 'Education', ta: 'கல்வி' }, to: '/policies#education' },
+      { label: { en: 'Healthcare', ta: 'சுகாதாரம்' }, to: '/policies#healthcare' },
+      { label: { en: 'Agriculture', ta: 'வேளாண்மை' }, to: '/policies#agriculture' },
+      { label: { en: 'Employment & MSMEs', ta: 'வேலைவாய்ப்பு & MSME' }, to: '/policies#employment' },
+      { label: { en: 'Governance', ta: 'நல்லாட்சி' }, to: '/policies#governance' },
+      { label: { en: 'Women & Social Justice', ta: 'மகளிர் & சமூக நீதி' }, to: '/policies#social-justice' },
+    ],
+  },
+  {
+    id: 'news',
+    label: { en: 'NEWS & UPDATES', ta: 'செய்திகள்' },
+    children: [
+      { label: { en: 'Latest News', ta: 'சமீபத்திய செய்திகள்' }, to: '/news' },
+      {
+        label: { en: 'Official Announcements', ta: 'அதிகாரப்பூர்வ அறிவிப்புகள்' },
+        to: '/news?category=Official%20Announcements',
+      },
+      { label: { en: 'Press Releases', ta: 'செய்தி அறிக்கைகள்' }, to: '/press-releases' },
+      { label: { en: 'Party Statements', ta: 'கட்சி அறிக்கைகள்' }, to: '/press-releases#statements' },
+    ],
+  },
+  {
+    id: 'media',
+    label: { en: 'MEDIA', ta: 'ஊடகம்' },
+    children: [
+      { label: { en: 'Photo Gallery', ta: 'புகைப்படத் தொகுப்பு' }, to: '/gallery' },
+      { label: { en: 'Video Gallery', ta: 'காணொளித் தொகுப்பு' }, to: '/videos' },
+      { label: { en: 'Official Social Channels', ta: 'அதிகாரப்பூர்வ சமூகத் தளங்கள்' }, to: '/channels' },
+    ],
+  },
+  {
+    id: 'contact',
+    label: { en: 'CONTACT', ta: 'தொடர்பு' },
+    to: '/contact',
+  },
+];
+
+export const SiteHeader: React.FC = () => {
+  const { lang, setLang, t } = useLanguage();
+  const location = useLocation();
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileAccordion, setMobileAccordion] = useState<string | null>(null);
+  const navRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    setOpenDropdown(null);
+    setMobileOpen(false);
+  }, [location.pathname, location.hash, location.search]);
+
+  useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setOpenDropdown(null);
+      }
+    };
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpenDropdown(null);
+        setMobileOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, []);
+
+  const isGroupActive = (group: NavGroup): boolean => {
+    if (group.to === '/') return location.pathname === '/';
+    if (group.to) return location.pathname === group.to.split('#')[0];
+    if (group.children) {
+      return group.children.some((child) => location.pathname === child.to.split('#')[0].split('?')[0]);
+    }
+    return false;
+  };
+
+  return (
+    <header className="sticky top-0 z-40 w-full bg-white shadow-[0_1px_0_0_#E5E9EF]">
+      {/* Top Information Strip */}
+      <div className="bg-[#10243D] text-white text-[11px] sm:text-xs border-b border-white/10">
+        <div className="institutional-container flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-1.5">
+          <div className="flex items-center gap-2 text-slate-200 tracking-wide">
+            <span className="font-medium text-white">
+              {t('Official Website', 'அதிகாரப்பூர்வ இணையதளம்')}
+            </span>
+            <span aria-hidden="true" className="text-slate-400">|</span>
+            <span>
+              {t('All-India National Political Party', 'அகில இந்திய தேசிய அரசியல் கட்சி')}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3 text-slate-200">
+            <div className="flex items-center gap-1" role="group" aria-label={t('Language Selection', 'மொழி தேர்வு')}>
+              <button
+                type="button"
+                onClick={() => setLang('ta')}
+                aria-pressed={lang === 'ta'}
+                className={`px-1.5 py-0.5 rounded-sm transition-colors cursor-pointer ${
+                  lang === 'ta'
+                    ? 'bg-[#55A9DC] text-[#10243D] font-semibold'
+                    : 'text-slate-200 hover:text-white'
+                }`}
+              >
+                <span lang="ta">தமிழ்</span>
+              </button>
+              <span aria-hidden="true" className="text-slate-500">/</span>
+              <button
+                type="button"
+                onClick={() => setLang('en')}
+                aria-pressed={lang === 'en'}
+                className={`px-1.5 py-0.5 rounded-sm transition-colors cursor-pointer ${
+                  lang === 'en'
+                    ? 'bg-[#55A9DC] text-[#10243D] font-semibold'
+                    : 'text-slate-200 hover:text-white'
+                }`}
+              >
+                English
+              </button>
+            </div>
+            <span aria-hidden="true" className="text-slate-500 hidden sm:inline">|</span>
+            <Link to="/channels" className="hover:text-white transition-colors hidden sm:inline">
+              {t('Official Channels', 'அதிகாரப்பூர்வ தளங்கள்')}
+            </Link>
+            <span aria-hidden="true" className="text-slate-500 hidden sm:inline">|</span>
+            <Link to="/contact" className="hover:text-white transition-colors hidden sm:inline">
+              {t('Contact', 'தொடர்பு')}
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Restrained AIMK Three-Band Accent Rule */}
+      <div className="editorial-rule" aria-hidden="true" />
+
+      {/* Main Institutional Header */}
+      <div ref={navRef} className="bg-white">
+        <div className="institutional-container flex items-center justify-between gap-3 py-2.5 lg:py-3">
+          {/* Official Emblem + Bilingual Masthead */}
+          <Link
+            to="/"
+            className="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink group"
+            aria-label="Ahilaindiyarmakkalkatchi (AIMK) Home"
+          >
+            <div className="shrink-0 rounded-[2px] border border-[#E5E9EF] bg-white p-0.5 shadow-xs">
+              <img
+                src="/assets/party-logo.jpg"
+                alt="Ahilaindiyarmakkalkatchi Official Flag and Emblem"
+                width={52}
+                height={38}
+                className="block h-9 w-auto sm:h-10 object-contain"
+              />
+            </div>
+            <div className="min-w-0 leading-tight">
+              <p lang="ta" className="text-[12px] sm:text-[13px] font-bold text-[#142D4E] truncate">
+                {PARTY_IDENTITY.tamilName}
+              </p>
+              <p className="font-heading text-[12px] sm:text-[14px] font-extrabold tracking-tight text-[#191919] brand-word-safe">
+                AHILAINDIYARMAKKALKATCHI
+              </p>
+              <p className="text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.08em] text-[#657181]">
+                {t('Official National Portal', 'அதிகாரப்பூர்வ தேசியத் தளம்')}
+              </p>
+            </div>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <nav className="hidden xl:flex items-center gap-0.5" aria-label="Primary Navigation">
+            {NAV_GROUPS.map((group) => {
+              const active = isGroupActive(group);
+              if (!group.children && group.to) {
+                return (
+                  <Link
+                    key={group.id}
+                    to={group.to}
+                    className={`px-2.5 py-2 text-[12px] font-semibold tracking-wide transition-colors rounded-[2px] whitespace-nowrap ${
+                      active
+                        ? 'text-[#142D4E] bg-[#F5F7FA] underline decoration-[#55A9DC] decoration-2 underline-offset-4'
+                        : 'text-[#202B38] hover:text-[#142D4E] hover:bg-[#F5F7FA]'
+                    }`}
+                  >
+                    {t(group.label.en, group.label.ta)}
+                  </Link>
+                );
+              }
+
+              const isOpen = openDropdown === group.id;
+              return (
+                <div
+                  key={group.id}
+                  className="relative"
+                  onMouseEnter={() => setOpenDropdown(group.id)}
+                  onMouseLeave={() => setOpenDropdown((cur) => (cur === group.id ? null : cur))}
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenDropdown((cur) => (cur === group.id ? null : group.id))}
+                    className={`inline-flex items-center gap-1 px-2.5 py-2 text-[12px] font-semibold tracking-wide transition-colors rounded-[2px] whitespace-nowrap cursor-pointer ${
+                      active || isOpen
+                        ? 'text-[#142D4E] bg-[#F5F7FA]'
+                        : 'text-[#202B38] hover:text-[#142D4E] hover:bg-[#F5F7FA]'
+                    }`}
+                  >
+                    <span>{t(group.label.en, group.label.ta)}</span>
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 text-[#657181] transition-transform duration-150 ${
+                        isOpen ? 'rotate-180 text-[#142D4E]' : ''
+                      }`}
+                    />
+                  </button>
+
+                  {isOpen && group.children && (
+                    <div className="absolute left-0 top-full pt-1 w-60 z-50">
+                      <ul className="bg-white border border-[#E5E9EF] shadow-lg rounded-[2px] py-1.5">
+                        {group.children.map((item) => (
+                          <li key={item.to}>
+                            <Link
+                              to={item.to}
+                              onClick={() => setOpenDropdown(null)}
+                              className="block px-4 py-2 text-[13px] font-medium text-[#202B38] hover:bg-[#F5F7FA] hover:text-[#142D4E] border-l-2 border-transparent hover:border-[#55A9DC] transition-colors"
+                            >
+                              {t(item.label.en, item.label.ta)}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+
+            <Link
+              to="/join"
+              className="ml-2 inline-flex items-center justify-center px-3.5 py-2 text-[12px] font-bold tracking-wider uppercase rounded-[2px] bg-[#142D4E] text-white hover:bg-[#C83943] transition-colors whitespace-nowrap"
+            >
+              {t('JOIN AIMK', 'இணையுங்கள்')}
+            </Link>
+          </nav>
+
+          {/* Tablet/Mobile Toggle */}
+          <div className="flex items-center gap-2 xl:hidden shrink-0">
+            <Link
+              to="/join"
+              className="hidden sm:inline-flex items-center px-3 py-2 text-[11px] font-bold uppercase tracking-wider rounded-[2px] bg-[#142D4E] text-white hover:bg-[#10243D] transition-colors"
+            >
+              {t('JOIN AIMK', 'இணையுங்கள்')}
+            </Link>
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-nav-drawer"
+              aria-label={mobileOpen ? t('Close navigation menu', 'பட்டியலை மூடு') : t('Open navigation menu', 'பட்டியலைத் திற')}
+              className="inline-flex items-center gap-1.5 min-h-[44px] min-w-[44px] justify-center px-3 py-2 rounded-[2px] border border-[#E5E9EF] bg-[#F5F7FA] text-[#142D4E] text-xs font-semibold cursor-pointer"
+            >
+              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              <span className="hidden xs:inline">{t('Menu', 'பட்டியல்')}</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Drawer Navigation */}
+        {mobileOpen && (
+          <div
+            id="mobile-nav-drawer"
+            className="xl:hidden border-t border-[#E5E9EF] bg-white max-h-[calc(100dvh-110px)] overflow-y-auto"
+          >
+            <nav className="institutional-container py-4 space-y-1" aria-label="Mobile Navigation">
+              {NAV_GROUPS.map((group) => {
+                if (!group.children && group.to) {
+                  return (
+                    <Link
+                      key={group.id}
+                      to={group.to}
+                      className="flex items-center justify-between min-h-[48px] px-3 text-sm font-semibold text-[#142D4E] hover:bg-[#F5F7FA] rounded-[2px]"
+                    >
+                      <span>{t(group.label.en, group.label.ta)}</span>
+                    </Link>
+                  );
+                }
+                const isExpanded = mobileAccordion === group.id;
+                return (
+                  <div key={group.id} className="border-b border-[#E5E9EF]/70 last:border-b-0">
+                    <button
+                      type="button"
+                      aria-expanded={isExpanded}
+                      onClick={() => setMobileAccordion((cur) => (cur === group.id ? null : group.id))}
+                      className="w-full flex items-center justify-between min-h-[48px] px-3 text-sm font-semibold text-[#142D4E] hover:bg-[#F5F7FA] text-left cursor-pointer"
+                    >
+                      <span>{t(group.label.en, group.label.ta)}</span>
+                      <ChevronDown
+                        className={`h-4 w-4 text-[#657181] transition-transform ${isExpanded ? 'rotate-180' : ''}`}
+                      />
+                    </button>
+                    {isExpanded && group.children && (
+                      <ul className="bg-[#F5F7FA] py-1 px-2 mb-2 rounded-[2px]">
+                        {group.children.map((item) => (
+                          <li key={item.to}>
+                            <Link
+                              to={item.to}
+                              className="flex items-center min-h-[44px] px-3 text-[13px] font-medium text-[#202B38] hover:text-[#142D4E]"
+                            >
+                              {t(item.label.en, item.label.ta)}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                );
+              })}
+
+              <div className="pt-3 flex flex-col gap-2">
+                <Link
+                  to="/join"
+                  className="flex items-center justify-center min-h-[48px] w-full bg-[#142D4E] text-white text-sm font-bold tracking-wider uppercase rounded-[2px]"
+                >
+                  {t('JOIN AIMK — CITIZEN PARTICIPATION', 'AIMK-வில் இணையுங்கள்')}
+                </Link>
+                <div className="flex items-center justify-between px-3 py-2 bg-[#F5F7FA] text-xs text-[#657181] rounded-[2px]">
+                  <Link to="/channels" className="font-medium text-[#142D4E]">
+                    {t('Official Channels', 'அதிகாரப்பூர்வ தளங்கள்')}
+                  </Link>
+                  <Link to="/contact" className="font-medium text-[#142D4E]">
+                    {t('Secretariat Contact', 'செயலகத் தொடர்பு')}
+                  </Link>
+                </div>
+              </div>
+            </nav>
+          </div>
+        )}
+      </div>
+    </header>
+  );
+};

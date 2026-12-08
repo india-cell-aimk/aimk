@@ -2,16 +2,16 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { BilingualText, PARTY_IDENTITY } from '../data/partyData';
+import { PARTY_IDENTITY } from '../data/partyData';
 
 interface NavSubItem {
-  label: BilingualText;
+  label: { en: string; ta: string; hi: string };
   to: string;
 }
 
 interface NavGroup {
   id: string;
-  label: BilingualText;
+  label: { en: string; ta: string; hi: string };
   to?: string;
   children?: NavSubItem[];
 }
@@ -19,78 +19,78 @@ interface NavGroup {
 const NAV_GROUPS: NavGroup[] = [
   {
     id: 'home',
-    label: { en: 'HOME', ta: 'முகப்பு' },
+    label: { en: 'HOME', ta: 'முகப்பு', hi: 'मुख्य पृष्ठ' },
     to: '/',
   },
   {
     id: 'party',
-    label: { en: 'PARTY', ta: 'கட்சி' },
+    label: { en: 'PARTY', ta: 'கட்சி', hi: 'पार्टी' },
     children: [
-      { label: { en: 'About AIMK', ta: 'கட்சியைப் பற்றி' }, to: '/about' },
-      { label: { en: 'Party History', ta: 'கட்சி வரலாறு' }, to: '/about#history' },
-      { label: { en: 'Flag & Emblem', ta: 'கொடி & சின்னம்' }, to: '/about#flag-emblem' },
-      { label: { en: 'Vision & Mission', ta: 'நோக்கம் & இலக்கு' }, to: '/vision' },
-      { label: { en: 'Party Constitution / Charter', ta: 'கட்சி சாசனம்' }, to: '/about#charter' },
+      { label: { en: 'About AIMK', ta: 'கட்சியைப் பற்றி', hi: 'AIMK परिचय' }, to: '/about' },
+      { label: { en: 'Party History', ta: 'கட்சி வரலாறு', hi: 'पार्टी पृष्ठभूमि' }, to: '/about#history' },
+      { label: { en: 'Flag & Emblem', ta: 'கொடி & சின்னம்', hi: 'ध्वज एवं प्रतीक' }, to: '/about#flag-emblem' },
+      { label: { en: 'Vision & Mission', ta: 'நோக்கம் & இலக்கு', hi: 'दृष्टिकोण एवं मिशन' }, to: '/vision' },
+      { label: { en: 'Party Constitution / Charter', ta: 'கட்சி சாசனம்', hi: 'पार्टी संविधान / चार्टर' }, to: '/about#charter' },
     ],
   },
   {
     id: 'leadership',
-    label: { en: 'LEADERSHIP', ta: 'தலைமை' },
+    label: { en: 'LEADERSHIP', ta: 'தலைமை', hi: 'नेतृत्व' },
     children: [
-      { label: { en: 'National President', ta: 'தேசியத் தலைவர்' }, to: '/leadership#president' },
-      { label: { en: 'National Executive', ta: 'தேசிய செயற்குழு' }, to: '/leadership#executive' },
-      { label: { en: 'National Committees', ta: 'தேசியக் குழுக்கள்' }, to: '/leadership#bodies' },
-      { label: { en: 'National Wings', ta: 'தேசிய அணிகள்' }, to: '/leadership#wings' },
+      { label: { en: 'National President', ta: 'தேசியத் தலைவர்', hi: 'राष्ट्रीय अध्यक्ष' }, to: '/leadership#president' },
+      { label: { en: 'National Executive', ta: 'தேசிய செயற்குழு', hi: 'राष्ट्रीय कार्यकारिणी' }, to: '/leadership#executive' },
+      { label: { en: 'National Committees', ta: 'தேசியக் குழுக்கள்', hi: 'राष्ट्रीय समितियाँ' }, to: '/leadership#bodies' },
+      { label: { en: 'National Wings', ta: 'தேசிய அணிகள்', hi: 'राष्ट्रीय प्रकोष्ठ' }, to: '/leadership#wings' },
     ],
   },
   {
     id: 'organisation',
-    label: { en: 'ORGANISATION', ta: 'அமைப்பு' },
+    label: { en: 'ORGANISATION', ta: 'அமைப்பு', hi: 'संगठन' },
     children: [
-      { label: { en: 'National Structure', ta: 'தேசிய கட்டமைப்பு' }, to: '/organisation' },
-      { label: { en: 'State Committees', ta: 'மாநிலக் குழுக்கள்' }, to: '/committees#states' },
-      { label: { en: 'District Committees', ta: 'மாவட்டக் குழுக்கள்' }, to: '/committees#districts' },
-      { label: { en: 'Constituency Committees', ta: 'தொகுதி குழுக்கள்' }, to: '/committees#constituencies' },
-      { label: { en: 'Organisational Directory', ta: 'அமைப்புப் பதிவேடு' }, to: '/committees' },
+      { label: { en: 'National Structure', ta: 'தேசிய கட்டமைப்பு', hi: 'राष्ट्रीय संरचना' }, to: '/organisation' },
+      { label: { en: 'State Committees', ta: 'மாநிலக் குழுக்கள்', hi: 'राज्य समितियाँ' }, to: '/committees#states' },
+      { label: { en: 'District Committees', ta: 'மாவட்டக் குழுக்கள்', hi: 'जिला समितियाँ' }, to: '/committees#districts' },
+      { label: { en: 'Constituency Committees', ta: 'தொகுதி குழுக்கள்', hi: 'निर्वाचन क्षेत्र समितियाँ' }, to: '/committees#constituencies' },
+      { label: { en: 'Organisational Directory', ta: 'அமைப்புப் பதிவேடு', hi: 'संगठन निर्देशिका' }, to: '/committees' },
     ],
   },
   {
     id: 'policies',
-    label: { en: 'POLICIES', ta: 'கொள்கைகள்' },
+    label: { en: 'POLICIES', ta: 'கொள்கைகள்', hi: 'नीतियाँ' },
     children: [
-      { label: { en: 'Education', ta: 'கல்வி' }, to: '/policies#education' },
-      { label: { en: 'Healthcare', ta: 'சுகாதாரம்' }, to: '/policies#healthcare' },
-      { label: { en: 'Agriculture', ta: 'வேளாண்மை' }, to: '/policies#agriculture' },
-      { label: { en: 'Employment & MSMEs', ta: 'வேலைவாய்ப்பு & MSME' }, to: '/policies#employment' },
-      { label: { en: 'Governance', ta: 'நல்லாட்சி' }, to: '/policies#governance' },
-      { label: { en: 'Women & Social Justice', ta: 'மகளிர் & சமூக நீதி' }, to: '/policies#social-justice' },
+      { label: { en: 'Education', ta: 'கல்வி', hi: 'शिक्षा' }, to: '/policies#education' },
+      { label: { en: 'Healthcare', ta: 'சுகாதாரம்', hi: 'स्वास्थ्य सेवा' }, to: '/policies#healthcare' },
+      { label: { en: 'Agriculture', ta: 'வேளாண்மை', hi: 'कृषि एवं जल सुरक्षा' }, to: '/policies#agriculture' },
+      { label: { en: 'Employment & MSMEs', ta: 'வேலைவாய்ப்பு & MSME', hi: 'रोज़गार एवं MSME' }, to: '/policies#employment' },
+      { label: { en: 'Governance', ta: 'நல்லாட்சி', hi: 'पारदर्शी शासन' }, to: '/policies#governance' },
+      { label: { en: 'Women & Social Justice', ta: 'மகளிர் & சமூக நீதி', hi: 'महिला एवं सामाजिक न्याय' }, to: '/policies#social-justice' },
     ],
   },
   {
     id: 'news',
-    label: { en: 'NEWS & UPDATES', ta: 'செய்திகள்' },
+    label: { en: 'NEWS & UPDATES', ta: 'செய்திகள்', hi: 'समाचार' },
     children: [
-      { label: { en: 'Latest News', ta: 'சமீபத்திய செய்திகள்' }, to: '/news' },
+      { label: { en: 'Latest News', ta: 'சமீபத்திய செய்திகள்', hi: 'नवीनतम समाचार' }, to: '/news' },
       {
-        label: { en: 'Official Announcements', ta: 'அதிகாரப்பூர்வ அறிவிப்புகள்' },
+        label: { en: 'Official Announcements', ta: 'அதிகாரப்பூர்வ அறிவிப்புகள்', hi: 'आधिकारिक घोषणाएँ' },
         to: '/news?category=Official%20Announcements',
       },
-      { label: { en: 'Press Releases', ta: 'செய்தி அறிக்கைகள்' }, to: '/press-releases' },
-      { label: { en: 'Party Statements', ta: 'கட்சி அறிக்கைகள்' }, to: '/press-releases#statements' },
+      { label: { en: 'Press Releases', ta: 'செய்தி அறிக்கைகள்', hi: 'प्रेस विज्ञप्तियाँ' }, to: '/press-releases' },
+      { label: { en: 'Party Statements', ta: 'கட்சி அறிக்கைகள்', hi: 'आधिकारिक वक्तव्य' }, to: '/press-releases#statements' },
     ],
   },
   {
     id: 'media',
-    label: { en: 'MEDIA', ta: 'ஊடகம்' },
+    label: { en: 'MEDIA', ta: 'ஊடகம்', hi: 'मीडिया' },
     children: [
-      { label: { en: 'Photo Gallery', ta: 'புகைப்படத் தொகுப்பு' }, to: '/gallery' },
-      { label: { en: 'Video Gallery', ta: 'காணொளித் தொகுப்பு' }, to: '/videos' },
-      { label: { en: 'Official Social Channels', ta: 'அதிகாரப்பூர்வ சமூகத் தளங்கள்' }, to: '/channels' },
+      { label: { en: 'Photo Gallery', ta: 'புகைப்படத் தொகுப்பு', hi: 'फोटो गैलरी' }, to: '/gallery' },
+      { label: { en: 'Video Gallery', ta: 'காணொளித் தொகுப்பு', hi: 'वीडियो गैलरी' }, to: '/videos' },
+      { label: { en: 'Official Social Channels', ta: 'அதிகாரப்பூர்வ சமூகத் தளங்கள்', hi: 'आधिकारिक चैनल' }, to: '/channels' },
     ],
   },
   {
     id: 'contact',
-    label: { en: 'CONTACT', ta: 'தொடர்பு' },
+    label: { en: 'CONTACT', ta: 'தொடர்பு', hi: 'संपर्क' },
     to: '/contact',
   },
 ];
@@ -144,16 +144,20 @@ export const SiteHeader: React.FC = () => {
         <div className="institutional-container flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-1.5">
           <div className="flex items-center gap-2 text-slate-200 tracking-wide">
             <span className="font-medium text-white">
-              {t('Official Website', 'அதிகாரப்பூர்வ இணையதளம்')}
+              {t('Official Website', 'அதிகாரப்பூர்வ இணையதளம்', 'आधिकारिक वेबसाइट')}
             </span>
             <span aria-hidden="true" className="text-slate-400">|</span>
             <span>
-              {t('All-India National Political Party', 'அகில இந்திய தேசிய அரசியல் கட்சி')}
+              {t('All-India National Political Party', 'அகில இந்திய தேசிய அரசியல் கட்சி', 'अखिल भारतीय राष्ट्रीय राजनीतिक दल')}
             </span>
           </div>
 
           <div className="flex items-center gap-3 text-slate-200">
-            <div className="flex items-center gap-1" role="group" aria-label={t('Language Selection', 'மொழி தேர்வு')}>
+            <div
+              className="flex items-center gap-1"
+              role="group"
+              aria-label={t('Language Selection', 'மொழி தேர்வு', 'भाषा चयन')}
+            >
               <button
                 type="button"
                 onClick={() => setLang('ta')}
@@ -179,14 +183,27 @@ export const SiteHeader: React.FC = () => {
               >
                 English
               </button>
+              <span aria-hidden="true" className="text-slate-500">/</span>
+              <button
+                type="button"
+                onClick={() => setLang('hi')}
+                aria-pressed={lang === 'hi'}
+                className={`px-1.5 py-0.5 rounded-sm transition-colors cursor-pointer ${
+                  lang === 'hi'
+                    ? 'bg-[#55A9DC] text-[#10243D] font-semibold'
+                    : 'text-slate-200 hover:text-white'
+                }`}
+              >
+                <span lang="hi">हिन्दी</span>
+              </button>
             </div>
             <span aria-hidden="true" className="text-slate-500 hidden sm:inline">|</span>
             <Link to="/channels" className="hover:text-white transition-colors hidden sm:inline">
-              {t('Official Channels', 'அதிகாரப்பூர்வ தளங்கள்')}
+              {t('Official Channels', 'அதிகாரப்பூர்வ தளங்கள்', 'आधिकारिक चैनल')}
             </Link>
             <span aria-hidden="true" className="text-slate-500 hidden sm:inline">|</span>
             <Link to="/contact" className="hover:text-white transition-colors hidden sm:inline">
-              {t('Contact', 'தொடர்பு')}
+              {t('Contact', 'தொடர்பு', 'संपर्क')}
             </Link>
           </div>
         </div>
@@ -198,7 +215,7 @@ export const SiteHeader: React.FC = () => {
       {/* Main Institutional Header */}
       <div ref={navRef} className="bg-white">
         <div className="institutional-container flex items-center justify-between gap-3 py-2.5 lg:py-3">
-          {/* Official Emblem + Bilingual Masthead */}
+          {/* Official Emblem + Trilingual Masthead */}
           <Link
             to="/"
             className="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink group"
@@ -214,14 +231,18 @@ export const SiteHeader: React.FC = () => {
               />
             </div>
             <div className="min-w-0 leading-tight">
-              <p lang="ta" className="text-[12px] sm:text-[13px] font-bold text-[#142D4E] truncate">
-                {PARTY_IDENTITY.tamilName}
+              <p className="text-[12px] sm:text-[13px] font-bold text-[#142D4E] truncate">
+                {lang === 'hi' ? (
+                  <span lang="hi">{PARTY_IDENTITY.hindiName}</span>
+                ) : (
+                  <span lang="ta">{PARTY_IDENTITY.tamilName}</span>
+                )}
               </p>
               <p className="font-heading text-[12px] sm:text-[14px] font-extrabold tracking-tight text-[#191919] brand-word-safe">
                 AHILAINDIYARMAKKALKATCHI
               </p>
               <p className="text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.08em] text-[#657181]">
-                {t('Official National Portal', 'அதிகாரப்பூர்வ தேசியத் தளம்')}
+                {t('Official National Portal', 'அதிகாரப்பூர்வ தேசியத் தளம்', 'आधिकारिक राष्ट्रीय पोर्टल')}
               </p>
             </div>
           </Link>
@@ -241,7 +262,7 @@ export const SiteHeader: React.FC = () => {
                         : 'text-[#202B38] hover:text-[#142D4E] hover:bg-[#F5F7FA]'
                     }`}
                   >
-                    {t(group.label.en, group.label.ta)}
+                    {t(group.label.en, group.label.ta, group.label.hi)}
                   </Link>
                 );
               }
@@ -264,7 +285,7 @@ export const SiteHeader: React.FC = () => {
                         : 'text-[#202B38] hover:text-[#142D4E] hover:bg-[#F5F7FA]'
                     }`}
                   >
-                    <span>{t(group.label.en, group.label.ta)}</span>
+                    <span>{t(group.label.en, group.label.ta, group.label.hi)}</span>
                     <ChevronDown
                       className={`h-3.5 w-3.5 text-[#657181] transition-transform duration-150 ${
                         isOpen ? 'rotate-180 text-[#142D4E]' : ''
@@ -282,7 +303,7 @@ export const SiteHeader: React.FC = () => {
                               onClick={() => setOpenDropdown(null)}
                               className="block px-4 py-2 text-[13px] font-medium text-[#202B38] hover:bg-[#F5F7FA] hover:text-[#142D4E] border-l-2 border-transparent hover:border-[#55A9DC] transition-colors"
                             >
-                              {t(item.label.en, item.label.ta)}
+                              {t(item.label.en, item.label.ta, item.label.hi)}
                             </Link>
                           </li>
                         ))}
@@ -297,7 +318,7 @@ export const SiteHeader: React.FC = () => {
               to="/join"
               className="ml-2 inline-flex items-center justify-center px-3.5 py-2 text-[12px] font-bold tracking-wider uppercase rounded-[2px] bg-[#142D4E] text-white hover:bg-[#C83943] transition-colors whitespace-nowrap"
             >
-              {t('JOIN AIMK', 'இணையுங்கள்')}
+              {t('JOIN AIMK', 'இணையுங்கள்', 'AIMK से जुड़ें')}
             </Link>
           </nav>
 
@@ -307,18 +328,18 @@ export const SiteHeader: React.FC = () => {
               to="/join"
               className="hidden sm:inline-flex items-center px-3 py-2 text-[11px] font-bold uppercase tracking-wider rounded-[2px] bg-[#142D4E] text-white hover:bg-[#10243D] transition-colors"
             >
-              {t('JOIN AIMK', 'இணையுங்கள்')}
+              {t('JOIN AIMK', 'இணையுங்கள்', 'जुड़ें')}
             </Link>
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-drawer"
-              aria-label={mobileOpen ? t('Close navigation menu', 'பட்டியலை மூடு') : t('Open navigation menu', 'பட்டியலைத் திற')}
+              aria-label={mobileOpen ? t('Close navigation menu', 'பட்டியலை மூடு', 'मेनू बंद करें') : t('Open navigation menu', 'பட்டியலைத் திற', 'मेनू खोलें')}
               className="inline-flex items-center gap-1.5 min-h-[44px] min-w-[44px] justify-center px-3 py-2 rounded-[2px] border border-[#E5E9EF] bg-[#F5F7FA] text-[#142D4E] text-xs font-semibold cursor-pointer"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-              <span className="hidden xs:inline">{t('Menu', 'பட்டியல்')}</span>
+              <span className="hidden xs:inline">{t('Menu', 'பட்டியல்', 'मेनू')}</span>
             </button>
           </div>
         </div>
@@ -338,7 +359,7 @@ export const SiteHeader: React.FC = () => {
                       to={group.to}
                       className="flex items-center justify-between min-h-[48px] px-3 text-sm font-semibold text-[#142D4E] hover:bg-[#F5F7FA] rounded-[2px]"
                     >
-                      <span>{t(group.label.en, group.label.ta)}</span>
+                      <span>{t(group.label.en, group.label.ta, group.label.hi)}</span>
                     </Link>
                   );
                 }
@@ -351,7 +372,7 @@ export const SiteHeader: React.FC = () => {
                       onClick={() => setMobileAccordion((cur) => (cur === group.id ? null : group.id))}
                       className="w-full flex items-center justify-between min-h-[48px] px-3 text-sm font-semibold text-[#142D4E] hover:bg-[#F5F7FA] text-left cursor-pointer"
                     >
-                      <span>{t(group.label.en, group.label.ta)}</span>
+                      <span>{t(group.label.en, group.label.ta, group.label.hi)}</span>
                       <ChevronDown
                         className={`h-4 w-4 text-[#657181] transition-transform ${isExpanded ? 'rotate-180' : ''}`}
                       />
@@ -364,7 +385,7 @@ export const SiteHeader: React.FC = () => {
                               to={item.to}
                               className="flex items-center min-h-[44px] px-3 text-[13px] font-medium text-[#202B38] hover:text-[#142D4E]"
                             >
-                              {t(item.label.en, item.label.ta)}
+                              {t(item.label.en, item.label.ta, item.label.hi)}
                             </Link>
                           </li>
                         ))}
@@ -379,14 +400,14 @@ export const SiteHeader: React.FC = () => {
                   to="/join"
                   className="flex items-center justify-center min-h-[48px] w-full bg-[#142D4E] text-white text-sm font-bold tracking-wider uppercase rounded-[2px]"
                 >
-                  {t('JOIN AIMK — CITIZEN PARTICIPATION', 'AIMK-வில் இணையுங்கள்')}
+                  {t('JOIN AIMK — CITIZEN PARTICIPATION', 'AIMK-வில் இணையுங்கள்', 'AIMK से जुड़ें — नागरिक सहभागिता')}
                 </Link>
                 <div className="flex items-center justify-between px-3 py-2 bg-[#F5F7FA] text-xs text-[#657181] rounded-[2px]">
                   <Link to="/channels" className="font-medium text-[#142D4E]">
-                    {t('Official Channels', 'அதிகாரப்பூர்வ தளங்கள்')}
+                    {t('Official Channels', 'அதிகாரப்பூர்வ தளங்கள்', 'आधिकारिक चैनल')}
                   </Link>
                   <Link to="/contact" className="font-medium text-[#142D4E]">
-                    {t('Secretariat Contact', 'செயலகத் தொடர்பு')}
+                    {t('Secretariat Contact', 'செயலகத் தொடர்பு', 'सचिवालय संपर्क')}
                   </Link>
                 </div>
               </div>

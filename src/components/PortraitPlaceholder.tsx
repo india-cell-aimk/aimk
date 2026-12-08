@@ -28,20 +28,21 @@ export const PortraitPlaceholder: React.FC<PortraitPlaceholderProps> = ({ compac
           />
         </div>
         <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#55A9DC] mb-1">
-          {t('Official Leadership Frame', 'அதிகாரப்பூர்வத் தலைமைப் பதிவு')}
+          {t('Official Leadership Frame', 'அதிகாரப்பூர்வத் தலைமைப் பதிவு', 'आधिकारिक नेतृत्व फ्रेम')}
         </p>
         <p className="font-heading text-lg sm:text-xl font-extrabold text-[#142D4E]">
           {PARTY_IDENTITY.leaderName}
         </p>
         <p className="text-xs sm:text-sm font-medium text-[#657181] mt-0.5">
-          {t(PARTY_IDENTITY.leaderTitle.en, PARTY_IDENTITY.leaderTitle.ta)}
+          {t(PARTY_IDENTITY.leaderTitle.en, PARTY_IDENTITY.leaderTitle.ta, PARTY_IDENTITY.leaderTitle.hi)}
         </p>
         <div className="mt-4 inline-flex items-center gap-1.5 px-3 py-1 bg-white border border-[#E5E9EF] rounded-[2px] text-[11px] text-[#657181]">
           <Shield className="h-3.5 w-3.5 text-[#142D4E]" />
           <span>
             {t(
               'Official High-Resolution Portrait Awaited',
-              'அதிகாரப்பூர்வப் புகைப்படம் பதிவேற்றப்பட உள்ளது'
+              'அதிகாரப்பூர்வப் புகைப்படம் பதிவேற்றப்பட உள்ளது',
+              'आधिकारिक उच्च-रिज़ॉल्यूशन चित्र प्रतीक्षित'
             )}
           </span>
         </div>

@@ -1,6 +1,7 @@
 export interface BilingualText {
   en: string;
   ta: string;
+  hi?: string;
 }
 
 export interface PolicyPillar {
@@ -84,14 +85,17 @@ export const PARTY_IDENTITY = {
   englishName: 'Ahilaindiyarmakkalkatchi',
   shortName: 'AIMK',
   tamilName: 'அகில இந்தியர் மக்கள் கட்சி',
+  hindiName: 'अखिल इन्दियर मक्कल कच्ची',
   leaderName: 'PMK Senthilkumar',
   leaderTitle: {
     en: 'Party Leader & National President',
     ta: 'கட்சித் தலைவர் மற்றும் தேசியத் தலைவர்',
+    hi: 'पार्टी नेता एवं राष्ट्रीय अध्यक्ष',
   },
   secretariatLocation: {
     en: 'New Delhi & Chennai',
     ta: 'புது தில்லி மற்றும் சென்னை',
+    hi: 'नई दिल्ली एवं चेन्नई',
   },
   secretariatEmail: 'secretariat@ahilaindiyarmakkalkatchi.org',
   pressEmail: 'press@ahilaindiyarmakkalkatchi.org',
@@ -100,22 +104,27 @@ export const PARTY_IDENTITY = {
   heroHeading: {
     en: 'People First. Progress Together.',
     ta: 'மக்களே முதன்மை. ஒன்றாக முன்னேற்றம்.',
+    hi: 'जनता सर्वोपरि। साथ मिलकर प्रगति।',
   },
   heroDescription: {
     en: 'An all-India political organisation committed to constitutional values, responsible governance, equal opportunity and the welfare of citizens across every State and Union Territory.',
     ta: 'அரசியலமைப்பு விழுமியங்கள், பொறுப்பான ஆட்சி, சம வாய்ப்பு மற்றும் நாட்டின் அனைத்து மாநிலங்கள் மற்றும் யூனியன் பிரதேச மக்களின் நலனுக்காக அர்ப்பணிக்கப்பட்ட அகில இந்திய அரசியல் இயக்கம்.',
+    hi: 'संवैधानिक मूल्यों, उत्तरदायी शासन, समान अवसर तथा प्रत्येक राज्य और केंद्र शासित प्रदेश के नागरिकों के कल्याण के लिए प्रतिबद्ध एक अखिल भारतीय राजनीतिक संगठन।',
   },
   visionQuote: {
     en: 'To foster a democratic India where public institutions work with integrity, rural and urban economies grow in balance, and every family enjoys equal access to education, healthcare, clean water and dignified livelihood.',
     ta: 'பொது நிறுவனங்கள் நேர்மையுடன் செயல்படும், கிராமப்புற மற்றும் நகர்ப்புற பொருளாதாரங்கள் சமச்சீராக வளரும், மேலும் ஒவ்வொரு குடும்பமும் கல்வி, சுகாதாரம், தூய குடிநீர் மற்றும் கண்ணியமான வாழ்வாதாரத்தை சமமாகப் பெறும் ஜனநாயக இந்தியாவை உருவாக்குவது.',
+    hi: 'एक ऐसे लोकतांत्रिक भारत का निर्माण करना जहाँ सार्वजनिक संस्थाएँ ईमानदारी से कार्य करें, ग्रामीण और शहरी अर्थव्यवस्थाएँ संतुलित रूप से बढ़ें, और प्रत्येक परिवार को शिक्षा, स्वास्थ्य सेवा, स्वच्छ पेयजल और सम्मानजनक आजीविका समान रूप से प्राप्त हो।',
   },
   missionQuote: {
     en: 'To strengthen participatory democracy through active constituency committees, evidence-based public policy and accountable grassroots institutions.',
     ta: 'செயல்பாட்டுடைய தொகுதி குழுக்கள், ஆதார அடிப்படையிலான பொதுக் கொள்கைகள் மற்றும் பொறுப்புக்கூறும் அடித்தள ஜனநாயக அமைப்புகள் மூலம் பங்கேற்பு ஜனநாயகத்தை வலுப்படுத்துவது.',
+    hi: 'सक्रिय निर्वाचन क्षेत्र समितियों, साक्ष्य-आधारित जन नीतियों और जवाबदेह जमीनी संस्थाओं के माध्यम से सहभागी लोकतंत्र को सशक्त बनाना।',
   },
   leaderQuote: {
     en: 'Our commitment is simple and unwavering: honest administration, dignified livelihoods, and respectful representation for every citizen across India.',
     ta: 'நமது உறுதிமொழி எளிமையானதும் உறுதியானதும் ஆகும்: நேர்மையான நிர்வாகம், கண்ணியமான வாழ்வாதாரம் மற்றும் இந்தியாவின் ஒவ்வொரு குடிமகனுக்கும் மரியாதையான பிரதிநிதித்துவம்.',
+    hi: 'हमारी प्रतिबद्धता सरल और अडिग है: ईमानदार प्रशासन, सम्मानजनक आजीविका और भारत के प्रत्येक नागरिक का सम्मानजनक प्रतिनिधित्व।',
   },
 };
 

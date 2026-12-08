@@ -44,6 +44,9 @@ export const SiteFooter: React.FC = () => {
                   <p lang="ta" className="text-sm font-bold text-white">
                     {PARTY_IDENTITY.tamilName}
                   </p>
+                  <p lang="hi" className="text-xs font-semibold text-slate-300">
+                    {PARTY_IDENTITY.hindiName}
+                  </p>
                   <p className="font-heading text-sm font-extrabold tracking-tight text-white brand-word-safe">
                     Ahilaindiyarmakkalkatchi (AIMK)
                   </p>
@@ -52,7 +55,8 @@ export const SiteFooter: React.FC = () => {
               <p className="text-xs sm:text-sm leading-relaxed text-slate-300 max-w-sm">
                 {t(
                   'Official All-India National Political Party Portal led by National President PMK Senthilkumar, dedicated to constitutional governance, balanced regional development and public welfare.',
-                  'தேசியத் தலைவர் PMK செந்தில்குமார் தலைமையிலான அகில இந்தியர் மக்கள் கட்சியின் அதிகாரப்பூர்வத் தளம். அரசியலமைப்பு ஆட்சி, சமச்சீர் வளர்ச்சி மற்றும் மக்கள் நலனுக்காக அர்ப்பணிக்கப்பட்டது.'
+                  'தேசியத் தலைவர் PMK செந்தில்குமார் தலைமையிலான அகில இந்தியர் மக்கள் கட்சியின் அதிகாரப்பூர்வத் தளம். அரசியலமைப்பு ஆட்சி, சமச்சீர் வளர்ச்சி மற்றும் மக்கள் நலனுக்காக அர்ப்பணிக்கப்பட்டது.',
+                  'राष्ट्रीय अध्यक्ष PMK सेंथिलकुमार के नेतृत्व में अखिल इन्दियर मक्कल कच्ची (AIMK) का आधिकारिक राष्ट्रीय पोर्टल, जो संवैधानिक शासन, संतुलित विकास और जनकल्याण के लिए समर्पित है।'
                 )}
               </p>
               <div className="inline-flex items-center gap-2 text-xs text-[#55A9DC] font-medium pt-1">

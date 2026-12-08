@@ -62,21 +62,26 @@ export const HomePage: React.FC = () => {
                 <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#142D4E]">
                   {t(
                     'AHILAINDIYARMAKKALKATCHI | OFFICIAL NATIONAL PORTAL',
-                    'அகில இந்தியர் மக்கள் கட்சி | அதிகாரப்பூர்வ தேசியத் தளம்'
+                    'அகில இந்தியர் மக்கள் கட்சி | அதிகாரப்பூர்வ தேசியத் தளம்',
+                    'अखिल इन्दियर मक्कल कच्ची | आधिकारिक राष्ट्रीय पोर्टल'
                   )}
                 </span>
               </div>
 
               <h1 className="font-heading text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold text-[#142D4E] leading-[1.15]">
-                {t(PARTY_IDENTITY.heroHeading.en, PARTY_IDENTITY.heroHeading.ta)}
+                {t(PARTY_IDENTITY.heroHeading.en, PARTY_IDENTITY.heroHeading.ta, PARTY_IDENTITY.heroHeading.hi)}
               </h1>
 
               <p className="text-base sm:text-lg text-[#202B38] leading-relaxed max-w-2xl">
-                {t(PARTY_IDENTITY.heroDescription.en, PARTY_IDENTITY.heroDescription.ta)}
+                {t(PARTY_IDENTITY.heroDescription.en, PARTY_IDENTITY.heroDescription.ta, PARTY_IDENTITY.heroDescription.hi)}
               </p>
 
-              <p lang="ta" className="text-sm sm:text-base font-bold text-[#142D4E]">
-                {PARTY_IDENTITY.tamilName} &bull; {PARTY_IDENTITY.shortName}
+              <p className="text-sm sm:text-base font-bold text-[#142D4E] flex flex-wrap items-center gap-x-2 gap-y-1">
+                <span lang="ta">{PARTY_IDENTITY.tamilName}</span>
+                <span aria-hidden="true" className="text-[#55A9DC]">&bull;</span>
+                <span lang="hi">{PARTY_IDENTITY.hindiName}</span>
+                <span aria-hidden="true" className="text-[#55A9DC]">&bull;</span>
+                <span>{PARTY_IDENTITY.shortName}</span>
               </p>
 
               <div className="flex flex-wrap items-center gap-3.5 pt-2">
@@ -84,14 +89,14 @@ export const HomePage: React.FC = () => {
                   to="/about"
                   className="inline-flex items-center gap-2 px-6 py-3 bg-[#142D4E] text-white text-sm font-semibold rounded-[2px] hover:bg-[#10243D] transition-colors"
                 >
-                  <span>{t('Explore AIMK', 'AIMK-வை அறிய')}</span>
+                  <span>{t('Explore AIMK', 'AIMK-வை அறிய', 'AIMK के बारे में जानें')}</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   to="/vision"
                   className="inline-flex items-center gap-2 px-6 py-3 bg-white border border-[#142D4E] text-[#142D4E] text-sm font-semibold rounded-[2px] hover:bg-[#F5F7FA] transition-colors"
                 >
-                  <span>{t('Our Vision & Mission', 'நமது நோக்கம் & இலக்கு')}</span>
+                  <span>{t('Our Vision & Mission', 'நமது நோக்கம் & இலக்கு', 'हमारा दृष्टिकोण एवं मिशन')}</span>
                 </Link>
               </div>
             </div>
@@ -163,23 +168,27 @@ export const HomePage: React.FC = () => {
 
             <div className="lg:col-span-7 space-y-5">
               <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#55A9DC]">
-                {t('Official Party Identity', 'அதிகாரப்பூர்வ கட்சி அடையாளம்')}
+                {t('Official Party Identity', 'அதிகாரப்பூர்வ கட்சி அடையாளம்', 'आधिकारिक पार्टी पहचान')}
               </p>
               <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#142D4E] leading-tight">
                 {t(
                   'A National Organisation. A Commitment to the People.',
-                  'ஒரு தேசிய அமைப்பு. மக்களுக்கான அர்ப்பணிப்பு.'
+                  'ஒரு தேசிய அமைப்பு. மக்களுக்கான அர்ப்பணிப்பு.',
+                  'एक राष्ट्रीय संगठन। जनता के प्रति समर्पण।'
                 )}
               </h2>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-bold text-[#142D4E]">
                 <span>{PARTY_IDENTITY.englishName} (AIMK)</span>
                 <span aria-hidden="true" className="text-[#55A9DC]">&bull;</span>
                 <span lang="ta">{PARTY_IDENTITY.tamilName}</span>
+                <span aria-hidden="true" className="text-[#55A9DC]">&bull;</span>
+                <span lang="hi">{PARTY_IDENTITY.hindiName}</span>
               </div>
               <p className="text-sm sm:text-base text-[#202B38] leading-relaxed">
                 {t(
                   'Ahilaindiyarmakkalkatchi is organised as an all-India political party grounded in constitutional democracy, ethical administration, and citizen-centred development from village panchayats and urban wards to national institutions.',
-                  'அகில இந்தியர் மக்கள் கட்சி அரசியலமைப்பு ஜனநாயகம், நெறிமுறை நிர்வாகம் மற்றும் கிராம ஊராட்சிகள் முதல் தேசிய நிறுவனங்கள் வரை மக்கள் நலனை அடிப்படையாகக் கொண்ட அகில இந்திய அரசியல் கட்சியாகச் செயல்படுகிறது.'
+                  'அகில இந்தியர் மக்கள் கட்சி அரசியலமைப்பு ஜனநாயகம், நெறிமுறை நிர்வாகம் மற்றும் கிராம ஊராட்சிகள் முதல் தேசிய நிறுவனங்கள் வரை மக்கள் நலனை அடிப்படையாகக் கொண்ட அகில இந்திய அரசியல் கட்சியாகச் செயல்படுகிறது.',
+                  'अखिल इन्दियर मक्कल कच्ची ग्राम पंचायतों और शहरी वार्डों से लेकर राष्ट्रीय संस्थाओं तक संवैधानिक लोकतंत्र, नैतिक प्रशासन और जन-केंद्रित विकास पर आधारित एक अखिल भारतीय राजनीतिक दल के रूप में संगठित है।'
                 )}
               </p>
 
@@ -220,10 +229,10 @@ export const HomePage: React.FC = () => {
         <div className="institutional-container py-14 lg:py-16">
           <div className="max-w-2xl mb-8 space-y-2">
             <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#55A9DC]">
-              {t('National President', 'தேசியத் தலைவர்')}
+              {t('National President', 'தேசியத் தலைவர்', 'राष्ट्रीय अध्यक्ष')}
             </p>
             <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#142D4E]">
-              {t('Leadership & National Direction', 'தலைமை மற்றும் தேசிய வழிகாட்டுதல்')}
+              {t('Leadership & National Direction', 'தலைமை மற்றும் தேசிய வழிகாட்டுதல்', 'नेतृत्व एवं राष्ट्रीय दिशा')}
             </h2>
           </div>
 
@@ -238,13 +247,13 @@ export const HomePage: React.FC = () => {
                   {PARTY_IDENTITY.leaderName}
                 </h3>
                 <p className="text-sm font-semibold text-[#55A9DC]">
-                  {t(PARTY_IDENTITY.leaderTitle.en, PARTY_IDENTITY.leaderTitle.ta)} &bull;{' '}
+                  {t(PARTY_IDENTITY.leaderTitle.en, PARTY_IDENTITY.leaderTitle.ta, PARTY_IDENTITY.leaderTitle.hi)} &bull;{' '}
                   {PARTY_IDENTITY.englishName} ({PARTY_IDENTITY.shortName})
                 </p>
               </div>
 
               <blockquote className="border-l-4 border-[#142D4E] bg-[#F5F7FA] px-5 py-4 text-base sm:text-lg font-medium text-[#142D4E] leading-relaxed">
-                “{t(PARTY_IDENTITY.leaderQuote.en, PARTY_IDENTITY.leaderQuote.ta)}”
+                “{t(PARTY_IDENTITY.leaderQuote.en, PARTY_IDENTITY.leaderQuote.ta, PARTY_IDENTITY.leaderQuote.hi)}”
               </blockquote>
 
               <p className="text-sm sm:text-base text-[#202B38] leading-relaxed">
@@ -300,36 +309,36 @@ export const HomePage: React.FC = () => {
         <div className="institutional-container py-14 lg:py-16">
           <div className="max-w-2xl mb-10 space-y-2">
             <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#55A9DC]">
-              {t('Institutional Mandate', 'நிறுவன இலக்கு')}
+              {t('Institutional Mandate', 'நிறுவன இலக்கு', 'संस्थागत लक्ष्य')}
             </p>
             <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-white">
-              {t('Our Vision for India', 'இந்தியாவிற்கான நமது தொலைநோக்கு')}
+              {t('Our Vision for India', 'இந்தியாவிற்கான நமது தொலைநோக்கு', 'भारत के लिए हमारा दृष्टिकोण')}
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 border-t border-white/15 pt-8">
             <div className="space-y-3 md:pr-6 md:border-r md:border-white/15">
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#55A9DC]">
-                01 &bull; {t('VISION', 'தொலைநோக்கு')}
+                01 &bull; {t('VISION', 'தொலைநோக்கு', 'दृष्टिकोण')}
               </p>
               <p className="text-base sm:text-lg text-slate-100 leading-relaxed font-medium">
-                “{t(PARTY_IDENTITY.visionQuote.en, PARTY_IDENTITY.visionQuote.ta)}”
+                “{t(PARTY_IDENTITY.visionQuote.en, PARTY_IDENTITY.visionQuote.ta, PARTY_IDENTITY.visionQuote.hi)}”
               </p>
             </div>
 
             <div className="space-y-3">
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#55A9DC]">
-                02 &bull; {t('MISSION', 'செயல் திட்டம்')}
+                02 &bull; {t('MISSION', 'செயல் திட்டம்', 'मिशन')}
               </p>
               <p className="text-base sm:text-lg text-slate-100 leading-relaxed font-medium">
-                “{t(PARTY_IDENTITY.missionQuote.en, PARTY_IDENTITY.missionQuote.ta)}”
+                “{t(PARTY_IDENTITY.missionQuote.en, PARTY_IDENTITY.missionQuote.ta, PARTY_IDENTITY.missionQuote.hi)}”
               </p>
               <div className="pt-2">
                 <Link
                   to="/vision"
                   className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#55A9DC] hover:text-white transition-colors"
                 >
-                  <span>{t('Explore Vision & Core Values', 'நோக்கம் & மதிப்பீடுகளை அறிய')}</span>
+                  <span>{t('Explore Vision & Core Values', 'நோக்கம் & மதிப்பீடுகளை அறிய', 'दृष्टिकोण एवं मूल्य देखें')}</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
@@ -344,10 +353,10 @@ export const HomePage: React.FC = () => {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div className="space-y-2 max-w-2xl">
               <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#55A9DC]">
-                {t('National Policy Framework', 'தேசியக் கொள்கைக் கட்டமைப்பு')}
+                {t('National Policy Framework', 'தேசியக் கொள்கைக் கட்டமைப்பு', 'राष्ट्रीय नीति रूपरेखा')}
               </p>
               <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#142D4E]">
-                {t('Six Pillars for an Equitable India', 'சமத்துவ இந்தியாவிற்கான ஆறு தூண்கள்')}
+                {t('Six Pillars for an Equitable India', 'சமத்துவ இந்தியாவிற்கான ஆறு தூண்கள்', 'समतामूलक भारत के छह स्तंभ')}
               </h2>
             </div>
             <Link

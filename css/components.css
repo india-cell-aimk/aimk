@@ -729,15 +729,14 @@
   background: #ffffff;
   border-radius: var(--radius);
   overflow: hidden;
-  display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
 }
 
 .president-dossier__bar {
-  grid-column: 1 / -1;
   background: var(--charcoal);
   color: #ffffff;
-  padding: 0.4rem 0.75rem;
+  padding: 0.45rem 0.85rem;
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -751,13 +750,13 @@
 
 .president-dossier__plate {
   background: linear-gradient(180deg, #f4f6f8 0%, #ffffff 100%);
-  padding: 0.6rem;
+  padding: 1.15rem 1rem 0.9rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
 .president-dossier__plate span {
@@ -765,33 +764,33 @@
 }
 
 .president-dossier__plate img {
-  width: 100%;
-  max-width: 76px;
+  width: 210px;
+  max-width: 100%;
   aspect-ratio: 1 / 1;
   border: 1px solid var(--border);
   background: #ffffff;
-  border-radius: 4px;
+  border-radius: 6px;
   object-fit: cover;
   object-position: top center;
 }
 
 .president-dossier__meta {
-  padding: 0.6rem 0.75rem;
+  padding: 0.9rem 1rem 1rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 0.15rem;
-  text-align: left;
+  gap: 0.2rem;
+  text-align: center;
   min-width: 0;
 }
 
 .president-dossier__meta .font-heading {
-  font-size: 16px !important;
+  font-size: 19px !important;
   line-height: 1.25;
 }
 
 .president-dossier__meta > p:nth-child(2) {
-  font-size: 12px !important;
+  font-size: 13px !important;
   line-height: 1.35;
 }
 

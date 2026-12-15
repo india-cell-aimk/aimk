@@ -766,12 +766,13 @@
 
 .president-dossier__plate img {
   width: 100%;
-  max-width: 72px;
-  height: auto;
+  max-width: 76px;
+  aspect-ratio: 1 / 1;
   border: 1px solid var(--border);
   background: #ffffff;
-  padding: 0.25rem;
-  object-fit: contain;
+  border-radius: 4px;
+  object-fit: cover;
+  object-position: top center;
 }
 
 .president-dossier__meta {

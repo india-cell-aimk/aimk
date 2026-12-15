@@ -251,8 +251,8 @@
   }
 
   .president-dossier__plate img {
-    max-width: 190px;
-    padding: 0.45rem;
+    max-width: 200px;
+    border-radius: 6px;
   }
 
   .president-dossier__meta {

@@ -182,7 +182,7 @@ export function initNavigation() {
       title: 'Privacy Policy — Static Portal Notice',
       paragraphs: [
         'This official portal (aimk.in) operates purely as a static HTML informational website. It does not operate a user database, authentication system, or server-side personal data collection backend.',
-        'Direct correspondence sent via email to secretariat@ahilaindiyarmakkalkatchi.org is handled strictly through standard Secretariat email communications.',
+        'Direct correspondence sent via email to india.aimk@gmail.com is handled directly by the party office.',
       ],
     },
     terms: {

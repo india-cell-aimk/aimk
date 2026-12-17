@@ -55,6 +55,37 @@ export function applyLanguage(nextLang) {
     }
   });
 
+  // Swap localized hero videos cleanly without showing controls
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('video[data-video-en], video[data-video-ta], video[data-video-hi]').forEach((video) => {
+    const targetSrc =
+      lang === 'ta'
+        ? video.dataset.videoTa
+        : lang === 'hi'
+          ? video.dataset.videoHi
+          : video.dataset.videoEn;
+    if (!targetSrc) return;
+    const sourceEl = video.querySelector('source');
+    const currentSrc = sourceEl ? sourceEl.getAttribute('src') : video.getAttribute('src');
+    if (currentSrc !== targetSrc) {
+      if (sourceEl) {
+        sourceEl.setAttribute('src', targetSrc);
+      } else {
+        video.setAttribute('src', targetSrc);
+      }
+      video.muted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.load();
+      if (!reducedMotion) {
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {});
+        }
+      }
+    }
+  });
+
   document.dispatchEvent(new CustomEvent('aimk:langchange', { detail: { lang } }));
 }
 
